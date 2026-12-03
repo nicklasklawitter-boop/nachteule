@@ -1,5 +1,7 @@
 {
- "fach": "BWL",
+ "fach": "bwl",
+ "name": "BWL",
+ "kurz": "Kap.",
  "kapitel": [
   {
    "nr": 1,

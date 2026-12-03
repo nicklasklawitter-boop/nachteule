@@ -421,7 +421,11 @@
         ],
         "richtig": 0,
         "erklaerung": "NPV > 0 heißt: Das Projekt erhöht das Vermögen der Eigentümer. Einzahlungen und Auszahlungen einfach zu addieren ist falsch, weil sie zu verschiedenen Zeitpunkten anfallen."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2"
+      ]
     },
     {
       "datum": "2026-12-23",
@@ -475,7 +479,10 @@
         ],
         "richtig": 1,
         "erklaerung": "Abzinsen: 1.100 / 1,1 = 1.000 €. 1.210 € wäre das Aufzinsen um ein weiteres Jahr."
-      }
+      },
+      "notizen": [
+        "fin-3"
+      ]
     },
     {
       "datum": "2026-12-29",
@@ -529,7 +536,10 @@
         ],
         "richtig": 1,
         "erklaerung": "1 + EAR = (1 + APR/k)^k = (1 + 0,12/12)^12 = 1,01^12 ≈ 1,1268. Durch den unterjährigen Zinseszins liegt der EAR über dem APR."
-      }
+      },
+      "notizen": [
+        "fin-4"
+      ]
     },
     {
       "datum": "2027-01-03",
@@ -583,7 +593,10 @@
         ],
         "richtig": 2,
         "erklaerung": "Kupon < Rendite: Die Anleihe zahlt weniger als der Markt verlangt, also ist sie weniger wert als ihr Nennwert. Kupon > y wäre Premium, Kupon = y Par."
-      }
+      },
+      "notizen": [
+        "fin-5"
+      ]
     },
     {
       "datum": "2027-01-06",
@@ -655,7 +668,10 @@
         ],
         "richtig": 0,
         "erklaerung": "Maximin vergleicht die schlechtesten Werte und nimmt davon den besten (sehr vorsichtig). Maximax vergleicht die besten Werte, der Erwartungswert summiert Wahrscheinlichkeit mal Ergebnis."
-      }
+      },
+      "notizen": [
+        "fin-6"
+      ]
     },
     {
       "datum": "2027-01-10",
@@ -691,7 +707,10 @@
         ],
         "richtig": 1,
         "erklaerung": "Fisher-Separation: Die Projektinvestition hängt nur vom Zins ab, nicht von den Vorlieben. Ungeduldig heißt leihen, geduldig heißt anlegen."
-      }
+      },
+      "notizen": [
+        "fin-7"
+      ]
     },
     {
       "datum": "2027-01-12",
@@ -745,7 +764,10 @@
         ],
         "richtig": 1,
         "erklaerung": "Auf einem segmentierten Markt gibt es keinen einheitlichen Zins mehr. Wer leiht, rechnet mit dem höheren Sollzins, wer anlegt, mit dem Habenzins. Die Trennung von Konsum und Investition bricht zusammen."
-      }
+      },
+      "notizen": [
+        "fin-8"
+      ]
     },
     {
       "datum": "2027-01-15",
@@ -799,7 +821,10 @@
         ],
         "richtig": 1,
         "erklaerung": "Nur dann gibt es genau eine IRR und sie führt zur gleichen Entscheidung wie der NPV. Bei mehreren Vorzeichenwechseln kann es mehrere oder keine IRR geben. Im Zweifel gilt immer der NPV."
-      }
+      },
+      "notizen": [
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-01-18",
@@ -853,7 +878,18 @@
         ],
         "richtig": 1,
         "erklaerung": "Barwert einer Perpetuity = C / r = 100 / 0,05 = 2.000 €. Weit entfernte Zahlungen sind abgezinst fast nichts mehr wert."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-01-21",
@@ -961,7 +997,13 @@
         ],
         "richtig": 1,
         "erklaerung": "1 + r_real = 1,05 / 1,02 ≈ 1,0294, also ca. 2,94 %. 5 % − 2 % = 3 % ist nur die Näherung."
-      }
+      },
+      "notizen": [
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5"
+      ]
     },
     {
       "datum": "2027-01-27",
@@ -1166,7 +1208,12 @@
         ],
         "richtig": 1,
         "erklaerung": "Regel 1 der Zeitreise: Beträge zu verschiedenen Zeitpunkten erst auf einen gemeinsamen Zeitpunkt auf- oder abzinsen."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3"
+      ]
     },
     {
       "datum": "2027-02-09",
@@ -1184,7 +1231,11 @@
         ],
         "richtig": 1,
         "erklaerung": "Anleihenpreis und Zins bewegen sich entgegengesetzt: Die festen Kupons werden mit dem höheren Zins stärker abgezinst."
-      }
+      },
+      "notizen": [
+        "fin-4",
+        "fin-5"
+      ]
     },
     {
       "datum": "2027-02-10",
@@ -1202,7 +1253,12 @@
         ],
         "richtig": 1,
         "erklaerung": "Bei perfektem Kapitalmarkt investiert jeder bis zum gleichen Punkt. Die Konsumwünsche werden danach über Leihen oder Anlegen erfüllt."
-      }
+      },
+      "notizen": [
+        "fin-6",
+        "fin-7",
+        "fin-8"
+      ]
     },
     {
       "datum": "2027-02-11",
@@ -1220,7 +1276,18 @@
         ],
         "richtig": 1,
         "erklaerung": "Jeder Vorzeichenwechsel kann eine weitere IRR erzeugen. Dann ist die IRR-Regel unbrauchbar, der NPV gilt immer."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-12",
@@ -1238,7 +1305,18 @@
         ],
         "richtig": 1,
         "erklaerung": "Die NPV-Regel gilt immer. Die IRR ist eine nützliche Zusatzinfo, wie empfindlich das Projekt auf den Zins reagiert."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-13",
@@ -1256,7 +1334,18 @@
         ],
         "richtig": 1,
         "erklaerung": "Bei stetiger Verzinsung gilt EAR = e^APR − 1 = e^0,1 − 1 ≈ 0,1052."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-14",
@@ -1274,7 +1363,18 @@
         ],
         "richtig": 2,
         "erklaerung": "Kupon > Rendite: Die Anleihe zahlt mehr als der Markt verlangt, deshalb kostet sie mehr als ihren Nennwert."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-15",
@@ -1292,7 +1392,18 @@
         ],
         "richtig": 1,
         "erklaerung": "Abzinsen über zwei Jahre: 1.210 / 1,1² = 1.210 / 1,21 = 1.000 €."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-16",
@@ -1310,14 +1421,36 @@
         ],
         "richtig": 1,
         "erklaerung": "Maximax ist die optimistische Regel: Sie schaut nur auf den besten möglichen Ausgang jeder Alternative."
-      }
+      },
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-17",
       "fach": "Investition und Finanzierung",
       "thema": "Klausurtag – Investition und Finanzierung um 08:00",
       "aufgabe": "Früh aufstehen, frühstücken, Taschenrechner und Ausweis nicht vergessen",
-      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd"
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "notizen": [
+        "fin-1",
+        "fin-2",
+        "fin-3",
+        "fin-4",
+        "fin-5",
+        "fin-6",
+        "fin-7",
+        "fin-8",
+        "fin-9"
+      ]
     },
     {
       "datum": "2027-02-18",

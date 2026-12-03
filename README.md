@@ -56,6 +56,20 @@ python3 werkzeuge/notizen_bauen.py
 
 Danach in `sw.js` (`VERSION`) und `app.js` (`APP_VERSION`) die Zahl um 1 erhöhen und hochladen.
 
+## Fächer-Dashboard
+
+Auf der Startseite stehen unter **🎓 Lernen** alle Fächer als Karten: Sterne, Lektionen, „% sicher“, fällige Fragen und Tage bis zur Klausur. Tippen öffnet die **Fach-Seite** mit zwei Reitern: **Lernpfad** (Sterne-Pfad) und **Lernzettel** (Zusammenfassungen offline).
+
+| Fach | Quiz | Lernzettel |
+|---|---|---|
+| BWL | `quiz/bwl.json` (10 Kapitel, 151 Fragen) | `notizen/bwl.json` |
+| Investition & Finanzierung | `quiz/finance.json` (9 Lectures, 101 Fragen) | `notizen/finance.json` |
+| Informatik I, Wirtschaftsinformatik, Analysis + LinA | noch leer („Bald verfügbar“) | – |
+
+Neues Fach füllen: Fragen-Datei in `werkzeuge/` anlegen, in `werkzeuge/quiz_bauen.py` (FAECHER) eintragen, in `quiz.js` (FAECHER) die `datei` ergänzen und in `sw.js` die Datei in DATEIEN aufnehmen.
+
+Die Finance-Fragen stehen in `werkzeuge/finance_quiz.json` (von Claude aus den Lernzetteln geschrieben, bitte gegenlesen).
+
 ## BWL-Quiz (`quiz/bwl.json`)
 
 Lernpfad mit 10 Kapiteln. Jede Lektion hat 8 gemischte Fragen: Auswahl, Wahr/Falsch, Lücke und eine eigene Antwort (Freitext mit Musterantwort und Stichwort-Check). Falsche Fragen kommen am Ende nochmal, es gibt XP und bis zu 3 Sterne.

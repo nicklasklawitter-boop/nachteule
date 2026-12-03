@@ -12,7 +12,7 @@ const SPEICHER = {
 };
 
 // Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
-const APP_VERSION = 9;
+const APP_VERSION = 10;
 
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
@@ -331,7 +331,7 @@ function spruchFuerTag() {
   spruchNr = Math.abs(Math.round(ausIso(heute()).getTime() / 86400000)) % ZITATE.length;
 }
 
-/* ---------- BWL-Notizen in der App (offline) ---------- */
+/* ---------- Lernzettel in der App (offline) ---------- */
 let notizen = [];
 function notizMitId(id) { return notizen.find((n) => n.id === id); }
 function zeigeSpickzettel() {
@@ -341,11 +341,10 @@ function zeigeSpickzettel() {
   knopf.hidden = ids.length === 0;
   knopf.dataset.ids = ids.join(',');
 }
-function zeigeNotizListe() {
-  $('#notizTitel').hidden = notizen.length === 0;
-  $('#notizListe').innerHTML = notizen.map((n) =>
-    '<button type="button" class="notiz-knopf" data-id="' + esc(n.id) + '"><b>' + esc(n.kurz) + '</b>' +
-    esc(n.titel.replace(/^Kapitel \d+ – /, '')) + '</button>').join('');
+// Seite darunter nicht mitscrollen, solange ein Vollbild-Fenster offen ist
+function scrollSperre() {
+  const offen = ['#leser', '#lektion', '#fachSeite'].some((id) => { const e = $(id); return e && !e.hidden; });
+  document.body.style.overflow = offen ? 'hidden' : '';
 }
 function leserOeffnen(ids, aktiv) {
   const liste = ids.map(notizMitId).filter(Boolean);
@@ -362,12 +361,12 @@ function leserOeffnen(ids, aktiv) {
   $('#leserInhalt').scrollTop = 0;
   const aktivKnopf = $('#leserReiter button[aria-pressed="true"]');
   if (aktivKnopf) aktivKnopf.scrollIntoView({ inline: 'center', block: 'nearest' });
-  document.body.style.overflow = 'hidden';
+  scrollSperre();
   $('#leserZu').focus();
 }
 function leserSchliessen() {
   $('#leser').hidden = true;
-  document.body.style.overflow = '';
+  scrollSperre();
 }
 
 /* ---------- 7. Woche ---------- */
@@ -483,10 +482,6 @@ function knoepfeVerbinden() {
   $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') erinnerungSchliessen(); });
   $('#notion').addEventListener('click', (e) => { if ($('#notion').classList.contains('aus')) e.preventDefault(); });
   $('#spickzettel').addEventListener('click', () => leserOeffnen($('#spickzettel').dataset.ids.split(',')));
-  $('#notizListe').addEventListener('click', (e) => {
-    const k = e.target.closest('.notiz-knopf');
-    if (k) leserOeffnen(notizen.map((n) => n.id), k.dataset.id);
-  });
   $('#leserReiter').addEventListener('click', (e) => {
     const k = e.target.closest('button');
     if (k) leserOeffnen($('#leserReiter').dataset.ids.split(','), k.dataset.id);
@@ -522,7 +517,7 @@ function knoepfeVerbinden() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#sheet').hidden) erinnerungSchliessen();
-    if (e.key === 'Escape' && !$('#leser').hidden) leserSchliessen();
+    if (e.key === 'Escape' && !$('#leser').hidden) { leserSchliessen(); e.preventDefault(); }
   });
   // Neuer Tag, während die App offen ist? Beim Zurückkehren neu zeichnen.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) allesZeigen(); });
@@ -543,15 +538,19 @@ async function start() {
     console.error(fehler);
     return;
   }
-  try {
-    const a = await fetch('notizen/bwl.json');
-    if (a.ok) notizen = (await a.json()).notizen || [];
-  } catch (e) {
-    console.warn('BWL-Notizen nicht geladen', e);
-  }
+  // Lernzettel aller Fächer (BWL, Finance …)
+  const teile = await Promise.all(['notizen/bwl.json', 'notizen/finance.json'].map(async (datei) => {
+    try {
+      const a = await fetch(datei);
+      return a.ok ? (await a.json()).notizen || [] : [];
+    } catch (e) {
+      console.warn('Notizen nicht geladen: ' + datei, e);
+      return [];
+    }
+  }));
+  notizen = teile.flat();
   knoepfeVerbinden();
   allesZeigen();
-  zeigeNotizListe();
 }
 
 start();

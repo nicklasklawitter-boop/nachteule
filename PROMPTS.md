@@ -95,3 +95,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > okay lassen wir das mit der KI erstmal brauchen aber noch dasDuolingo Lernprinzip
 
 **Ergebnis:** Verteilte Wiederholung (Gedächtnis pro Frage, Abstände 1/2/4/7/14 Tage), Knopf „Jetzt wiederholen“ mit fälligen Fragen aus allen Kapiteln, Tagesziel in XP (zählt für die Serie), Stärke pro Kapitel, Lektionen bevorzugen neue und schwache Fragen.
+
+## Prompt 10 – Finance + Fächer-Dashboard
+
+> okay packe jetzt auch noch finance dazu also die zusammenfassungen und lernzettel etc selbe prinzip aber man muss die wahl haben was man lernen möchte also vllt auf der hauptseite die fächer wie ein dashboard und dann kommt man auf diesen pfad mit den sternen die anderen fächer also wi info und analysis kannst du direkt auch dazu packen musst es aber noch nicht mit irgendeinem inhalt füllen
+
+**Ergebnis:** Fächer-Dashboard auf der Startseite (BWL, Investition & Finanzierung, Informatik I, Wirtschaftsinformatik, Analysis + LinA). Fach-Seite mit Lernpfad und Lernzetteln. Finance: 9 Lernzettel aus dem Vault + 101 Quizfragen (Auswahl, Wahr/Falsch, Lücke, Freitext). Wiederholen geht über alle Fächer oder pro Fach. Leere Fächer zeigen „Bald verfügbar“. App-Version 10.

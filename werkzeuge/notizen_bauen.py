@@ -156,7 +156,19 @@ def bloecke(zeilen):
     return "".join(out)
 
 
+def latex_lesbar(formel):
+    """Einfache LaTeX-Formeln in lesbaren Text umwandeln (die App hat keinen Formel-Renderer)."""
+    ersatz = [(r"\tilde U", "Ũ"), (r"\cdot", "·"), (r"\le", "≤"), (r"\ge", "≥"), (r"\times", "×")]
+    for alt, neu in ersatz:
+        formel = formel.replace(alt, neu)
+    formel = re.sub(r"\\sqrt\{([^}]*)\}", r"√(\1)", formel)
+    formel = re.sub(r"_\{?([0-9])\}?", lambda m: "₀₁₂₃₄₅₆₇₈₉"[int(m.group(1))], formel)
+    return formel.replace("{", "").replace("}", "").strip()
+
+
 def aufraeumen(text):
+    # $$ … $$ (Formelblock) → eigene Zeile mit lesbarer Formel
+    text = re.sub(r"\$\$\s*(.*?)\s*\$\$", lambda m: "`" + latex_lesbar(m.group(1)) + "`", text, flags=re.S)
     text = re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)  # Kopfdaten
     zeilen = text.split("\n")
     titel = ""
@@ -222,10 +234,42 @@ with open(os.path.join(ORDNER, "notizen", "bwl.json"), "w", encoding="utf-8") as
     json.dump({"fach": "BWL", "notizen": notizen}, f, ensure_ascii=False, indent=1)
     f.write("\n")
 
-# Lernplan: passende Notizen zu jedem BWL-Tag
+# ---------- Investition & Finanzierung (Finance-Lectures) ----------
+FIN_NOTION = {
+    1: notion("41427643-2ef0-81c8-9b02-f8739193e7ed"), 2: notion("41427643-2ef0-81c9-8c72-fcc564bcfbb4"),
+    3: notion("41427643-2ef0-817d-be67-fdaec60868de"), 4: notion("41427643-2ef0-810b-be1c-d81cd2e41739"),
+    5: notion("41427643-2ef0-81c6-a9d5-ffe87a21508d"), 6: notion("41b27643-2ef0-81a3-9283-d797d452b521"),
+    7: notion("41b27643-2ef0-815b-a889-e82b0e35ed6d"), 8: notion("42327643-2ef0-8154-b6f5-eda6318c9bc6"),
+    9: notion("42927643-2ef0-8149-bc3e-c8bb3374800b"),
+}
+fin = []
+for nr in sorted(FIN_NOTION):
+    datei = next(f for f in os.listdir(vl) if f.startswith(f"Finance · Lecture {nr} – "))
+    titel, md = lade(os.path.join(vl, datei))
+    fin.append({
+        "id": f"fin-{nr}",
+        "kurz": f"L {nr}",
+        "titel": titel.replace("Finance · ", ""),
+        "notion": FIN_NOTION[nr],
+        "html": bloecke(md.split("\n")),
+    })
+with open(os.path.join(ORDNER, "notizen", "finance.json"), "w", encoding="utf-8") as f:
+    json.dump({"fach": "fin", "notizen": fin}, f, ensure_ascii=False, indent=1)
+    f.write("\n")
+notizen += fin
+
+# Lernplan: passende Notizen zu jedem BWL- und Finance-Tag
 plan_pfad = os.path.join(ORDNER, "lernplan.json")
 plan = json.load(open(plan_pfad, encoding="utf-8"))
 for tag in plan["tage"]:
+    if tag["fach"] == "Investition und Finanzierung":
+        m = re.search(r"Lecture (\d+)(?:\s*[–-]\s*(\d+))?", tag["thema"])
+        if m:
+            von, bis = int(m.group(1)), int(m.group(2) or m.group(1))
+            tag["notizen"] = [f"fin-{n}" for n in range(von, bis + 1)]
+        else:
+            tag["notizen"] = [n["id"] for n in fin]  # Wiederholungstage: alle Lectures
+        continue
     if tag["fach"] != "BWL":
         continue
     m = re.search(r"Kapitel (\d+)(?:\s*[–-]\s*(\d+))?", tag["thema"])

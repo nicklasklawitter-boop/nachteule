@@ -1,5 +1,6 @@
-/* Nachteule – BWL-Quiz nach dem Duolingo-Prinzip
-   - Lernpfad mit 10 Kapiteln, je Lektion 8 gemischte Fragen (Auswahl, Wahr/Falsch, Lücke, Freitext)
+/* Nachteule – Lernen nach dem Duolingo-Prinzip, für mehrere Fächer
+   - Startseite: Fächer-Dashboard. Tippen öffnet die Fach-Seite mit Lernpfad und Lernzetteln.
+   - Lernpfad pro Fach, je Lektion 8 gemischte Fragen (Auswahl, Wahr/Falsch, Lücke, Freitext)
    - Gedächtnis pro Frage (Lernkarten-Kästchen 0–5): Richtig → Kästchen höher, später wiederholen.
      Falsch → zurück auf Kästchen 0, kommt bald wieder (Prinzip der verteilten Wiederholung).
    - „Wiederholen“: fällige Fragen aus allen Kapiteln, die schwächsten zuerst
@@ -21,9 +22,29 @@ const ABSTAND = [0, 1, 2, 4, 7, 14]; // Tage bis zur nächsten Wiederholung je K
 const ZIELE = [10, 20, 30, 50];
 const LOB = ['Super! 🎉', 'Richtig! 🦉', 'Stark! 💪', 'Genau so! ✨', 'Klasse! 🔥'];
 
-let quizDaten = null;
-let alleFragen = [];
+// Die Fächer im Dashboard. Ohne „datei“ = noch leer („Bald verfügbar“).
+// klausur = Name des Fachs in lernplan.json (für Countdown und Farbe)
+const FAECHER = [
+  { id: 'bwl', name: 'BWL', emoji: '📊', klausur: 'BWL', datei: 'quiz/bwl.json' },
+  { id: 'fin', name: 'Investition & Finanzierung', emoji: '💶', klausur: 'Investition und Finanzierung', datei: 'quiz/finance.json' },
+  { id: 'info', name: 'Informatik I', emoji: '💻', klausur: 'Informatik I' },
+  { id: 'wi', name: 'Wirtschaftsinformatik', emoji: '🧩', farbe: 'fach-4' },
+  { id: 'mathe', name: 'Analysis + Lineare Algebra', emoji: '📐', klausur: 'Analysis + Lineare Algebra' }
+];
+
+const daten = {};      // fachId → Inhalt der Quiz-Datei
+let alleFragen = [];   // alle Fragen aller Fächer (mit f.fach, f.kap, f.notiz)
 let lektion = null;
+let offenesFach = null; // id des Fachs, dessen Seite gerade offen ist
+let fachReiter = 'pfad';
+
+function fachInfo(id) { return FAECHER.find((x) => x.id === id); }
+function fachFarbe(fach) {
+  if (fach.farbe) return fach.farbe;
+  return fach.klausur && typeof fachKlasse === 'function' ? fachKlasse(fach.klausur) : 'fach-0';
+}
+function kurzKap(fachId) { return (daten[fachId] && daten[fachId].kurz) || 'Kap.'; }
+function fragenVon(fachId) { return alleFragen.filter((f) => f.fach === fachId); }
 
 /* ---------- Hilfen ---------- */
 function mischen(liste) {
@@ -56,24 +77,30 @@ function merken(f, richtig) {
   g[f.id] = e;
   schreiben(QUIZ_SPEICHER.gedaechtnis, g);
 }
-function faelligeFragen() {
+function faelligeFragen(fachId) {
   const g = gedaechtnis();
   const h = heute();
-  return alleFragen
+  return (fachId ? fragenVon(fachId) : alleFragen)
     .filter((f) => g[f.id] && g[f.id].faellig <= h)
     .sort((a, b) => (g[a.id].kasten - g[b.id].kasten) || (g[a.id].faellig < g[b.id].faellig ? -1 : 1));
 }
-function naechsteWiederholung() {
+function naechsteWiederholung(fachId) {
   const h = heute();
-  const termine = Object.values(gedaechtnis()).map((e) => e.faellig).filter((d) => d > h).sort();
+  const g = gedaechtnis();
+  const ids = fachId ? fragenVon(fachId).map((f) => f.id) : Object.keys(g);
+  const termine = ids.filter((id) => g[id]).map((id) => g[id].faellig).filter((d) => d > h).sort();
   if (!termine.length) return null;
   return { datum: termine[0], anzahl: termine.filter((d) => d === termine[0]).length };
 }
 // Stärke eines Kapitels: 0–100 %, wie weit seine Fragen in den Kästchen gestiegen sind
 function staerke(kapitel) {
+  return staerkeVon(kapitel.fragen);
+}
+function staerkeVon(fragen) {
+  if (!fragen.length) return 0;
   const g = gedaechtnis();
-  const summe = kapitel.fragen.reduce((s, f) => s + (g[f.id] ? g[f.id].kasten : 0), 0);
-  return Math.round((summe / (kapitel.fragen.length * 5)) * 100);
+  const summe = fragen.reduce((s, f) => s + (g[f.id] ? g[f.id].kasten : 0), 0);
+  return Math.round((summe / (fragen.length * 5)) * 100);
 }
 
 /* ---------- Tagesziel ---------- */
@@ -88,11 +115,43 @@ function xpGutschreiben(xp) {
   return vorher < tagesziel() && tage[heute()] >= tagesziel(); // gerade geschafft?
 }
 
-/* ---------- Startseite: Tagesziel, Wiederholen, Lernpfad ---------- */
-function zeigeQuizBereich() {
-  if (!quizDaten) return;
-  $('#xpZahl').textContent = lesen(QUIZ_SPEICHER.xp, 0);
+/* ---------- Wiederholen-Karte (Startseite: alle Fächer, Fach-Seite: nur das Fach) ---------- */
+function zeigeWiederholen(knopf, textFeld, fachId) {
   const g = gedaechtnis();
+  const faellig = faelligeFragen(fachId);
+  const gelernt = (fachId ? fragenVon(fachId) : alleFragen).some((f) => g[f.id]);
+  if (faellig.length) {
+    knopf.disabled = false;
+    knopf.innerHTML = '🔁 Jetzt wiederholen <span class="zahl-blase">' + faellig.length + '</span>';
+    let schwach = '';
+    if (fachId) {
+      const k = daten[fachId].kapitel.filter((x) => x.fragen.some((f) => g[f.id])).sort((x, y) => staerke(x) - staerke(y))[0];
+      if (k) schwach = ' (am schwächsten: ' + kurzKap(fachId) + ' ' + k.nr + ')';
+    } else {
+      const proFach = FAECHER.filter((x) => faelligeFragen(x.id).length).map((x) => fachKurzName(x) + ' ' + faelligeFragen(x.id).length);
+      if (proFach.length > 1) schwach = ' (' + proFach.join(', ') + ')';
+    }
+    textFeld.textContent = faellig.length + (faellig.length === 1 ? ' Frage ist' : ' Fragen sind') +
+      ' fällig' + schwach + '. Die Eule fragt zuerst, was noch wackelt.';
+  } else {
+    knopf.disabled = true;
+    knopf.textContent = '🔁 Wiederholen';
+    const n = naechsteWiederholung(fachId);
+    textFeld.textContent = !gelernt
+      ? 'Mach eine Lektion, dann plant die Eule deine Wiederholungen.'
+      : n ? 'Alles wiederholt ✨ Nächste Runde ' + (n.datum === plusTage(heute(), 1) ? 'morgen' : 'am ' + kurzDatum(n.datum)) +
+          ' (' + n.anzahl + (n.anzahl === 1 ? ' Frage).' : ' Fragen).')
+        : 'Alles wiederholt ✨';
+  }
+}
+function fachKurzName(fach) {
+  return fach.klausur && typeof fachKurz === 'function' ? fachKurz(fach.klausur) : fach.name;
+}
+
+/* ---------- Startseite: Tagesziel, Wiederholen, Fächer-Dashboard ---------- */
+function zeigeQuizBereich() {
+  if (!alleFragen.length) return;
+  $('#xpZahl').textContent = lesen(QUIZ_SPEICHER.xp, 0);
 
   // Tagesziel
   const ziel = tagesziel();
@@ -103,53 +162,113 @@ function zeigeQuizBereich() {
   $('#zielKnopf').textContent = '🎯 ' + ziel + ' XP';
   $('#tagesziel').classList.toggle('geschafft', geschafft);
 
-  // Wiederholen
-  const faellig = faelligeFragen();
-  const gelernt = Object.keys(g).length;
-  const wk = $('#wiederholenKnopf');
-  if (faellig.length) {
-    wk.disabled = false;
-    wk.innerHTML = '🔁 Jetzt wiederholen <span class="zahl-blase">' + faellig.length + '</span>';
-    const schwach = quizDaten.kapitel
-      .filter((k) => k.fragen.some((f) => g[f.id]))
-      .sort((a, b) => staerke(a) - staerke(b))[0];
-    $('#wiederholenText').textContent = faellig.length + (faellig.length === 1 ? ' Frage ist' : ' Fragen sind') +
-      ' fällig. Die Eule fragt zuerst, was noch wackelt' + (schwach ? ' (am schwächsten: Kap. ' + schwach.nr + ').' : '.');
-  } else {
-    wk.disabled = true;
-    wk.textContent = '🔁 Wiederholen';
-    const n = naechsteWiederholung();
-    $('#wiederholenText').textContent = !gelernt
-      ? 'Mach eine Lektion, dann plant die Eule deine Wiederholungen.'
-      : n ? 'Alles wiederholt ✨ Nächste Runde ' + (n.datum === plusTage(heute(), 1) ? 'morgen' : 'am ' + kurzDatum(n.datum)) +
-          ' (' + n.anzahl + (n.anzahl === 1 ? ' Frage).' : ' Fragen).')
-        : 'Alles wiederholt ✨';
+  zeigeWiederholen($('#wiederholenKnopf'), $('#wiederholenText'), null);
+
+  // Fächer-Dashboard
+  const fortschritt = lesen(QUIZ_SPEICHER.fortschritt, {});
+  $('#faecher').innerHTML = FAECHER.map((fach) => {
+    const d = daten[fach.id];
+    const klausur = fach.klausur && typeof klausurFuer === 'function' ? klausurFuer(fach.klausur) : null;
+    const tage = klausur ? tageZwischen(heute(), klausur.datum) : null;
+    const countdown = tage !== null && tage >= 0
+      ? '<span class="fach-countdown">' + (tage === 0 ? 'Klausur heute!' : 'Klausur in ' + tage + (tage === 1 ? ' Tag' : ' Tagen')) + '</span>' : '';
+    if (!d) {
+      return '<button type="button" class="fach-karte leer ' + fachFarbe(fach) + '" data-fach="' + fach.id + '">' +
+        '<span class="fach-emoji" aria-hidden="true">' + fach.emoji + '</span>' +
+        '<b class="fach-name">' + esc(fach.name) + '</b>' +
+        '<span class="fach-bald">Bald verfügbar</span>' + countdown + '</button>';
+    }
+    const sterne = d.kapitel.reduce((s, k) => s + (fortschritt[fach.id + '-' + k.nr] ? fortschritt[fach.id + '-' + k.nr].sterne : 0), 0);
+    const st = staerkeVon(fragenVon(fach.id));
+    const faellig = faelligeFragen(fach.id).length;
+    const fertig = d.kapitel.filter((k) => fortschritt[fach.id + '-' + k.nr]).length;
+    return '<button type="button" class="fach-karte ' + fachFarbe(fach) + '" data-fach="' + fach.id + '" ' +
+      'aria-label="' + esc(fach.name) + ': ' + fertig + ' von ' + d.kapitel.length + ' Lektionen, ' + sterne + ' Sterne, ' + st + ' Prozent sicher' +
+      (faellig ? ', ' + faellig + ' Fragen fällig' : '') + '">' +
+      (faellig ? '<span class="zahl-blase fach-faellig" aria-hidden="true">' + faellig + '</span>' : '') +
+      '<span class="fach-emoji" aria-hidden="true">' + fach.emoji + '</span>' +
+      '<b class="fach-name">' + esc(fach.name) + '</b>' +
+      '<span class="fach-werte" aria-hidden="true"><span class="gelb">★ ' + sterne + '/' + d.kapitel.length * 3 + '</span> · ' + fertig + '/' + d.kapitel.length + ' Lektionen</span>' +
+      '<span class="staerke" aria-hidden="true"><span style="width:' + st + '%"></span></span>' +
+      '<span class="staerke-zahl" aria-hidden="true">' + st + ' % sicher</span>' + countdown + '</button>';
+  }).join('');
+
+  if (offenesFach) zeigeFachSeite();
+}
+
+/* ---------- Fach-Seite: Lernpfad + Lernzettel ---------- */
+function fachOeffnen(id) {
+  const fach = fachInfo(id);
+  if (!fach) return;
+  if (!daten[id]) {
+    toast(fach.emoji + ' ' + fach.name + ': Inhalte kommen bald 🦉');
+    return;
   }
+  offenesFach = id;
+  fachReiter = 'pfad';
+  $('#fachSeite').hidden = false;
+  if (typeof scrollSperre === 'function') scrollSperre();
+  zeigeFachSeite();
+  $('#fachInhalt').scrollTop = 0;
+  $('#fachZu').focus();
+}
+function fachSchliessen() {
+  offenesFach = null;
+  $('#fachSeite').hidden = true;
+  if (typeof scrollSperre === 'function') scrollSperre();
+}
+function zeigeFachSeite() {
+  const fach = fachInfo(offenesFach);
+  const d = daten[offenesFach];
+  if (!fach || !d) return;
+  const fortschritt = lesen(QUIZ_SPEICHER.fortschritt, {});
+  const kurz = kurzKap(fach.id);
+  $('#fachSeite').className = 'fach-seite ' + fachFarbe(fach);
+  $('#fachTitel').textContent = fach.emoji + ' ' + fach.name;
+  const fertig = d.kapitel.filter((k) => fortschritt[fach.id + '-' + k.nr]).length;
+  const sterne = d.kapitel.reduce((s, k) => s + (fortschritt[fach.id + '-' + k.nr] ? fortschritt[fach.id + '-' + k.nr].sterne : 0), 0);
+  const st = staerkeVon(fragenVon(fach.id));
+  $('#fachZahlen').innerHTML =
+    '<div><b>' + fertig + '/' + d.kapitel.length + '</b><span>Lektionen</span></div>' +
+    '<div><b class="gelb">★ ' + sterne + '</b><span>von ' + d.kapitel.length * 3 + ' Sternen</span></div>' +
+    '<div><b>' + st + ' %</b><span>sicher</span></div>';
+  zeigeWiederholen($('#fachWiederholen'), $('#fachWiederholenText'), fach.id);
+
+  // Reiter
+  document.querySelectorAll('#fachReiter button').forEach((k) => k.setAttribute('aria-selected', String(k.dataset.reiter === fachReiter)));
+  $('#pfad').hidden = fachReiter !== 'pfad';
+  $('#fachZettel').hidden = fachReiter !== 'zettel';
 
   // Lernpfad
-  const fortschritt = lesen(QUIZ_SPEICHER.fortschritt, {});
-  const naechstes = quizDaten.kapitel.find((k) => !fortschritt['bwl-' + k.nr]);
-  $('#pfad').innerHTML = quizDaten.kapitel.map((k, i) => {
-    const f = fortschritt['bwl-' + k.nr];
-    const sterne = f ? f.sterne : 0;
-    const st = staerke(k);
+  const naechstes = d.kapitel.find((k) => !fortschritt[fach.id + '-' + k.nr]);
+  $('#pfad').innerHTML = d.kapitel.map((k, i) => {
+    const f = fortschritt[fach.id + '-' + k.nr];
+    const sterneK = f ? f.sterne : 0;
+    const stK = staerke(k);
     const istNaechstes = naechstes && naechstes.nr === k.nr;
     const versatz = [0, 1, 2, 1, 0, -1, -2, -1][i % 8];
     return '<li class="pfad-punkt" style="--versatz:' + versatz + '">' +
       (istNaechstes ? '<span class="pfad-start">START</span>' : '') +
       '<button type="button" class="pfad-knopf' + (f ? ' fertig' : '') + (istNaechstes ? ' naechstes' : '') + '" data-nr="' + k.nr + '" ' +
-      'aria-label="Kapitel ' + k.nr + ': ' + esc(k.titel) + (f ? ', ' + sterne + ' von 3 Sternen' : '') + ', Stärke ' + st + ' Prozent">' +
-      (f ? (sterne === 3 ? '👑' : '✓') : k.nr) + '</button>' +
-      '<span class="pfad-sterne" aria-hidden="true">' + '★'.repeat(sterne) + '<span class="leer">' + '★'.repeat(3 - sterne) + '</span></span>' +
-      '<span class="pfad-titel">Kap. ' + k.nr + ' · ' + esc(k.titel) + '</span>' +
-      (st > 0 ? '<span class="staerke" aria-hidden="true"><span style="width:' + st + '%"></span></span><span class="staerke-zahl">' + st + ' % sicher</span>' : '') +
+      'aria-label="' + kurz + ' ' + k.nr + ': ' + esc(k.titel) + (f ? ', ' + sterneK + ' von 3 Sternen' : '') + ', Stärke ' + stK + ' Prozent">' +
+      (f ? (sterneK === 3 ? '👑' : '✓') : k.nr) + '</button>' +
+      '<span class="pfad-sterne" aria-hidden="true">' + '★'.repeat(sterneK) + '<span class="leer">' + '★'.repeat(3 - sterneK) + '</span></span>' +
+      '<span class="pfad-titel">' + kurz + ' ' + k.nr + ' · ' + esc(k.titel) + '</span>' +
+      (stK > 0 ? '<span class="staerke" aria-hidden="true"><span style="width:' + stK + '%"></span></span><span class="staerke-zahl">' + stK + ' % sicher</span>' : '') +
       '</li>';
   }).join('');
+
+  // Lernzettel (aus app.js: notizen)
+  const zettel = (typeof notizen !== 'undefined' ? notizen : []).filter((n) => n.id.startsWith(fach.id + '-'));
+  $('#fachZettel').innerHTML = zettel.length
+    ? zettel.map((n) => '<button type="button" class="notiz-knopf" data-id="' + esc(n.id) + '"><b>' + esc(n.kurz) + '</b>' +
+        esc(n.titel.replace(/^(Kapitel|Lecture) \d+ – /, '')) + '</button>').join('')
+    : '<p class="leise">Noch keine Lernzettel für dieses Fach.</p>';
 }
 
 /* ---------- Lektion zusammenstellen ---------- */
-function lektionStarten(nr) {
-  const kapitel = quizDaten.kapitel.find((k) => k.nr === nr);
+function lektionStarten(fachId, nr) {
+  const kapitel = daten[fachId] && daten[fachId].kapitel.find((k) => k.nr === nr);
   if (!kapitel) return;
   const g = gedaechtnis();
   const kasten = (f) => (g[f.id] ? g[f.id].kasten : -1); // neue Fragen zuerst, dann die schwachen
@@ -159,10 +278,10 @@ function lektionStarten(nr) {
     auswahl.push(...passend.slice(0, anzahl));
   });
   const liste = mischen(auswahl.filter((f) => f.typ !== 'freitext')).concat(auswahl.filter((f) => f.typ === 'freitext'));
-  lektionOeffnen({ art: 'kapitel', kapitel, liste });
+  lektionOeffnen({ art: 'kapitel', fach: fachId, kapitel, liste });
 }
-function wiederholungStarten() {
-  const faellig = faelligeFragen().slice(0, WIEDERHOLUNG_ANZAHL);
+function wiederholungStarten(fachId) {
+  const faellig = faelligeFragen(fachId).slice(0, WIEDERHOLUNG_ANZAHL);
   if (!faellig.length) return;
   const liste = faellig.filter((f) => f.typ !== 'freitext').concat(faellig.filter((f) => f.typ === 'freitext'));
   lektionOeffnen({ art: 'wiederholung', kapitel: null, liste });
@@ -170,14 +289,14 @@ function wiederholungStarten() {
 function lektionOeffnen(daten) {
   lektion = Object.assign(daten, { pos: 0, gesamt: daten.liste.length, richtigErst: 0, xp: 0, vorbei: false });
   $('#lektion').hidden = false;
-  document.body.style.overflow = 'hidden';
+  if (typeof scrollSperre === 'function') scrollSperre();
   zeigeFrage();
 }
 function lektionSchliessen() {
   if (lektion && !lektion.vorbei && lektion.pos > 0 &&
       !confirm('Lektion abbrechen? Beantwortete Fragen sind gemerkt, die XP dieser Lektion aber nicht.')) return;
   $('#lektion').hidden = true;
-  document.body.style.overflow = '';
+  if (typeof scrollSperre === 'function') scrollSperre();
   lektion = null;
   zeigeQuizBereich();
   if (typeof zeigeAufgabe === 'function') zeigeAufgabe();
@@ -210,7 +329,8 @@ function zeigeFrage() {
   if (lektion.pos >= lektion.gesamt) marke = '<span class="marke nochmal">🔁 Nochmal versuchen</span>';
   else if (!g) marke = '<span class="marke neu">✨ Neu</span>';
   else if (g.kasten === 0) marke = '<span class="marke schwach">💪 Hattest du falsch</span>';
-  const herkunft = lektion.art === 'wiederholung' ? '<span class="marke kap">Kap. ' + f.kap + '</span>' : '';
+  const herkunft = lektion.art === 'wiederholung'
+    ? '<span class="marke kap">' + esc(fachKurzName(fachInfo(f.fach))) + ' · ' + kurzKap(f.fach) + ' ' + f.kap + '</span>' : '';
   let html = '<p class="lektion-typ">' + herkunft + marke + '<span class="typ-name">' + TYP_TITEL[f.typ] + '</span></p>';
 
   if (f.typ === 'auswahl') {
@@ -334,7 +454,7 @@ function ergebnisZeigen(richtig, text, freitext) {
   const wann = ersterVersuch && richtig && g
     ? '<p class="rm-wann">🗓️ Die Eule fragt das wieder ' + (ABSTAND[g.kasten] === 1 ? 'morgen' : 'in ' + ABSTAND[g.kasten] + ' Tagen') + '.</p>'
     : '';
-  const notiz = 'bwl-' + f.kap;
+  const notiz = f.notiz;
   $('#lektionRueckmeldung').innerHTML =
     '<p class="rm-titel">' + (richtig ? zufall(LOB) : (freitext ? 'Kommt nochmal dran 💪' : 'Nicht ganz 😕')) + '</p>' +
     (freitext && richtig ? '' : '<p class="rm-text">' + text + '</p>') + wann +
@@ -360,7 +480,7 @@ function lektionFertig() {
   const zielGeschafft = xpGutschreiben(lektion.xp);
   const istKapitel = lektion.art === 'kapitel';
   if (istKapitel) {
-    const id = 'bwl-' + lektion.kapitel.nr;
+    const id = lektion.fach + '-' + lektion.kapitel.nr;
     const fortschritt = lesen(QUIZ_SPEICHER.fortschritt, {});
     const alt = fortschritt[id];
     fortschritt[id] = { sterne: Math.max(sterne, alt ? alt.sterne : 0), beste: Math.max(quote, alt ? alt.beste : 0) };
@@ -378,7 +498,7 @@ function lektionFertig() {
     '<div class="lektion-ende">' +
     '<img src="icons/icon.svg" alt="" width="120" height="120" class="ende-eule">' +
     '<h2>' + (istKapitel ? 'Lektion geschafft!' : 'Wiederholung geschafft!') + '</h2>' +
-    '<p class="leise">' + (istKapitel ? 'Kapitel ' + lektion.kapitel.nr + ' · ' + esc(lektion.kapitel.titel) : 'Fragen aus mehreren Kapiteln') + '</p>' +
+    '<p class="leise">' + (istKapitel ? esc(fachInfo(lektion.fach).name) + ' · ' + kurzKap(lektion.fach) + ' ' + lektion.kapitel.nr + ' · ' + esc(lektion.kapitel.titel) : 'Fragen aus mehreren Kapiteln und Fächern') + '</p>' +
     (istKapitel ? '<div class="ende-sterne" aria-label="' + sterne + ' von 3 Sternen">' + '★'.repeat(sterne) + '<span class="leer">' + '★'.repeat(3 - sterne) + '</span></div>' : '') +
     '<div class="ende-zahlen">' +
     '<div><b>+' + lektion.xp + '</b><span>XP</span></div>' +
@@ -392,31 +512,57 @@ function lektionFertig() {
     (istKapitel ? '<button type="button" class="knopf-umriss" id="nochmalKnopf">🔁 Nochmal üben</button>' : '') +
     '</div>';
   const nk = $('#nochmalKnopf');
-  if (nk) nk.addEventListener('click', () => lektionStarten(lektion.kapitel.nr));
+  if (nk) nk.addEventListener('click', () => lektionStarten(lektion.fach, lektion.kapitel.nr));
   lektion.vorbei = true;
   if (typeof eulenFreude === 'function') eulenFreude();
 }
 
 /* ---------- Start ---------- */
 async function quizStart() {
-  try {
-    const a = await fetch('quiz/bwl.json');
-    if (!a.ok) throw new Error('HTTP ' + a.status);
-    quizDaten = await a.json();
-  } catch (e) {
-    console.warn('Quiz nicht geladen', e);
-    return;
-  }
+  await Promise.all(FAECHER.filter((x) => x.datei).map(async (fach) => {
+    try {
+      const a = await fetch(fach.datei);
+      if (!a.ok) throw new Error('HTTP ' + a.status);
+      daten[fach.id] = await a.json();
+    } catch (e) {
+      console.warn('Quiz nicht geladen: ' + fach.id, e);
+    }
+  }));
   alleFragen = [];
-  quizDaten.kapitel.forEach((k) => k.fragen.forEach((f) => { f.kap = k.nr; alleFragen.push(f); }));
-  $('#quizPfad').hidden = false;
+  FAECHER.forEach((fach) => {
+    if (!daten[fach.id]) return;
+    daten[fach.id].kapitel.forEach((k) => k.fragen.forEach((f) => {
+      f.fach = fach.id; f.kap = k.nr; f.notiz = k.notiz || fach.id + '-' + k.nr;
+      alleFragen.push(f);
+    }));
+  });
+  if (!alleFragen.length) return;
+  $('#lernen').hidden = false;
   zeigeQuizBereich();
 
+  $('#faecher').addEventListener('click', (e) => {
+    const k = e.target.closest('.fach-karte');
+    if (k) fachOeffnen(k.dataset.fach);
+  });
+  $('#fachZu').addEventListener('click', fachSchliessen);
+  $('#fachReiter').addEventListener('click', (e) => {
+    const k = e.target.closest('button');
+    if (!k) return;
+    fachReiter = k.dataset.reiter;
+    zeigeFachSeite();
+  });
+  $('#fachZettel').addEventListener('click', (e) => {
+    const k = e.target.closest('.notiz-knopf');
+    if (!k) return;
+    const ids = Array.from(document.querySelectorAll('#fachZettel .notiz-knopf')).map((x) => x.dataset.id);
+    leserOeffnen(ids, k.dataset.id);
+  });
+  $('#fachWiederholen').addEventListener('click', () => wiederholungStarten(offenesFach));
   $('#pfad').addEventListener('click', (e) => {
     const k = e.target.closest('.pfad-knopf');
-    if (k) lektionStarten(Number(k.dataset.nr));
+    if (k) lektionStarten(offenesFach, Number(k.dataset.nr));
   });
-  $('#wiederholenKnopf').addEventListener('click', wiederholungStarten);
+  $('#wiederholenKnopf').addEventListener('click', () => wiederholungStarten(null));
   $('#zielKnopf').addEventListener('click', () => {
     const neu = ZIELE[(ZIELE.indexOf(tagesziel()) + 1) % ZIELE.length];
     schreiben(QUIZ_SPEICHER.ziel, neu);
@@ -431,7 +577,9 @@ async function quizStart() {
     pruefen();
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !$('#lektion').hidden && $('#leser').hidden) lektionSchliessen();
+    if (e.key !== 'Escape' || e.defaultPrevented || !$('#leser').hidden) return;
+    if (!$('#lektion').hidden) lektionSchliessen();
+    else if (!$('#fachSeite').hidden) fachSchliessen();
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) zeigeQuizBereich(); });
 }

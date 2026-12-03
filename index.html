@@ -42,7 +42,7 @@
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 9 · Lernen wie Duolingo</p>
+    <p class="leise klein">App-Version 10 · Fächer-Dashboard</p>
   </section>
 
   <main id="inhalt">
@@ -106,13 +106,13 @@
     <!-- 2. Quiz zum Vortag -->
     <section class="karte" id="quiz"></section>
 
-    <!-- BWL-Quiz im Lektions-Stil -->
-    <section class="quiz-pfad" id="quizPfad" hidden>
+    <!-- Lernen: Tagesziel, Wiederholen, Fächer-Dashboard -->
+    <section class="lernen" id="lernen" hidden>
       <div class="pfad-kopf">
-        <h2 class="abschnitt">🎯 BWL-Quiz</h2>
+        <h2 class="abschnitt">🎓 Lernen</h2>
         <span class="xp-anzeige">⚡ <span id="xpZahl">0</span> XP</span>
       </div>
-      <p class="leise klein">Lernen wie bei Duolingo: kurze Lektionen, die Eule wiederholt, was noch wackelt.</p>
+      <p class="leise klein">Wie bei Duolingo: Fach wählen, kurze Lektionen, die Eule wiederholt, was noch wackelt.</p>
 
       <div class="karte tagesziel" id="tagesziel">
         <div class="ziel-kopf">
@@ -128,7 +128,8 @@
         <p class="leise klein" id="wiederholenText"></p>
       </div>
 
-      <ol class="pfad" id="pfad"></ol>
+      <h3 class="unter-titel">Deine Fächer</h3>
+      <div class="faecher" id="faecher"></div>
     </section>
 
     <!-- 5. Countdown -->
@@ -146,9 +147,6 @@
     <h2 class="abschnitt">Deine nächsten Tage</h2>
     <ul class="woche" id="woche"></ul>
 
-    <!-- BWL-Notizen offline -->
-    <h2 class="abschnitt" id="notizTitel" hidden>📚 BWL-Notizen <span class="leise klein">auch offline</span></h2>
-    <section class="notiz-liste" id="notizListe"></section>
 
     <!-- 8. Erinnerung -->
     <button type="button" class="knopf-umriss" id="erinnerung">🔔 Erinnerung aktivieren</button>
@@ -174,6 +172,27 @@
   </div>
 
   <!-- Quiz-Lektion -->
+  <!-- Fach-Seite: Lernpfad mit Sternen + Lernzettel -->
+  <div class="fach-seite" id="fachSeite" role="dialog" aria-modal="true" aria-labelledby="fachTitel" hidden>
+    <header class="fach-kopf">
+      <button type="button" class="leser-zu" id="fachZu" aria-label="Zurück zu den Fächern">‹ Fächer</button>
+      <h2 id="fachTitel"></h2>
+    </header>
+    <div class="fach-inhalt" id="fachInhalt">
+      <div class="fach-zahlen" id="fachZahlen"></div>
+      <div class="karte wiederholen">
+        <button type="button" class="knopf-gelb" id="fachWiederholen" disabled>🔁 Wiederholen</button>
+        <p class="leise klein" id="fachWiederholenText"></p>
+      </div>
+      <div class="fach-reiter" id="fachReiter" role="tablist">
+        <button type="button" role="tab" data-reiter="pfad" aria-selected="true">🛤️ Lernpfad</button>
+        <button type="button" role="tab" data-reiter="zettel" aria-selected="false">📚 Lernzettel</button>
+      </div>
+      <ol class="pfad" id="pfad"></ol>
+      <div class="notiz-liste" id="fachZettel" hidden></div>
+    </div>
+  </div>
+
   <div class="lektion" id="lektion" role="dialog" aria-modal="true" aria-label="Quiz-Lektion" hidden>
     <header class="lektion-kopf">
       <button type="button" class="lektion-zu" id="lektionZu" aria-label="Lektion schließen">✕</button>
