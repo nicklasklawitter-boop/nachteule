@@ -1,0 +1,54 @@
+# Verwendete Prompts – „Nachteule“
+
+Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 2026.
+
+## Prompt 1 – Auftrag
+
+> Baue mir einen Prototyp: „Nachteule“, eine Lern-Erinnerungs-Web-App für mein Studium (Wirtschaftsinformatik, Uni Münster, 1. Semester). Sie soll als PWA auf dem iPhone-Home-Bildschirm installierbar sein und offline laufen.
+>
+> ZWECK
+> Jeden Morgen erinnert mich die Eule daran, was ich heute lernen muss, fragt Stoff vom Vortag ab und motiviert mich bis zur Klausur.
+>
+> FUNKTIONEN (alle in der Demo sichtbar)
+> 1. Morgennachricht als Startbildschirm, als Sprechblase der Eule, z. B.:
+>    „Guten Morgen, raus aus den Federn! Heute steht an: [Thema]. Noch [X] Tage bis zur Klausur in [Fach]. Du schaffst das, viel Erfolg beim Lernen!“
+> 2. Quizfrage zum Thema vom VORTAG (Wiederholung, nicht zum heutigen, noch ungelernten Thema). Multiple Choice mit Feedback richtig/falsch und kurzer Erklärung.
+> 3. Tagesaufgabe abhaken + Streak (Serie in Tagen), gespeichert in localStorage.
+> 4. Button „Zu deinen Notizen“ öffnet den Link zur passenden Notion-Seite des heutigen Themas.
+> 5. Countdown in Tagen bis zu jeder Klausur:
+>    - BWL: 18.12.2026, 16:30
+>    - Informatik I: 06.02.2027
+>    - Investition und Finanzierung: 17.02.2027, 08:00
+>    - Analysis + Lineare Algebra: 24.02.2027, 08:00
+> 6. Wechselnde Motivationssprüche.
+> 7. Kleine Wochenübersicht: was an den nächsten Tagen ansteht.
+> 8. Button „Erinnerung aktivieren“: Push-Benachrichtigung jeden Morgen nur angedeutet (Hinweis, dass das in der fertigen Version per Push kommt). Kein Server, kein Backend.
+>
+> DATEN
+> Lernplan als JSON-Datei (lernplan.json), pro Tag: Datum, Fach, Thema, Notion-Link, Quizfrage (Frage, Antwortoptionen, richtige Antwort, Erklärung). Lege 10 Beispieltage ab heute mit Platzhalter-Links an, die ich später ersetze. Für die Demo: ein Schalter, mit dem ich ein Datum simulieren kann.
+>
+> DESIGN
+> - Grundfarbe dunkles Marineblau (Nacht-Stimmung), Nachrichten in weißen Sprechblasen
+> - Freundlich und etwas verspielt im Stil von Lern-Apps, aber übersichtlich, mobil zuerst
+> - Maskottchen und App-Icon: eine eigene Eule (KEINE Kopie eines bekannten Maskottchens): verspielt, braunes Gesicht, schwarz-weiß fast karierter Körper, gelber Schnabel. Als SVG zeichnen, auch als App-Icon im Manifest.
+> - App-Name: „Nachteule“
+>
+> TECHNIK
+> Einfaches HTML/CSS/JavaScript ohne Build-Schritt, mit manifest.json und Service Worker (offline, installierbar). Klein, stabil, schnell verständlich.
+>
+> VORGEHEN
+> - Zeig mir zuerst 2–3 Layout-Varianten zur Auswahl, bevor du die gewählte baust.
+> - Es ist für eine 3-minütige Live-Demo in meiner Abschlusspräsentation – stabil und ohne Internet vorführbar.
+> - Sag mir am Ende, wie ich die App aufs iPhone bekomme (z. B. kostenlos hosten über GitHub Pages).
+> - Schreib am Ende alle Prompts auf, die ich verwendet habe, damit ich sie in der Präsentation angeben kann.
+>
+> NICHT BAUEN (nur als Ausblick in der Präsentation erwähnen)
+> Offline-Karteikarten mit Anki-Wiederholungsprinzip direkt in der App.
+
+**Ergebnis:** Claude zeigte drei Layout-Skizzen: A Chat-Verlauf, B Karten-Übersicht, C Reiter unten.
+
+## Prompt 2 – Auswahl
+
+> B Karten-Übersicht
+
+**Ergebnis:** Fertige PWA mit allen 8 Funktionen, Lernplan mit 10 Beispieltagen (plus Vortag für das erste Quiz), eigener Eule als SVG und App-Icon. Getestet: Funktionen, Datum-Simulation und Offline-Betrieb.

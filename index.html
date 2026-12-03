@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nachteule</title>
+  <meta name="description" content="Die Nachteule erinnert dich jeden Morgen an deinen Lernstoff bis zur Klausur.">
+  <meta name="theme-color" content="#0f1b3d">
+
+  <!-- PWA: installierbar machen -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Nachteule">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Kopfzeile -->
+  <header class="kopf">
+    <div>
+      <h1>Nachteule</h1>
+      <p id="datum" class="leise"></p>
+    </div>
+    <button id="demoKnopf" class="demo-knopf" type="button" aria-expanded="false" aria-controls="demoPanel">Demo</button>
+  </header>
+
+  <!-- Demo-Bereich: Datum simulieren -->
+  <section id="demoPanel" class="demo-panel" hidden>
+    <label class="schalter">
+      <input type="checkbox" id="simSchalter">
+      <span class="schalter-bahn"><span class="schalter-knopf"></span></span>
+      <span>Datum simulieren</span>
+    </label>
+    <div class="sim-zeile">
+      <button type="button" id="simZurueck" class="rund" aria-label="Einen Tag zurück">‹</button>
+      <input type="date" id="simDatum">
+      <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
+    </div>
+    <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
+  </section>
+
+  <main id="inhalt">
+
+    <!-- 1. Morgennachricht -->
+    <section class="hero">
+      <div class="eule" id="eule" aria-hidden="true">
+        <svg viewBox="0 0 200 210" class="eule-svg">
+          <defs>
+            <pattern id="karo" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(12)">
+              <rect width="18" height="18" fill="#f7f4ee"/>
+              <rect width="9" height="9" fill="#1d1d22"/>
+              <rect x="9" y="9" width="9" height="9" fill="#1d1d22"/>
+            </pattern>
+          </defs>
+          <g fill="#f6c344"><ellipse cx="80" cy="199" rx="13" ry="6"/><ellipse cx="120" cy="199" rx="13" ry="6"/></g>
+          <g class="fluegel-l"><ellipse cx="46" cy="142" rx="15" ry="34" fill="#2a2a30" transform="rotate(18 46 142)"/></g>
+          <g class="fluegel-r"><ellipse cx="154" cy="142" rx="15" ry="34" fill="#2a2a30" transform="rotate(-18 154 142)"/></g>
+          <ellipse cx="100" cy="140" rx="60" ry="58" fill="url(#karo)" stroke="#1d1d22" stroke-width="4"/>
+          <path d="M54 46 L60 8 L84 34Z" fill="#6e4422" stroke-linejoin="round"/>
+          <path d="M146 46 L140 8 L116 34Z" fill="#6e4422" stroke-linejoin="round"/>
+          <circle cx="100" cy="66" r="50" fill="#8b5a2b"/>
+          <circle cx="78" cy="66" r="24" fill="#b07a45"/>
+          <circle cx="122" cy="66" r="24" fill="#b07a45"/>
+          <circle cx="78" cy="66" r="17" fill="#fff"/>
+          <circle cx="122" cy="66" r="17" fill="#fff"/>
+          <circle cx="81" cy="68" r="8.5" fill="#15151a"/>
+          <circle cx="125" cy="68" r="8.5" fill="#15151a"/>
+          <circle cx="84" cy="64" r="3" fill="#fff"/>
+          <circle cx="128" cy="64" r="3" fill="#fff"/>
+          <g class="lider" fill="#8b5a2b">
+            <ellipse cx="78" cy="66" rx="18.5" ry="18.5"/>
+            <ellipse cx="122" cy="66" rx="18.5" ry="18.5"/>
+          </g>
+          <circle cx="58" cy="88" r="6" fill="#f2a1a1" opacity=".75"/>
+          <circle cx="142" cy="88" r="6" fill="#f2a1a1" opacity=".75"/>
+          <path d="M91 83 L109 83 L100 99Z" fill="#f6c344" stroke="#d9a21e" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="sprechblase" id="morgen" aria-live="polite"></div>
+    </section>
+
+    <!-- 3. Tagesaufgabe + Serie -->
+    <section class="reihe">
+      <div class="kachel serie">
+        <span class="kachel-titel">Serie</span>
+        <span class="serie-zahl"><span id="serieZahl">0</span> 🔥</span>
+        <span class="leise klein" id="serieText">Tage am Stück</span>
+      </div>
+      <button type="button" class="kachel aufgabe" id="aufgabeKnopf" aria-pressed="false">
+        <span class="kachel-titel">Tagesaufgabe</span>
+        <span class="haken" aria-hidden="true"></span>
+        <span class="klein" id="aufgabeText"></span>
+      </button>
+    </section>
+
+    <!-- 4. Notion -->
+    <a id="notion" class="knopf-gelb" href="#" target="_blank" rel="noopener">Zu deinen Notizen ↗</a>
+
+    <!-- 2. Quiz zum Vortag -->
+    <section class="karte" id="quiz"></section>
+
+    <!-- 5. Countdown -->
+    <h2 class="abschnitt">Countdown bis zur Klausur</h2>
+    <section class="countdowns" id="countdowns"></section>
+
+    <!-- 6. Motivation -->
+    <button type="button" class="karte spruch" id="spruch" aria-label="Anderen Spruch zeigen">
+      <span class="spruch-text" id="spruchText"></span>
+      <span class="leise klein">Tippen für einen neuen Spruch</span>
+    </button>
+
+    <!-- 7. Woche -->
+    <h2 class="abschnitt">Deine nächsten Tage</h2>
+    <ul class="woche" id="woche"></ul>
+
+    <!-- 8. Erinnerung -->
+    <button type="button" class="knopf-umriss" id="erinnerung">🔔 Erinnerung aktivieren</button>
+
+    <p class="fuss leise klein">Prototyp · funktioniert offline · deine Daten bleiben auf diesem Gerät</p>
+  </main>
+
+  <!-- Erinnerungs-Hinweis -->
+  <div class="sheet-hintergrund" id="sheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitel">
+      <div class="push-vorschau">
+        <img src="icons/icon.svg" alt="" width="38" height="38">
+        <div>
+          <div class="push-kopf"><b>Nachteule</b><span>07:00</span></div>
+          <div class="push-text" id="pushText"></div>
+        </div>
+      </div>
+      <h2 id="sheetTitel">Erinnerung jeden Morgen um 7:00</h2>
+      <p>In der fertigen Version schickt dir die Nachteule jeden Morgen eine <b>Push-Benachrichtigung</b> wie oben, auch wenn die App geschlossen ist.</p>
+      <p class="leise klein">Im Prototyp ist das nur angedeutet: Es gibt keinen Server, deshalb wird noch nichts verschickt.</p>
+      <button type="button" class="knopf-gelb" id="sheetOk">Alles klar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

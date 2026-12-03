@@ -1,0 +1,58 @@
+/* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
+   Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
+const CACHE = 'nachteule-v1';
+
+const DATEIEN = [
+  './',
+  'index.html',
+  'style.css',
+  'app.js',
+  'lernplan.json',
+  'manifest.json',
+  'icons/icon.svg',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(DATEIEN)));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((namen) => Promise.all(namen.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
+      .then(() => self.clients.claim())
+  );
+});
+
+// Erst aus dem Speicher antworten (schnell + offline), im Hintergrund aktualisieren.
+self.addEventListener('fetch', (event) => {
+  const anfrage = event.request;
+  if (anfrage.method !== 'GET' || new URL(anfrage.url).origin !== self.location.origin) return;
+
+  event.respondWith(
+    caches.open(CACHE).then(async (cache) => {
+      const gespeichert = await cache.match(anfrage, { ignoreSearch: true });
+      const ausDemNetz = fetch(anfrage)
+        .then((antwort) => {
+          if (antwort && antwort.ok) cache.put(anfrage, antwort.clone());
+          return antwort;
+        })
+        .catch(() => null);
+
+      if (gespeichert) {
+        event.waitUntil(ausDemNetz);
+        return gespeichert;
+      }
+      const netz = await ausDemNetz;
+      if (netz) return netz;
+      // Offline und nicht im Speicher: Startseite zeigen
+      if (anfrage.mode === 'navigate') return cache.match('index.html');
+      return new Response('Offline', { status: 503 });
+    })
+  );
+});

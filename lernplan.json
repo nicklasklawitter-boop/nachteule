@@ -1,0 +1,165 @@
+{
+  "klausuren": [
+    { "fach": "BWL", "kurz": "BWL", "datum": "2026-12-18", "uhrzeit": "16:30" },
+    { "fach": "Informatik I", "kurz": "Info I", "datum": "2027-02-06", "uhrzeit": "" },
+    { "fach": "Investition und Finanzierung", "kurz": "InvFin", "datum": "2027-02-17", "uhrzeit": "08:00" },
+    { "fach": "Analysis + Lineare Algebra", "kurz": "Mathe", "datum": "2027-02-24", "uhrzeit": "08:00" }
+  ],
+  "tage": [
+    {
+      "datum": "2026-12-01",
+      "fach": "BWL",
+      "thema": "Ökonomisches Prinzip",
+      "aufgabe": "Skript Kapitel 1 lesen und Maximal-/Minimalprinzip mit eigenen Beispielen erklären",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-oekonomisches-prinzip",
+      "quiz": {
+        "frage": "Was besagt das Minimalprinzip?",
+        "optionen": [
+          "Mit gegebenen Mitteln ein möglichst großes Ergebnis erreichen",
+          "Ein vorgegebenes Ergebnis mit möglichst wenig Mitteln erreichen",
+          "Möglichst wenig produzieren, um Kosten zu sparen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Beim Minimalprinzip ist das Ziel fest vorgegeben, gespart wird beim Einsatz der Mittel. Beim Maximalprinzip sind die Mittel fest."
+      }
+    },
+    {
+      "datum": "2026-12-02",
+      "fach": "BWL",
+      "thema": "Kostenrechnung: fixe und variable Kosten",
+      "aufgabe": "Kapitel Kostenrechnung lesen und 5 Übungsaufgaben rechnen",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-kostenrechnung",
+      "quiz": {
+        "frage": "Welche Kosten sind typischerweise variabel?",
+        "optionen": [
+          "Miete für die Lagerhalle",
+          "Gehalt der Geschäftsführung",
+          "Materialkosten pro produziertem Stück"
+        ],
+        "richtig": 2,
+        "erklaerung": "Variable Kosten ändern sich mit der Produktionsmenge. Miete und feste Gehälter fallen unabhängig von der Menge an, sie sind fix."
+      }
+    },
+    {
+      "datum": "2026-12-03",
+      "fach": "Informatik I",
+      "thema": "Rekursion in Racket",
+      "aufgabe": "Drei rekursive Funktionen auf Listen in DrRacket schreiben",
+      "notion": "https://www.notion.so/PLATZHALTER-info-rekursion",
+      "quiz": {
+        "frage": "Was braucht jede rekursive Funktion, damit sie irgendwann endet?",
+        "optionen": [
+          "Einen Basisfall (Abbruchbedingung)",
+          "Eine Schleife mit Zähler",
+          "Mindestens zwei Parameter"
+        ],
+        "richtig": 0,
+        "erklaerung": "Der Basisfall, z. B. (empty? liste), stoppt die Rekursion. Ohne ihn ruft sich die Funktion endlos selbst auf."
+      }
+    },
+    {
+      "datum": "2026-12-04",
+      "fach": "BWL",
+      "thema": "Break-even-Analyse",
+      "aufgabe": "Break-even-Formel herleiten und 3 Aufgaben aus der Übung lösen",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-break-even",
+      "quiz": {
+        "frage": "Fixkosten 10.000 €, Preis 50 €/Stück, variable Kosten 30 €/Stück. Wo liegt der Break-even-Punkt?",
+        "optionen": ["200 Stück", "333 Stück", "500 Stück"],
+        "richtig": 2,
+        "erklaerung": "Break-even = Fixkosten ÷ Deckungsbeitrag pro Stück = 10.000 € ÷ (50 € − 30 €) = 500 Stück."
+      }
+    },
+    {
+      "datum": "2026-12-05",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Folgen und Grenzwerte",
+      "aufgabe": "Übungsblatt Folgen: Aufgaben 1–4",
+      "notion": "https://www.notion.so/PLATZHALTER-mathe-folgen",
+      "quiz": {
+        "frage": "Gegen welchen Wert konvergiert die Folge aₙ = 1/n?",
+        "optionen": ["0", "1", "Sie divergiert"],
+        "richtig": 0,
+        "erklaerung": "Je größer n wird, desto kleiner wird 1/n. Die Folge kommt der 0 beliebig nahe, der Grenzwert ist also 0."
+      }
+    },
+    {
+      "datum": "2026-12-06",
+      "fach": "BWL",
+      "thema": "Produktionsfaktoren nach Gutenberg",
+      "aufgabe": "Übersicht der Produktionsfaktoren als Mindmap in Notion anlegen",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-produktionsfaktoren",
+      "quiz": {
+        "frage": "Welcher ist nach Gutenberg ein dispositiver Faktor?",
+        "optionen": ["Werkstoffe", "Geschäfts- und Betriebsleitung", "Betriebsmittel"],
+        "richtig": 1,
+        "erklaerung": "Der dispositive Faktor plant, organisiert und kontrolliert. Werkstoffe, Betriebsmittel und ausführende Arbeit sind Elementarfaktoren."
+      }
+    },
+    {
+      "datum": "2026-12-07",
+      "fach": "BWL",
+      "thema": "Rechtsformen: GmbH und AG",
+      "aufgabe": "Tabelle GmbH vs. AG erstellen (Kapital, Haftung, Organe)",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-rechtsformen",
+      "quiz": {
+        "frage": "Wie hoch ist das Mindeststammkapital einer GmbH?",
+        "optionen": ["1 €", "25.000 €", "50.000 €"],
+        "richtig": 1,
+        "erklaerung": "Eine GmbH braucht 25.000 € Stammkapital. 50.000 € ist das Grundkapital einer AG, 1 € reicht bei der UG (haftungsbeschränkt)."
+      }
+    },
+    {
+      "datum": "2026-12-08",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Matrizenmultiplikation",
+      "aufgabe": "5 Matrizenprodukte von Hand rechnen und mit Rechner prüfen",
+      "notion": "https://www.notion.so/PLATZHALTER-mathe-matrizen",
+      "quiz": {
+        "frage": "Eine 2×3-Matrix wird mit einer 3×4-Matrix multipliziert. Welches Format hat das Ergebnis?",
+        "optionen": ["3×3", "2×4", "Das Produkt ist nicht definiert"],
+        "richtig": 1,
+        "erklaerung": "Die inneren Zahlen (3 und 3) müssen gleich sein, die äußeren (2 und 4) ergeben das Format: 2×4."
+      }
+    },
+    {
+      "datum": "2026-12-09",
+      "fach": "BWL",
+      "thema": "Marketing-Mix (4P)",
+      "aufgabe": "Die 4P an einem Lieblingsprodukt durchspielen",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-marketing-mix",
+      "quiz": {
+        "frage": "Zu welchem „P“ des Marketing-Mix gehört Werbung?",
+        "optionen": ["Product", "Place", "Promotion"],
+        "richtig": 2,
+        "erklaerung": "Promotion ist die Kommunikationspolitik: Werbung, Verkaufsförderung, PR. Place meint den Vertrieb."
+      }
+    },
+    {
+      "datum": "2026-12-10",
+      "fach": "Investition und Finanzierung",
+      "thema": "Kapitalwertmethode",
+      "aufgabe": "Kapitalwert für 2 Investitionen berechnen und vergleichen",
+      "notion": "https://www.notion.so/PLATZHALTER-invfin-kapitalwert",
+      "quiz": {
+        "frage": "Wann ist eine Investition nach der Kapitalwertmethode vorteilhaft?",
+        "optionen": ["Wenn der Kapitalwert größer als 0 ist", "Wenn die Auszahlungen sinken", "Wenn der Zinssatz größer als 0 ist"],
+        "richtig": 0,
+        "erklaerung": "Ein positiver Kapitalwert heißt: Die Investition bringt mehr als die Anlage zum Kalkulationszins. Dann lohnt sie sich."
+      }
+    },
+    {
+      "datum": "2026-12-11",
+      "fach": "BWL",
+      "thema": "Bilanz: Aktiva und Passiva",
+      "aufgabe": "Eine Beispielbilanz aufstellen und erklären",
+      "notion": "https://www.notion.so/PLATZHALTER-bwl-bilanz",
+      "quiz": {
+        "frage": "Auf welcher Seite der Bilanz steht das Eigenkapital?",
+        "optionen": ["Aktivseite", "Passivseite", "In der Gewinn- und Verlustrechnung"],
+        "richtig": 1,
+        "erklaerung": "Die Passivseite zeigt, woher das Kapital kommt: Eigenkapital und Fremdkapital. Die Aktivseite zeigt, wofür es verwendet wird."
+      }
+    }
+  ]
+}
