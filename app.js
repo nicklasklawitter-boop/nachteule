@@ -456,6 +456,12 @@ start();
 
 // Service Worker: macht die App offline-fähig
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  // Neue App-Version installiert? Einmal neu laden, damit sie sofort sichtbar ist.
+  const hatteVersion = !!navigator.serviceWorker.controller;
+  let neuGeladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hatteVersion && !neuGeladen) { neuGeladen = true; location.reload(); }
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service Worker nicht registriert', e));
   });

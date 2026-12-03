@@ -1,6 +1,6 @@
 /* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
    Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
-const CACHE = 'nachteule-v2';
+const CACHE = 'nachteule-v3';
 
 const DATEIEN = [
   './',
@@ -33,6 +33,21 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const anfrage = event.request;
   if (anfrage.method !== 'GET' || new URL(anfrage.url).origin !== self.location.origin) return;
+
+  // Lernplan: zuerst aus dem Netz (immer aktuell), offline aus dem Speicher
+  if (new URL(anfrage.url).pathname.endsWith('lernplan.json')) {
+    event.respondWith(
+      caches.open(CACHE).then((cache) =>
+        fetch(anfrage)
+          .then((antwort) => {
+            if (antwort && antwort.ok) cache.put(anfrage, antwort.clone());
+            return antwort;
+          })
+          .catch(() => cache.match(anfrage, { ignoreSearch: true }))
+      )
+    );
+    return;
+  }
 
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
