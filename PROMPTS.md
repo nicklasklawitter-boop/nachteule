@@ -52,3 +52,22 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > B Karten-Übersicht
 
 **Ergebnis:** Fertige PWA mit allen 8 Funktionen, Lernplan mit 10 Beispieltagen (plus Vortag für das erste Quiz), eigener Eule als SVG und App-Icon. Getestet: Funktionen, Datum-Simulation und Offline-Betrieb.
+
+## Prompt 3 – App mit Leben füllen
+
+> okay habe ja jetzt eine demo aber wie fülle ich die app mit leben dass sie wirklich individuell genutzt werden könnte
+> → Antwort: „Ja, echter Lernplan“
+
+**Ergebnis:** Echter Lernplan 02.–18.12. bis zur BWL-Klausur. Die Quizfragen kommen aus den eigenen Kapitel-Quizzen im Obsidian-Vault, die Notion-Links führen zu den echten Notizseiten.
+
+## Prompt 4 – Bis Februar planen
+
+> Ja, bis Februar planen
+
+**Ergebnis:** Der Plan reicht jetzt bis 24.02.2027 (78 Tage): Informatik I, Investition & Finanzierung und Mathe, freie Tage über die Feiertage. Freie Tage unterbrechen die Serie nicht mehr.
+
+## Prompt 5 – Zitat des Tages
+
+> packe zu jeder täglichen push um 7 uhr morgens noch einen motivationsspruch fürs leben den tag oder was auch immer von einer berühmten person oder charakter aus einem film
+
+**Ergebnis:** 23 Zitate von berühmten Personen und Filmfiguren (z. B. Yoda, Dumbledore, Gandalf, Goethe, Marie Curie). Jeden Tag kommt eins in der 7-Uhr-Push-Vorschau und auf der Spruch-Karte, mit Name und Film. Tippen zeigt das nächste.
