@@ -1,6 +1,8 @@
 # 🦉 Nachteule – Lern-Erinnerungs-App (Prototyp)
 
 Jeden Morgen erinnert dich die Eule, was heute dran ist, fragt Stoff vom Vortag ab und zählt die Tage bis zur Klausur.
+**Live:** https://nicklasklawitter-boop.github.io/nachteule/
+
 Reines HTML/CSS/JavaScript, kein Build-Schritt, kein Server-Code. Läuft offline und ist als App installierbar (PWA).
 
 ## Dateien
@@ -54,6 +56,16 @@ python3 -m http.server 8000
 ```
 
 Dann im Browser `http://localhost:8000` öffnen.
+
+## Änderungen hochladen
+
+Im Ordner im Terminal:
+
+```bash
+git add -A && git commit -m "Lernplan aktualisiert" && git push
+```
+
+Nach 1–2 Minuten ist die neue Version online. Vorher in `sw.js` die Cache-Version hochzählen.
 
 ## Aufs iPhone bringen (kostenlos über GitHub Pages)
 
