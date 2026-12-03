@@ -41,8 +41,9 @@
       <input type="date" id="simDatum">
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
+    <button type="button" id="beispielVerlauf" class="text-knopf">📅 Beispiel-Lernverlauf einfüllen (für die Präsi)</button>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 10 · Fächer-Dashboard</p>
+    <p class="leise klein">App-Version 11 · Klausur-Ampel & Probeklausur</p>
   </section>
 
   <main id="inhalt">
@@ -132,6 +133,19 @@
       <div class="faecher" id="faecher"></div>
     </section>
 
+    <!-- Lern-Kalender: Wärmebild der letzten 12 Wochen -->
+    <section class="kalender-bereich" id="kalenderBereich" hidden>
+      <h2 class="abschnitt">📅 Dein Lern-Kalender</h2>
+      <div class="karte kalender-karte">
+        <div class="kalender-monate" id="kalenderMonate" aria-hidden="true"></div>
+        <div class="kalender" id="kalender" role="img"></div>
+        <div class="kalender-fuss">
+          <span class="klein leise" id="kalenderText"></span>
+          <span class="kalender-legende" aria-hidden="true">weniger <i class="s0"></i><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i> mehr</span>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Countdown -->
     <h2 class="abschnitt">Countdown bis zur Klausur</h2>
     <section class="countdowns" id="countdowns"></section>
@@ -179,10 +193,15 @@
       <h2 id="fachTitel"></h2>
     </header>
     <div class="fach-inhalt" id="fachInhalt">
+      <div class="karte klausur-check" id="klausurCheck"></div>
       <div class="fach-zahlen" id="fachZahlen"></div>
       <div class="karte wiederholen">
         <button type="button" class="knopf-gelb" id="fachWiederholen" disabled>🔁 Wiederholen</button>
         <p class="leise klein" id="fachWiederholenText"></p>
+      </div>
+      <div class="karte pruefung-karte">
+        <button type="button" class="knopf-umriss" id="pruefungKnopf">⏱️ Probeklausur starten</button>
+        <p class="leise klein" id="pruefungText"></p>
       </div>
       <div class="fach-reiter" id="fachReiter" role="tablist">
         <button type="button" role="tab" data-reiter="pfad" aria-selected="true">🛤️ Lernpfad</button>
@@ -223,5 +242,6 @@
 
   <script src="app.js"></script>
   <script src="quiz.js"></script>
+  <script src="fortschritt.js"></script>
 </body>
 </html>

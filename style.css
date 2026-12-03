@@ -485,3 +485,81 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .fach-reiter button[aria-selected="true"] { background: var(--gelb); color: var(--nacht); }
 #fachZettel { margin-top: 10px; }
 .fach-karte:last-child:nth-child(odd) { grid-column: span 2; min-height: 0; }
+
+/* ===== Eule reagiert ===== */
+.rm-kopf { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.rm-kopf .rm-titel { margin: 0; }
+.mini-eule { position: relative; width: 50px; flex-shrink: 0; }
+.mini-eule svg { width: 100%; height: auto; display: block; overflow: visible; }
+.mini-eule.gross { width: 120px; margin: 0 auto; }
+.mini-eule.freude { animation: huepfen .6s ease 2; }
+.mini-eule.freude .fluegel-l, .mini-eule.jubel .fluegel-l, .mini-eule.combo .fluegel-l { animation: winken-l .3s ease 4; }
+.mini-eule.freude .fluegel-r, .mini-eule.jubel .fluegel-r, .mini-eule.combo .fluegel-r { animation: winken-r .3s ease 4; }
+.mini-eule.jubel { animation: huepfen .8s ease-in-out infinite; }
+.mini-eule.jubel .fluegel-l { animation: winken-l .4s ease infinite; }
+.mini-eule.jubel .fluegel-r { animation: winken-r .4s ease infinite; }
+.mini-eule.combo { animation: salto .9s ease; }
+.mini-eule.traurig { animation: sacken .7s ease forwards; }
+.mini-eule.traurig .lider ellipse, .mini-eule.mutig .lider ellipse { animation: none; transform: scaleY(.5); }
+.mini-eule.mutig { animation: nicken 1.6s ease-in-out infinite; }
+.mini-eule .traene { position: absolute; left: 22%; top: 30%; font-size: 13px; animation: tropfen 1.4s ease-in infinite; }
+.mini-eule.gross .traene { font-size: 24px; }
+.mini-eule .funken { position: absolute; right: -10px; top: -8px; font-size: 18px; animation: reinploppen .5s ease; }
+@keyframes salto { 40% { transform: translateY(-18px) rotate(180deg); } 80% { transform: translateY(0) rotate(360deg); } 100% { transform: rotate(360deg); } }
+@keyframes sacken { to { transform: rotate(-10deg) translateY(4px); } }
+@keyframes nicken { 50% { transform: rotate(6deg); } }
+@keyframes tropfen { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(26px); opacity: 0; } }
+
+/* ===== Klausur-Ampel ===== */
+.ampel { font-size: 12px; font-weight: 700; }
+.ampel.gruen, .check-wert.gruen { color: var(--gruen); }
+.ampel.gelb, .check-wert.gelb { color: var(--gelb); }
+.ampel.rot, .check-wert.rot { color: var(--rot); }
+.klausur-check { margin-bottom: 10px; }
+.klausur-check p { margin: 8px 0; line-height: 1.4; }
+.check-kopf { display: flex; gap: 14px; align-items: center; }
+.check-kopf > div:last-child { display: flex; flex-direction: column; }
+.check-wert { font-size: 34px; line-height: 1.1; }
+.ampel-gross { display: flex; flex-direction: column; gap: 5px; background: #0b1430; border-radius: 14px; padding: 7px; }
+.ampel-gross i { width: 18px; height: 18px; border-radius: 50%; background: #26324f; display: block; }
+.ampel-gross.rot .r { background: var(--rot); box-shadow: 0 0 12px var(--rot); }
+.ampel-gross.gelb .y { background: var(--gelb); box-shadow: 0 0 12px var(--gelb); }
+.ampel-gross.gruen .g { background: var(--gruen); box-shadow: 0 0 12px var(--gruen); }
+.heute-dran {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; text-align: left;
+  background: var(--nacht-3); color: var(--text); border: 2px solid var(--gelb); border-radius: 14px; padding: 10px 34px 10px 12px; font: inherit; cursor: pointer;
+}
+.heute-dran.fertig { border-color: var(--gruen); }
+.heute-dran .pfeil { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 26px; color: var(--gelb); }
+
+/* ===== Probeklausur ===== */
+.pruefung-karte .knopf-umriss { width: 100%; }
+.pruefung-karte p { margin: 6px 0 0; }
+.marke.pruefung { background: #3b2a5c; color: #d6c2ff; }
+.lektion-xp.knapp { color: var(--rot); animation: pulsieren 1s ease-in-out infinite; }
+.note-gross { font-size: 20px; margin: 8px 0 2px; }
+.note-gross b { font-size: 52px; color: var(--gelb); margin-left: 6px; }
+.ende-unter { font-size: 16px; text-align: left; margin: 14px 0 6px; }
+.kap-auswertung { list-style: none; padding: 0; margin: 0 0 10px; text-align: left; }
+.kap-auswertung li { display: grid; grid-template-columns: 82px 1fr 40px 30px; gap: 8px; align-items: center; padding: 4px 0; font-size: 14px; }
+.kap-auswertung .staerke { width: 100%; }
+.kap-auswertung li.schwach .staerke span { background: var(--rot); }
+.kap-auswertung .text-knopf { text-decoration: none; font-size: 18px; padding: 0; }
+.falsch-liste { text-align: left; background: var(--nacht-2); border-radius: 14px; padding: 8px 12px; margin: 8px 0; }
+.falsch-liste summary { font-weight: 700; cursor: pointer; }
+.falsch-eintrag { border-top: 1px solid var(--linie); padding: 6px 0; }
+.falsch-eintrag p { margin: 2px 0; }
+.rot { color: var(--rot); } .gruen { color: var(--gruen); }
+
+/* ===== Lern-Kalender ===== */
+.kalender-karte { padding: 12px; }
+.kalender-monate, .kalender { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.kalender-monate span { font-size: 11px; color: var(--text-2); height: 16px; white-space: nowrap; }
+.kalender { grid-template-rows: repeat(7, auto); grid-auto-flow: column; }
+.kalender span { aspect-ratio: 1; border-radius: 5px; cursor: pointer; }
+.kalender .zukunft { border: 1px dashed #2f458055; cursor: default; }
+.kalender .heute { outline: 2px solid var(--gelb); outline-offset: 1px; }
+.s0 { background: #2a3d78; } .s1 { background: #1f5a45; } .s2 { background: #2b8a5c; } .s3 { background: #3cc47a; } .s4 { background: #7ff0a8; }
+.kalender-fuss { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.kalender-legende { font-size: 11px; color: var(--text-2); display: flex; align-items: center; gap: 3px; }
+.kalender-legende i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }

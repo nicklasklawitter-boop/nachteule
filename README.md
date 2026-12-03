@@ -70,6 +70,14 @@ Neues Fach füllen: Fragen-Datei in `werkzeuge/` anlegen, in `werkzeuge/quiz_bau
 
 Die Finance-Fragen stehen in `werkzeuge/finance_quiz.json` (von Claude aus den Lernzetteln geschrieben, bitte gegenlesen).
 
+## Klausur-Ampel, Probeklausur, Lern-Kalender (`fortschritt.js`)
+
+- **Klausur-Ampel 🟢🟡🔴:** Auf jeder Fach-Karte und oben auf der Fach-Seite. Bereitschaft = halb „wie viel Stoff durch“, halb „wie sicher“ (Gedächtnis-Kästchen). Die **Prognose** rechnet dein Tempo der letzten 7 Tage bis zum Klausurtag hoch (Annahme: durchgearbeiteter Stoff erreicht mit Wiederholungen etwa 70 % Sicherheit). Ab 75 % grün, ab 50 % gelb.
+- **🦉 Heute dran:** konkrete Empfehlung (erst fällige Fragen, sonst die nächsten Lektionen, verteilt auf die Tage bis zur Klausur mit 2 Tagen Puffer). Antippen startet sie direkt.
+- **⏱️ Probeklausur:** 20 Fragen aus allen Kapiteln, 15 Minuten, ohne Rückmeldung zwischendurch. Am Ende Note (1,0–5,0), Auswertung pro Kapitel mit 📖-Link zum Lernzettel und Liste der falschen Antworten. Falsche Fragen landen in der Wiederholung. Beste Note wird gespeichert.
+- **📅 Lern-Kalender:** Wärmebild der letzten 12 Wochen (je grüner, desto mehr XP). Tippen auf ein Kästchen zeigt den Tag. Für die Präsentation: Demo → „Beispiel-Lernverlauf einfüllen“.
+- **Eulen-Reaktionen:** Die Eule aus der Morgennachricht freut sich, macht bei 3/5/7 richtigen in Folge einen Salto, schaut traurig bei Fehlern und reagiert am Ende auf Sterne bzw. Note.
+
 ## BWL-Quiz (`quiz/bwl.json`)
 
 Lernpfad mit 10 Kapiteln. Jede Lektion hat 8 gemischte Fragen: Auswahl, Wahr/Falsch, Lücke und eine eigene Antwort (Freitext mit Musterantwort und Stichwort-Check). Falsche Fragen kommen am Ende nochmal, es gibt XP und bis zu 3 Sterne.
