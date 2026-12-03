@@ -1,6 +1,6 @@
 /* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
    Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
-const CACHE = 'nachteule-v4';
+const CACHE = 'nachteule-v5';
 
 const DATEIEN = [
   './',
@@ -17,7 +17,7 @@ const DATEIEN = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(DATEIEN)));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(DATEIEN.map((d) => new Request(d, { cache: 'reload' })))));
   self.skipWaiting();
 });
 
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
   if (new URL(anfrage.url).pathname.endsWith('lernplan.json')) {
     event.respondWith(
       caches.open(CACHE).then((cache) =>
-        fetch(anfrage)
+        fetch(anfrage.url, { cache: 'no-cache' })
           .then((antwort) => {
             if (antwort && antwort.ok) cache.put(anfrage, antwort.clone());
             return antwort;
@@ -52,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const gespeichert = await cache.match(anfrage, { ignoreSearch: true });
-      const ausDemNetz = fetch(anfrage)
+      const ausDemNetz = fetch(anfrage.url, { cache: 'no-cache' })
         .then((antwort) => {
           if (antwort && antwort.ok) cache.put(anfrage, antwort.clone());
           return antwort;
