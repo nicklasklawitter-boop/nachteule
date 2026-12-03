@@ -12,7 +12,7 @@ const SPEICHER = {
 };
 
 // Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
-const APP_VERSION = 8;
+const APP_VERSION = 9;
 
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
@@ -170,8 +170,16 @@ function zeigeMorgen() {
 function erledigteTage() {
   return new Set(lesen(SPEICHER.erledigt, []));
 }
+// Lerntage für die Serie: Tagesaufgabe abgehakt ODER Quiz-Tagesziel erreicht
+function lerntage() {
+  const tage = erledigteTage();
+  const ziel = lesen('nachteule.tagesziel', 20);
+  const xpTage = lesen('nachteule.xpTage', {});
+  Object.keys(xpTage).forEach((d) => { if (xpTage[d] >= ziel) tage.add(d); });
+  return tage;
+}
 function serieBerechnen() {
-  const fertig = erledigteTage();
+  const fertig = lerntage();
   const ersterTag = plan.tage.length ? plan.tage[0].datum : heute();
   let tag = heute();
   if (!fertig.has(tag)) tag = plusTage(tag, -1); // heute noch offen: Serie von gestern zählt weiter
@@ -365,7 +373,7 @@ function leserSchliessen() {
 /* ---------- 7. Woche ---------- */
 function zeigeWoche() {
   const h = heute();
-  const fertig = erledigteTage();
+  const fertig = lerntage();
   let html = '';
   for (let i = 0; i < 7; i++) {
     const d = plusTage(h, i);
@@ -463,6 +471,7 @@ function allesZeigen() {
   zeigeSpruch(false);
   zeigeWoche();
   zeigeErinnerungsKnopf();
+  if (typeof zeigePfad === 'function') zeigePfad(); // Quiz-Bereich (quiz.js)
 }
 
 /* ---------- Bedienung verbinden ---------- */
@@ -503,6 +512,8 @@ function knoepfeVerbinden() {
       schreiben(SPEICHER.erledigt, []);
       schreiben('nachteule.quiz', {});
       schreiben('nachteule.xp', 0);
+      schreiben('nachteule.xpTage', {});
+      schreiben('nachteule.gedaechtnis', {});
       if (typeof zeigePfad === 'function') zeigePfad();
       schreiben(SPEICHER.erinnerung, false);
       allesZeigen();

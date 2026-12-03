@@ -42,7 +42,7 @@
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 8 · mit BWL-Quiz</p>
+    <p class="leise klein">App-Version 9 · Lernen wie Duolingo</p>
   </section>
 
   <main id="inhalt">
@@ -112,7 +112,22 @@
         <h2 class="abschnitt">🎯 BWL-Quiz</h2>
         <span class="xp-anzeige">⚡ <span id="xpZahl">0</span> XP</span>
       </div>
-      <p class="leise klein">10 Kapitel · Auswahl, Wahr/Falsch, Lücke und eigene Antworten</p>
+      <p class="leise klein">Lernen wie bei Duolingo: kurze Lektionen, die Eule wiederholt, was noch wackelt.</p>
+
+      <div class="karte tagesziel" id="tagesziel">
+        <div class="ziel-kopf">
+          <span class="kachel-titel">Tagesziel</span>
+          <button type="button" class="ziel-knopf" id="zielKnopf" aria-label="Tagesziel ändern">🎯 20 XP</button>
+        </div>
+        <div class="ziel-leiste"><span id="zielBalken"></span></div>
+        <span class="klein" id="zielText"></span>
+      </div>
+
+      <div class="karte wiederholen">
+        <button type="button" class="knopf-gelb" id="wiederholenKnopf" disabled>🔁 Wiederholen</button>
+        <p class="leise klein" id="wiederholenText"></p>
+      </div>
+
       <ol class="pfad" id="pfad"></ol>
     </section>
 

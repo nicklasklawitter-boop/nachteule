@@ -68,6 +68,14 @@ Lernpfad mit 10 Kapiteln. Jede Lektion hat 8 gemischte Fragen: Auswahl, Wahr/Fal
 python3 werkzeuge/quiz_bauen.py
 ```
 
+### Lernprinzip wie Duolingo
+
+- **Gedächtnis pro Frage:** Jede Frage liegt in einem Kästchen von 0 bis 5. Richtig → ein Kästchen höher, und sie kommt erst später wieder: nach 1, 2, 4, 7, dann 14 Tagen. Falsch → zurück auf 0, sie kommt noch am selben Tag wieder.
+- **„🔁 Jetzt wiederholen“:** fällige Fragen aus allen Kapiteln, die schwächsten zuerst.
+- **Tagesziel:** 10, 20, 30 oder 50 XP, umschalten mit Tippen. Erreicht = Lerntag, zählt für die Serie (auch an freien Tagen).
+- **Stärke pro Kapitel:** Balken „… % sicher“ im Lernpfad. Lektionen nehmen zuerst neue und schwache Fragen.
+- **Demo:** Mit der Datum-Simulation einen Tag weiterspringen, dann sieht man die fälligen Wiederholungen.
+
 ## Lokal testen
 
 Am einfachsten: **Doppelklick auf `Nachteule starten.command`**. Es öffnet sich ein Terminal-Fenster und der Browser mit der App. Fenster offen lassen, zum Beenden schließen.

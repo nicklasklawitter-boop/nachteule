@@ -334,6 +334,31 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .pfad-sterne .leer, .ende-sterne .leer { color: var(--linie); }
 .pfad-titel { font-size: 12px; color: var(--text-2); max-width: 150px; text-align: center; line-height: 1.2; margin-bottom: 6px; }
 
+/* Tagesziel + Wiederholen */
+.tagesziel, .wiederholen { margin: 8px 0; display: flex; flex-direction: column; gap: 8px; }
+.ziel-kopf { display: flex; justify-content: space-between; align-items: center; }
+.ziel-knopf { background: var(--nacht-3); color: var(--gelb); border: 0; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 700; font-size: 14px; cursor: pointer; }
+.ziel-leiste { height: 14px; background: var(--nacht-3); border-radius: 999px; overflow: hidden; }
+.ziel-leiste span { display: block; height: 100%; width: 0; background: var(--gelb); border-radius: 999px; transition: width .5s ease; box-shadow: inset 0 -3px 0 #0002, inset 0 3px 0 #fff4; }
+.tagesziel.geschafft .ziel-leiste span, .ende-ziel.geschafft .ziel-leiste span { background: var(--gruen); }
+.tagesziel.geschafft #zielText { color: var(--gruen); font-weight: 700; }
+.wiederholen .knopf-gelb { width: 100%; }
+.wiederholen .knopf-gelb:disabled { opacity: .45; }
+.wiederholen p { margin: 0; }
+.zahl-blase { display: inline-block; min-width: 22px; padding: 1px 7px; margin-left: 6px; border-radius: 999px; background: var(--rot); color: #fff; font-size: 14px; }
+.staerke { display: block; width: 90px; height: 6px; background: var(--nacht-3); border-radius: 999px; overflow: hidden; }
+.staerke span { display: block; height: 100%; background: var(--gruen); }
+.staerke-zahl { font-size: 11px; color: var(--text-2); margin: 2px 0 6px; }
+.marke { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin: 0 6px 4px 0; }
+.marke.neu { background: #1d3a73; color: #9cc6ff; }
+.marke.schwach { background: #4a2a1f; color: #ffb38a; }
+.marke.nochmal { background: #4a2a1f; color: #ffb38a; }
+.marke.kap { background: var(--nacht-3); color: var(--text-2); }
+.typ-name { display: block; }
+.rm-wann { margin: 4px 0 0; font-size: 14px; color: #b6f5cf; }
+.ende-ziel { background: var(--nacht-2); border: 2px solid var(--linie); border-radius: 16px; padding: 12px; margin: 0 0 16px; }
+.ende-ziel p { margin: 8px 0 0; font-weight: 700; }
+
 /* ===== BWL-Quiz: Lektion ===== */
 .lektion {
   position: fixed; inset: 0; z-index: 22; background: var(--nacht); display: flex; flex-direction: column;
@@ -348,7 +373,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .lektion-inhalt.rein { animation: reinGleiten .3s ease; }
 @keyframes reinGleiten { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 .lektion-typ { color: var(--text-2); font-weight: 700; font-size: 14px; margin: 4px 0 6px; }
-.lektion-typ .nochmal { display: block; color: #ffb38a; margin-bottom: 2px; }
 .lektion-frage { font-size: 21px; line-height: 1.35; margin: 0 0 18px; }
 .option.gewaehlt { border-color: #7ab8ff; background: #1d3a73; }
 .option.gewaehlt.falsch { border-color: var(--rot); background: #4a1f2a; }

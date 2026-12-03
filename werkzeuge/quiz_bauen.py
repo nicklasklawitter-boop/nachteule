@@ -4,6 +4,7 @@ Aufruf (im Ordner Nachteule-App):
     python3 werkzeuge/quiz_bauen.py
 Danach Versionsnummer in sw.js und app.js hochzählen und hochladen.
 """
+import hashlib
 import json
 import os
 import sys
@@ -34,6 +35,11 @@ for nr in range(1, 11):
             assert f["musterantwort"] and f["stichworte"], f
         else:
             raise ValueError(f)
+        # Feste ID aus dem Fragetext: bleibt gleich, auch wenn sich die Reihenfolge ändert
+        text = f.get("frage") or f.get("aussage") or f.get("satz")
+        f["id"] = f"bwl{nr}-" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+    ids = [f["id"] for f in fragen]
+    assert len(ids) == len(set(ids)), f"Doppelte Frage in Kapitel {nr}"
     kapitel.append({"nr": nr, "titel": TITEL[nr], "notiz": f"bwl-{nr}", "fragen": fragen})
 
 os.makedirs(os.path.join(ORDNER, "quiz"), exist_ok=True)

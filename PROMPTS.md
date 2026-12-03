@@ -83,3 +83,15 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > wichtig wäre, dass man natürlich auch quizze wie bei duolingo auf der app hat wir machen das als demo dann mal für bwl das da quizze sind für kapitel 1-10 wo man längere antworten geben kann aber auch wahr falsch etc
 
 **Ergebnis:** Lernpfad „🎯 BWL-Quiz“ mit 10 Kapiteln (151 Fragen). Jede Lektion hat 8 gemischte Fragen: Auswahl (aus den Vault-Quizzen), Wahr/Falsch, Lückentext und eine Freitext-Antwort. Bei der Freitext-Antwort prüft die App Stichworte, zeigt eine Musterantwort, und man bewertet sich selbst. Dazu Fortschrittsbalken, XP, Sterne, Wiederholung falscher Fragen und ein Link zu den passenden Notizen.
+
+## Prompt 8 – Weiterdenken: Lernen unterwegs + KI
+
+> okay müssen jetzt etwas weiter denken theoretisch hätte ich gern, dass man auch so mit der app lernen kann und es wie duolingo unterwegs zum lernen nutzen kann. Neben dieser funktion wäre auch gut, wenn eine art KI da drin stecken würde, die direkt lernzettel, vorlesungen etc für einen zusammenfassen kann und diese dann für den lernfortschritt berücksichtigt
+
+**Ergebnis:** Konzept mit drei Bausteinen (Lernen unterwegs, KI-Zusammenfasser, Lernfortschritt) und drei Wegen für die KI (eigener Schlüssel, eigener Server, KI vorab). Die KI ist bewusst erst Ausblick.
+
+## Prompt 9 – Duolingo-Lernprinzip
+
+> okay lassen wir das mit der KI erstmal brauchen aber noch dasDuolingo Lernprinzip
+
+**Ergebnis:** Verteilte Wiederholung (Gedächtnis pro Frage, Abstände 1/2/4/7/14 Tage), Knopf „Jetzt wiederholen“ mit fälligen Fragen aus allen Kapiteln, Tagesziel in XP (zählt für die Serie), Stärke pro Kapitel, Lektionen bevorzugen neue und schwache Fragen.
