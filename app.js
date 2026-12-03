@@ -11,20 +11,35 @@ const SPEICHER = {
   erinnerung: 'nachteule.erinnerung'
 };
 
-const SPRUECHE = [
-  'Kleine Schritte jeden Tag ergeben am Ende einen großen Weg.',
-  'Eulen sehen auch im Dunkeln. Du findest dich auch im Stoff zurecht.',
-  'Nicht perfekt, aber dran bleiben. Das zählt.',
-  'Jede Wiederholung macht dein Wissen ein Stück fester.',
-  'Heute lernen, an der Klausur entspannt lächeln.',
-  'Du musst nicht alles heute schaffen. Nur das von heute.',
-  'Fehler im Quiz sind gut: Jetzt weißt du, was du noch üben kannst.',
-  'Eine Stunde konzentriert schlägt drei Stunden halbherzig.',
-  'Dein zukünftiges Ich bedankt sich für heute.',
-  'Pausen gehören zum Lernen dazu. Wasser trinken nicht vergessen!',
-  'Serie halten: Auch 15 Minuten zählen als Lerntag.',
-  'Erst verstehen, dann auswendig lernen.'
+// Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
+const ZITATE = [
+  { text: 'Tu es oder tu es nicht. Es gibt kein Versuchen.', wer: 'Yoda', quelle: 'Star Wars: Das Imperium schlägt zurück' },
+  { text: 'Es sind unsere Entscheidungen, die zeigen, wer wir wirklich sind, viel mehr als unsere Fähigkeiten.', wer: 'Albus Dumbledore', quelle: 'Harry Potter und die Kammer des Schreckens' },
+  { text: 'Wir müssen nur entscheiden, was wir mit der Zeit anfangen, die uns gegeben ist.', wer: 'Gandalf', quelle: 'Der Herr der Ringe' },
+  { text: 'Warum fallen wir? Damit wir lernen, uns wieder aufzurappeln.', wer: 'Thomas Wayne', quelle: 'Batman Begins' },
+  { text: 'Einfach schwimmen, einfach schwimmen!', wer: 'Dorie', quelle: 'Findet Nemo' },
+  { text: 'Gestern ist Geschichte, morgen ein Rätsel, aber heute ist ein Geschenk.', wer: 'Meister Oogway', quelle: 'Kung Fu Panda' },
+  { text: 'Carpe diem. Nutzt den Tag!', wer: 'John Keating', quelle: 'Der Club der toten Dichter' },
+  { text: 'Es zählt nicht, wie hart du zuschlagen kannst, sondern wie viel du einstecken kannst und trotzdem weitermachst.', wer: 'Rocky Balboa', quelle: 'Rocky Balboa' },
+  { text: 'Die Vergangenheit kann wehtun. Aber du kannst davor weglaufen oder von ihr lernen.', wer: 'Rafiki', quelle: 'Der König der Löwen' },
+  { text: 'Aus großer Kraft folgt große Verantwortung.', wer: 'Onkel Ben', quelle: 'Spider-Man' },
+  { text: 'Möge die Macht mit dir sein.', wer: 'Han Solo', quelle: 'Star Wars' },
+  { text: 'Ich komme wieder.', wer: 'Der Terminator', quelle: 'Terminator' },
+  { text: 'Jeder kann kochen!', wer: 'Auguste Gusteau', quelle: 'Ratatouille' },
+  { text: 'Das habe ich noch nie vorher versucht, also bin ich völlig sicher, dass ich es schaffe.', wer: 'Pippi Langstrumpf', quelle: 'Astrid Lindgren' },
+  { text: 'Es ist nicht genug zu wissen, man muss auch anwenden; es ist nicht genug zu wollen, man muss auch tun.', wer: 'Johann Wolfgang von Goethe', quelle: '' },
+  { text: 'Nicht weil es schwer ist, wagen wir es nicht, sondern weil wir es nicht wagen, ist es schwer.', wer: 'Seneca', quelle: '' },
+  { text: 'Man braucht nichts im Leben zu fürchten, man muss nur alles verstehen.', wer: 'Marie Curie', quelle: '' },
+  { text: 'Phantasie ist wichtiger als Wissen.', wer: 'Albert Einstein', quelle: '' },
+  { text: 'Ich bin immer und immer wieder gescheitert. Und genau deshalb habe ich Erfolg.', wer: 'Michael Jordan', quelle: '' },
+  { text: 'Wer kämpft, kann verlieren. Wer nicht kämpft, hat schon verloren.', wer: 'Bertolt Brecht', quelle: '' },
+  { text: 'Man muss das Unmögliche versuchen, um das Mögliche zu erreichen.', wer: 'Hermann Hesse', quelle: '' },
+  { text: 'Bleibt hungrig, bleibt tollkühn.', wer: 'Steve Jobs', quelle: 'Rede in Stanford, 2005' },
+  { text: 'Das Leben ist wie eine Schachtel Pralinen. Man weiß nie, was man kriegt.', wer: 'Forrest Gump', quelle: 'Forrest Gump' }
 ];
+function zitatText(z) {
+  return '„' + z.text + '“ – ' + z.wer + (z.quelle && z.quelle !== z.wer ? ' (' + z.quelle + ')' : '');
+}
 
 const WOCHENTAGE = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
 const MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli',
@@ -154,11 +169,14 @@ function erledigteTage() {
 }
 function serieBerechnen() {
   const fertig = erledigteTage();
+  const ersterTag = plan.tage.length ? plan.tage[0].datum : heute();
   let tag = heute();
   if (!fertig.has(tag)) tag = plusTage(tag, -1); // heute noch offen: Serie von gestern zählt weiter
   let anzahl = 0;
-  while (fertig.has(tag)) {
-    anzahl++;
+  while (tag >= ersterTag) {
+    if (fertig.has(tag)) anzahl++;
+    else if (eintragFuer(tag)) break; // Lerntag nicht geschafft: Serie endet
+    // freie Tage (ohne Plan) unterbrechen die Serie nicht
     tag = plusTage(tag, -1);
   }
   return anzahl;
@@ -288,7 +306,9 @@ function zeigeCountdowns() {
 /* ---------- 6. Motivationsspruch ---------- */
 function zeigeSpruch(neu) {
   const el = $('#spruchText');
-  el.textContent = SPRUECHE[spruchNr % SPRUECHE.length];
+  const z = ZITATE[spruchNr % ZITATE.length];
+  el.textContent = '„' + z.text + '“';
+  $('#spruchWer').textContent = '– ' + z.wer + (z.quelle && z.quelle !== z.wer ? ', ' + z.quelle : '');
   if (neu) {
     el.classList.remove('neu');
     void el.offsetWidth;
@@ -297,7 +317,7 @@ function zeigeSpruch(neu) {
 }
 function spruchFuerTag() {
   // Jeden Tag ein anderer Spruch
-  spruchNr = Math.abs(Math.round(ausIso(heute()).getTime() / 86400000)) % SPRUECHE.length;
+  spruchNr = Math.abs(Math.round(ausIso(heute()).getTime() / 86400000)) % ZITATE.length;
 }
 
 /* ---------- 7. Woche ---------- */
@@ -335,9 +355,12 @@ function zeigeErinnerungsKnopf() {
 }
 function erinnerungOeffnen() {
   const t = eintragFuer(heute());
-  $('#pushText').textContent = t
-    ? 'Guten Morgen! Heute steht an: ' + t.thema + '. Du schaffst das! 🦉'
-    : 'Guten Morgen! Heute ist frei. Lust auf eine kurze Wiederholung? 🦉';
+  // Zitat des Tages (gleiche Auswahl wie auf der Spruch-Karte beim Öffnen)
+  const z = ZITATE[Math.abs(Math.round(ausIso(heute()).getTime() / 86400000)) % ZITATE.length];
+  $('#pushText').textContent = (t
+    ? 'Guten Morgen! Heute steht an: ' + t.thema + '. 🦉'
+    : 'Guten Morgen! Heute ist frei. Lust auf eine kurze Wiederholung? 🦉') +
+    '\n💬 ' + zitatText(z);
   $('#sheet').hidden = false;
   $('#sheetOk').focus();
 }

@@ -225,6 +225,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .spruch { text-align: left; display: flex; flex-direction: column; gap: 6px; width: 100%; }
 .spruch-text { font-size: 17px; font-weight: 600; }
 .spruch-text::before { content: "✨ "; }
+.spruch-wer { font-size: 14px; font-style: italic; opacity: .8; }
 .spruch-text.neu { animation: reinploppen .35s ease; }
 
 /* ===== Woche ===== */
@@ -264,7 +265,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .push-vorschau img { border-radius: 9px; flex-shrink: 0; }
 .push-kopf { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
 .push-kopf span { color: #666; font-size: 13px; }
-.push-text { font-size: 14px; line-height: 1.35; }
+.push-text { font-size: 14px; line-height: 1.35; white-space: pre-line; }
 
 /* ===== Toast ===== */
 .toast {

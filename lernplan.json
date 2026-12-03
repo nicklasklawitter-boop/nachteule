@@ -320,6 +320,1071 @@
       "thema": "Klausurtag – BWL um 16:30",
       "aufgabe": "Ausschlafen, nur das Glossar überfliegen, Taschenrechner und Ausweis einpacken",
       "notion": "https://www.notion.so/428276432ef081d5982deb01e570438e"
+    },
+    {
+      "datum": "2026-12-20",
+      "fach": "Informatik I",
+      "thema": "Kapitel 1 – Einleitung & Turing-Maschine",
+      "aufgabe": "Notizen Kap. 1 wiederholen, Turing-Maschine an einem Beispiel durchspielen",
+      "notion": "https://www.notion.so/414276432ef081a28a34ef688d85cf58",
+      "quiz": {
+        "frage": "Welches Wort kommt in den Informatik-Definitionen von GI, Denning und Wing nicht vor?",
+        "optionen": [
+          "Information",
+          "Computer",
+          "Verarbeitung",
+          "Automatisierung"
+        ],
+        "richtig": 1,
+        "erklaerung": "Informatik ist eine Grundlagenwissenschaft der Informationsverarbeitung, nicht die Wissenschaft vom Computer. Deshalb fehlt das Wort in allen drei Definitionen."
+      }
+    },
+    {
+      "datum": "2026-12-21",
+      "fach": "Informatik I",
+      "thema": "Kapitel 2 – Ausdrücke und Funktionen",
+      "aufgabe": "Präfix-Notation üben: 10 Ausdrücke in DrRacket auswerten und selbst schreiben",
+      "notion": "https://www.notion.so/414276432ef081e088b1f43d0c447773",
+      "quiz": {
+        "frage": "Was ergibt (* 2 (+ 3 4)) in Racket?",
+        "optionen": [
+          "10",
+          "14",
+          "24",
+          "Fehlermeldung"
+        ],
+        "richtig": 1,
+        "erklaerung": "Präfix-Notation: zuerst der innere Ausdruck (+ 3 4) = 7, dann (* 2 7) = 14. Der Operator steht immer vorne."
+      }
+    },
+    {
+      "datum": "2026-12-22",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 1–2 – Firms, NPV-Regel & Law of One Price",
+      "aufgabe": "Notizen L1 + L2 lesen, NPV-Regel an einem eigenen Beispiel erklären",
+      "notion": "https://www.notion.so/414276432ef081c98c72fcc564bcfbb4",
+      "quiz": {
+        "frage": "Wann akzeptierst du ein Projekt nach der NPV-Regel?",
+        "optionen": [
+          "Wenn der NPV größer als 0 ist",
+          "Wenn die Einzahlungen größer als die Auszahlungen sind",
+          "Wenn der Zins größer als 0 ist",
+          "Wenn das Projekt schnell Geld zurückbringt"
+        ],
+        "richtig": 0,
+        "erklaerung": "NPV > 0 heißt: Das Projekt erhöht das Vermögen der Eigentümer. Einzahlungen und Auszahlungen einfach zu addieren ist falsch, weil sie zu verschiedenen Zeitpunkten anfallen."
+      }
+    },
+    {
+      "datum": "2026-12-23",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Extrema & Elastizität (Ecoreps 4.4–4.6)",
+      "aufgabe": "Ecoreps 4.4–4.6 durcharbeiten, danach 5 Übungsaufgaben",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "Es gilt f′(x₀) = 0 und f″(x₀) < 0. Was liegt bei x₀ vor?",
+        "optionen": [
+          "Lokales Minimum",
+          "Lokales Maximum",
+          "Wendepunkt",
+          "Keine Aussage möglich"
+        ],
+        "richtig": 1,
+        "erklaerung": "f′ = 0 ist die notwendige Bedingung. f″ < 0 heißt: Die Funktion ist dort rechtsgekrümmt (nach unten offen), also ein lokales Maximum. Bei f″ > 0 wäre es ein Minimum."
+      }
+    },
+    {
+      "datum": "2026-12-27",
+      "fach": "Informatik I",
+      "thema": "Kapitel 3 – Bedingte Ausdrücke & Kurzschlussauswertung",
+      "aufgabe": "cond-Aufgaben aus dem Übungsblatt nochmal selbst lösen",
+      "notion": "https://www.notion.so/414276432ef081b8b630eed0f9329121",
+      "quiz": {
+        "frage": "Was ergibt (and false (/ 1 0)) in Racket?",
+        "optionen": [
+          "false",
+          "Fehler: Division durch 0",
+          "true",
+          "0"
+        ],
+        "richtig": 0,
+        "erklaerung": "Kurzschlussauswertung: and wertet von links nach rechts aus und bricht beim ersten false ab. (/ 1 0) wird gar nicht mehr berechnet."
+      }
+    },
+    {
+      "datum": "2026-12-28",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 3 – Time Value of Money",
+      "aufgabe": "Die drei Regeln der Zeitreise + 5 Barwert-Aufgaben",
+      "notion": "https://www.notion.so/414276432ef0817dbe67fdaec60868de",
+      "quiz": {
+        "frage": "Du bekommst in einem Jahr 1.100 €. Wie viel ist das heute wert, wenn der Zins 10 % beträgt?",
+        "optionen": [
+          "990 €",
+          "1.000 €",
+          "1.100 €",
+          "1.210 €"
+        ],
+        "richtig": 1,
+        "erklaerung": "Abzinsen: 1.100 / 1,1 = 1.000 €. 1.210 € wäre das Aufzinsen um ein weiteres Jahr."
+      }
+    },
+    {
+      "datum": "2026-12-29",
+      "fach": "Informatik I",
+      "thema": "Kapitel 4 – Zusammengesetzte Daten (define-struct)",
+      "aufgabe": "Eigene Struktur definieren und mit Datendefinition + Schablone eine Funktion schreiben",
+      "notion": "https://www.notion.so/423276432ef081c29ff0de4f347703af",
+      "quiz": {
+        "frage": "Welche Funktionen erzeugt (define-struct punkt (x y))?",
+        "optionen": [
+          "nur make-punkt",
+          "make-punkt, punkt-x, punkt-y und punkt?",
+          "punkt, x und y",
+          "set-punkt-x! und set-punkt-y!"
+        ],
+        "richtig": 1,
+        "erklaerung": "define-struct liefert den Konstruktor make-punkt, die Selektoren punkt-x und punkt-y und das Typ-Prädikat punkt?. Strukturen sind konstant, es gibt keine set-Funktionen."
+      }
+    },
+    {
+      "datum": "2026-12-30",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Matrizen & LGS (Wiederholung Q-1)",
+      "aufgabe": "Q-1-Aufgaben ohne Hilfe nochmal rechnen",
+      "notion": "https://www.notion.so/414276432ef081899dd4fef241c9952e",
+      "quiz": {
+        "frage": "Wann ist das Produkt A · B zweier Matrizen definiert?",
+        "optionen": [
+          "Wenn A und B gleich groß sind",
+          "Wenn die Spaltenzahl von A gleich der Zeilenzahl von B ist",
+          "Wenn die Zeilenzahl von A gleich der Spaltenzahl von B ist",
+          "Immer"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die inneren Zahlen müssen passen: (m × n) · (n × p) ergibt eine m × p-Matrix."
+      }
+    },
+    {
+      "datum": "2027-01-02",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 4 – Interest Rates (APR, EAR)",
+      "aufgabe": "APR/EAR-Aufgaben aus dem Problem Set rechnen",
+      "notion": "https://www.notion.so/414276432ef0810bbe1cd81cd2e41739",
+      "quiz": {
+        "frage": "Ein Kredit hat 12 % APR mit monatlicher Verzinsung. Wie hoch ist der effektive Jahreszins (EAR)?",
+        "optionen": [
+          "12 %",
+          "ca. 12,68 %",
+          "1 %",
+          "144 %"
+        ],
+        "richtig": 1,
+        "erklaerung": "1 + EAR = (1 + APR/k)^k = (1 + 0,12/12)^12 = 1,01^12 ≈ 1,1268. Durch den unterjährigen Zinseszins liegt der EAR über dem APR."
+      }
+    },
+    {
+      "datum": "2027-01-03",
+      "fach": "Informatik I",
+      "thema": "Kapitel 5 – Abstrakte Datentypen & Listen",
+      "aufgabe": "cons, first, rest, empty? an Beispielen in DrRacket ausprobieren",
+      "notion": "https://www.notion.so/423276432ef08180830ee350a7b1b668",
+      "quiz": {
+        "frage": "Was ergibt (first (rest (cons 1 (cons 2 (cons 3 empty)))))?",
+        "optionen": [
+          "1",
+          "2",
+          "3",
+          "(cons 2 (cons 3 empty))"
+        ],
+        "richtig": 1,
+        "erklaerung": "(rest …) entfernt das erste Element und liefert (cons 2 (cons 3 empty)). Davon ist first die 2."
+      }
+    },
+    {
+      "datum": "2027-01-04",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Wiederholung Folgen, Reihen, Finanzmathematik",
+      "aufgabe": "Checkpoint: Ecoreps-Probeklausuren nach Thema, Kap. 1–3",
+      "notion": "https://www.notion.so/419276432ef081ce96b2db0528d8c0ee",
+      "quiz": {
+        "frage": "Welchen Wert hat die Reihe 1 + 1/2 + 1/4 + 1/8 + …?",
+        "optionen": [
+          "1",
+          "2",
+          "Sie divergiert",
+          "1,5"
+        ],
+        "richtig": 1,
+        "erklaerung": "Geometrische Reihe mit a = 1 und q = 1/2: Summe = a / (1 − q) = 1 / (1/2) = 2. Sie konvergiert, weil |q| < 1."
+      }
+    },
+    {
+      "datum": "2027-01-05",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 5 – Valuing Bonds",
+      "aufgabe": "Anleihenpreise berechnen + Discount/Par/Premium erklären",
+      "notion": "https://www.notion.so/414276432ef081c6a9d5ffe87a21508d",
+      "quiz": {
+        "frage": "Eine Anleihe hat einen Kupon von 3 %, die Rendite (YTM) liegt bei 5 %. Wie notiert sie?",
+        "optionen": [
+          "Über pari (Premium)",
+          "Zum Nennwert (Par)",
+          "Unter pari (Discount)",
+          "Das hängt nur von der Laufzeit ab"
+        ],
+        "richtig": 2,
+        "erklaerung": "Kupon < Rendite: Die Anleihe zahlt weniger als der Markt verlangt, also ist sie weniger wert als ihr Nennwert. Kupon > y wäre Premium, Kupon = y Par."
+      }
+    },
+    {
+      "datum": "2027-01-06",
+      "fach": "Informatik I",
+      "thema": "Rekursion auf Listen üben",
+      "aufgabe": "Drei rekursive Listenfunktionen selbst schreiben (Summe, Anzahl, Filter)",
+      "notion": "https://www.notion.so/423276432ef08180830ee350a7b1b668",
+      "quiz": {
+        "frage": "Wie ist eine rekursive Funktion auf Listen nach dem Entwurfsrezept aufgebaut?",
+        "optionen": [
+          "Eine Schleife über alle Elemente",
+          "Ein cond-Fall pro Fall der Datendefinition: empty? und cons-Fall mit Aufruf auf (rest l)",
+          "Nur ein Fall mit (first l)",
+          "Rekursiver Aufruf auf die ganze Liste l"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Liste ist entweder empty oder (cons x L). Deshalb zwei cond-Fälle, und der rekursive Aufruf läuft auf (rest l), damit die Liste kleiner wird und die Rekursion endet."
+      }
+    },
+    {
+      "datum": "2027-01-07",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Ableitungsregeln + AT der Woche",
+      "aufgabe": "Produkt-, Quotienten- und Kettenregel üben, dann den aktuellen AT-Test machen",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "Wie lautet die Ableitung von f(x) = x · eˣ?",
+        "optionen": [
+          "eˣ",
+          "x · eˣ",
+          "(1 + x) · eˣ",
+          "x² · eˣ"
+        ],
+        "richtig": 2,
+        "erklaerung": "Produktregel: (u · v)′ = u′v + uv′ = 1 · eˣ + x · eˣ = (1 + x) · eˣ."
+      }
+    },
+    {
+      "datum": "2027-01-08",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – neue Vorlesungsthemen nacharbeiten",
+      "aufgabe": "Folien der letzten LA-Vorlesungen durchgehen und offene Fragen sammeln",
+      "notion": "https://www.notion.so/42b276432ef0815f9b2cddfed40e35e8",
+      "quiz": {
+        "frage": "Wie bringst du eine ≤-Nebenbedingung beim Simplex in Standardform?",
+        "optionen": [
+          "Mit −1 multiplizieren",
+          "Eine Schlupfvariable addieren, dann gilt =",
+          "Die Nebenbedingung weglassen",
+          "Eine Schlupfvariable abziehen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Schlupfvariable nimmt den Rest auf: x₁ + x₂ ≤ 4 wird zu x₁ + x₂ + s = 4 mit s ≥ 0. Mit −1 multipliziert man die Zielfunktion, wenn aus max ein min werden soll."
+      }
+    },
+    {
+      "datum": "2027-01-09",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 6 – Investitionen & Entscheiden bei Unsicherheit",
+      "aufgabe": "Notizen L6, Maximin/Maximax/Erwartungswert an einem Beispiel rechnen",
+      "notion": "https://www.notion.so/41b276432ef081a39283d797d452b521",
+      "quiz": {
+        "frage": "Wie entscheidest du nach der Maximin-Regel?",
+        "optionen": [
+          "Die Alternative mit dem besten schlechtesten Ergebnis wählen",
+          "Die Alternative mit dem höchsten Bestwert wählen",
+          "Wahrscheinlichkeit mal Ergebnis summieren",
+          "Die Alternative mit dem kleinsten Risiko-Aufschlag wählen"
+        ],
+        "richtig": 0,
+        "erklaerung": "Maximin vergleicht die schlechtesten Werte und nimmt davon den besten (sehr vorsichtig). Maximax vergleicht die besten Werte, der Erwartungswert summiert Wahrscheinlichkeit mal Ergebnis."
+      }
+    },
+    {
+      "datum": "2027-01-10",
+      "fach": "Informatik I",
+      "thema": "Neue Info-Kapitel aus der Vorlesung nacharbeiten",
+      "aufgabe": "Neue Folien zusammenfassen + WI-Reflexion Nr. 2 fertig machen (fällig Mo 11.01.)",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Was kommt im Entwurfsrezept V3.0 (Kapitel 4) neu dazu?",
+        "optionen": [
+          "Testfälle",
+          "Datendefinition und Schablone",
+          "Die Signatur",
+          "Kommentare"
+        ],
+        "richtig": 1,
+        "erklaerung": "Mit zusammengesetzten Daten braucht man eine Datendefinition (was ist ein Punkt?) und eine Schablone, die zeigt, welche Selektoren die Funktion benutzen kann."
+      }
+    },
+    {
+      "datum": "2027-01-11",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 7 – Konsum, Investition & Kapitalmarkt",
+      "aufgabe": "Fisher-Separation mit eigener Skizze erklären",
+      "notion": "https://www.notion.so/41b276432ef0815ba889e82b0e35ed6d",
+      "quiz": {
+        "frage": "Perfekter Kapitalmarkt: Wie unterscheiden sich ein ungeduldiger und ein geduldiger Konsument?",
+        "optionen": [
+          "Der Ungeduldige investiert weniger in Projekte",
+          "Der Ungeduldige leiht sich Geld, beide investieren gleich viel in Projekte",
+          "Der Geduldige leiht sich Geld",
+          "Beide konsumieren gleich viel"
+        ],
+        "richtig": 1,
+        "erklaerung": "Fisher-Separation: Die Projektinvestition hängt nur vom Zins ab, nicht von den Vorlieben. Ungeduldig heißt leihen, geduldig heißt anlegen."
+      }
+    },
+    {
+      "datum": "2027-01-12",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Elastizität & Extremwertaufgaben",
+      "aufgabe": "5 Elastizitäts- und Extremwertaufgaben ohne Lösung rechnen",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "Nachfrage x(p) = 100 − 2p, Preis p = 20. Wie groß ist die Preiselastizität?",
+        "optionen": [
+          "≈ −0,67",
+          "≈ −1,5",
+          "−40",
+          "≈ +0,67"
+        ],
+        "richtig": 0,
+        "erklaerung": "x = 60, dx/dp = −2. η = dx/dp · p/x = −2 · 20/60 ≈ −0,67. |η| < 1, die Nachfrage ist also unelastisch."
+      }
+    },
+    {
+      "datum": "2027-01-13",
+      "fach": "Informatik I",
+      "thema": "Listen: Altklausur-Aufgaben in Racket",
+      "aufgabe": "Zwei Listenaufgaben aus einer Altklausur ohne Hilfe lösen",
+      "notion": "https://www.notion.so/423276432ef08180830ee350a7b1b668",
+      "quiz": {
+        "frage": "Was ergibt (empty? (rest (cons 7 empty)))?",
+        "optionen": [
+          "false",
+          "true",
+          "7",
+          "Fehlermeldung"
+        ],
+        "richtig": 1,
+        "erklaerung": "(rest (cons 7 empty)) ist empty, weil die Liste nur ein Element hat. empty? darauf ergibt true."
+      }
+    },
+    {
+      "datum": "2027-01-14",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 8 – Unvollkommene Kapitalmärkte (Hirshleifer, Dean)",
+      "aufgabe": "Hirshleifer-Fall und Dean-Modell je einmal erklären und skizzieren",
+      "notion": "https://www.notion.so/423276432ef08154b6f5eda6318c9bc6",
+      "quiz": {
+        "frage": "Was gilt im Hirshleifer-Fall (Sollzins größer als Habenzins)?",
+        "optionen": [
+          "Die Fisher-Separation gilt weiter",
+          "Die Investitionsentscheidung hängt von den Konsumvorlieben ab (Clientele Effect)",
+          "Es wird gar nicht investiert",
+          "Alle investieren gleich viel"
+        ],
+        "richtig": 1,
+        "erklaerung": "Auf einem segmentierten Markt gibt es keinen einheitlichen Zins mehr. Wer leiht, rechnet mit dem höheren Sollzins, wer anlegt, mit dem Habenzins. Die Trennung von Konsum und Investition bricht zusammen."
+      }
+    },
+    {
+      "datum": "2027-01-15",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Simplex ohne Hilfe",
+      "aufgabe": "Eine LOP-Aufgabe komplett allein durchrechnen",
+      "notion": "https://www.notion.so/42b276432ef0815f9b2cddfed40e35e8",
+      "quiz": {
+        "frage": "Wie wählst du beim Simplex die Pivotzeile?",
+        "optionen": [
+          "Die Zeile mit dem größten x-Wert",
+          "Engpass: kleinster Quotient x/f, nur für f > 0",
+          "Immer die erste Zeile",
+          "Die Zeile mit dem größten f"
+        ],
+        "richtig": 1,
+        "erklaerung": "Der Engpass bestimmt, wie weit die neue Variable steigen darf, ohne dass eine andere negativ wird. Zeilen mit f ≤ 0 begrenzen nichts und fallen weg."
+      }
+    },
+    {
+      "datum": "2027-01-16",
+      "fach": "Informatik I",
+      "thema": "Wiederholung Kapitel 1–3",
+      "aufgabe": "Merken-Abschnitte Kap. 1–3 durchgehen, Glossar-Begriffe abfragen",
+      "notion": "https://www.notion.so/414276432ef081b8b630eed0f9329121",
+      "quiz": {
+        "frage": "Wie lautet das De-Morgan-Gesetz für ¬(x ∧ y)?",
+        "optionen": [
+          "¬x ∧ ¬y",
+          "¬x ∨ ¬y",
+          "x ∨ y",
+          "¬(x ∨ y)"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Verneinung einer Und-Verknüpfung ist die Oder-Verknüpfung der Verneinungen: ¬(x ∧ y) = ¬x ∨ ¬y."
+      }
+    },
+    {
+      "datum": "2027-01-17",
+      "fach": "Investition und Finanzierung",
+      "thema": "Lecture 9 – NPV- und IRR-Regel",
+      "aufgabe": "NPV-Profil zeichnen, die drei IRR-Fallen an Beispielen erklären",
+      "notion": "https://www.notion.so/429276432ef08149bc3ec8bb3374800b",
+      "quiz": {
+        "frage": "Wann ist die IRR-Regel sicher anwendbar?",
+        "optionen": [
+          "Immer",
+          "Wenn alle negativen Cashflows vor den positiven liegen",
+          "Wenn es mehrere IRRs gibt",
+          "Wenn der NPV negativ ist"
+        ],
+        "richtig": 1,
+        "erklaerung": "Nur dann gibt es genau eine IRR und sie führt zur gleichen Entscheidung wie der NPV. Bei mehreren Vorzeichenwechseln kann es mehrere oder keine IRR geben. Im Zweifel gilt immer der NPV."
+      }
+    },
+    {
+      "datum": "2027-01-18",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Probeklausur nach Thema (Kapitel 4)",
+      "aufgabe": "Ecoreps-Probeklausur zu Kapitel 4 unter Zeitdruck",
+      "notion": "https://www.notion.so/428276432ef0813c949ad0aa890a122d",
+      "quiz": {
+        "frage": "Wie lautet die Ableitung von f(x) = e^(2x)?",
+        "optionen": [
+          "e^(2x)",
+          "2 · e^(2x)",
+          "2x · e^(2x−1)",
+          "e^(2x) / 2"
+        ],
+        "richtig": 1,
+        "erklaerung": "Kettenregel: äußere Ableitung e^(2x), innere Ableitung 2. Also f′(x) = 2 · e^(2x)."
+      }
+    },
+    {
+      "datum": "2027-01-19",
+      "fach": "Informatik I",
+      "thema": "Neue Info-Kapitel nacharbeiten",
+      "aufgabe": "Folien der letzten Vorlesungen zusammenfassen und 2 Aufgaben dazu lösen",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Wie verarbeitest du gemischte Daten (Datentyp mit Untertypen) in Racket?",
+        "optionen": [
+          "Mit einer Schleife",
+          "Mit cond und Typ-Prädikaten, eine Klausel pro Fall",
+          "Mit define-struct",
+          "Mit einer einzigen if-Abfrage"
+        ],
+        "richtig": 1,
+        "erklaerung": "Für jeden Untertyp gibt es eine cond-Klausel, die mit dem Typ-Prädikat (z. B. punkt?) prüft, welcher Fall vorliegt."
+      }
+    },
+    {
+      "datum": "2027-01-20",
+      "fach": "Investition und Finanzierung",
+      "thema": "Neue Finance-Lectures nacharbeiten",
+      "aufgabe": "Neue Lecture zusammenfassen + passendes Problem Set rechnen",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Wie viel ist eine ewige Rente (Perpetuity) von 100 € pro Jahr bei 5 % Zins heute wert?",
+        "optionen": [
+          "500 €",
+          "2.000 €",
+          "5.000 €",
+          "Unendlich viel"
+        ],
+        "richtig": 1,
+        "erklaerung": "Barwert einer Perpetuity = C / r = 100 / 0,05 = 2.000 €. Weit entfernte Zahlungen sind abgezinst fast nichts mehr wert."
+      }
+    },
+    {
+      "datum": "2027-01-21",
+      "fach": "Informatik I",
+      "thema": "Altklausur Informatik I – Teil 1",
+      "aufgabe": "Erste Hälfte einer Altklausur unter Zeitdruck",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Was ergibt (or true (/ 1 0)) in Racket?",
+        "optionen": [
+          "true",
+          "false",
+          "Fehler: Division durch 0",
+          "1"
+        ],
+        "richtig": 0,
+        "erklaerung": "or bricht beim ersten true ab (Kurzschlussauswertung). Die Division wird nicht mehr ausgewertet."
+      }
+    },
+    {
+      "datum": "2027-01-22",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Wiederholung LGS",
+      "aufgabe": "Zwei LGS mit dem Gauß-Verfahren lösen",
+      "notion": "https://www.notion.so/414276432ef081899dd4fef241c9952e",
+      "quiz": {
+        "frage": "Ein lösbares LGS hat mehr Unbekannte als unabhängige Gleichungen. Wie viele Lösungen hat es?",
+        "optionen": [
+          "Keine",
+          "Genau eine",
+          "Unendlich viele",
+          "Genau zwei"
+        ],
+        "richtig": 2,
+        "erklaerung": "Es bleiben freie Variablen übrig, für die man beliebige Werte einsetzen kann. Deshalb gibt es unendlich viele Lösungen."
+      }
+    },
+    {
+      "datum": "2027-01-23",
+      "fach": "Informatik I",
+      "thema": "Rekursion intensiv",
+      "aufgabe": "Fünf Rekursionsaufgaben, zuerst Datendefinition und Schablone aufschreiben",
+      "notion": "https://www.notion.so/423276432ef081c29ff0de4f347703af",
+      "quiz": {
+        "frage": "Wie „änderst“ du in Racket ein Feld einer Struktur?",
+        "optionen": [
+          "Mit set!",
+          "Gar nicht: Man baut mit make-… ein neues Bündel",
+          "Mit dem Selektor",
+          "Mit define"
+        ],
+        "richtig": 1,
+        "erklaerung": "Strukturen sind konstant. Für einen geänderten Wert baut man ein neues Bündel und übernimmt die anderen Felder mit den Selektoren."
+      }
+    },
+    {
+      "datum": "2027-01-24",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Wiederholung Finanzmathematik",
+      "aufgabe": "Zinseszins, Renten und Barwert aus Ecoreps 3.5 wiederholen",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "1.000 € werden 2 Jahre zu 10 % mit Zinseszins angelegt. Wie hoch ist das Endkapital?",
+        "optionen": [
+          "1.200 €",
+          "1.210 €",
+          "1.100 €",
+          "1.331 €"
+        ],
+        "richtig": 1,
+        "erklaerung": "K₂ = 1.000 · 1,1² = 1.210 €. 1.200 € wäre ohne Zinseszins, 1.331 € nach drei Jahren."
+      }
+    },
+    {
+      "datum": "2027-01-25",
+      "fach": "Informatik I",
+      "thema": "Abstrakte Datentypen: Signatur & Semantik",
+      "aufgabe": "ADT-Spezifikation für Paar und Liste selbst aufschreiben",
+      "notion": "https://www.notion.so/423276432ef08180830ee350a7b1b668",
+      "quiz": {
+        "frage": "Was beschreibt die Signatur eines abstrakten Datentyps?",
+        "optionen": [
+          "Wie die Operationen implementiert sind",
+          "Die Syntax: Sorten und Operationen mit ihren Typen",
+          "Was die Operationen bedeuten",
+          "Die Laufzeit"
+        ],
+        "richtig": 1,
+        "erklaerung": "Signatur = Syntax (welche Operationen mit welchen Typen). Was sie bedeuten, legen die Semantikgleichungen fest. Beides zusammen ist die Spezifikation."
+      }
+    },
+    {
+      "datum": "2027-01-26",
+      "fach": "Investition und Finanzierung",
+      "thema": "Rechnen: Lecture 2–5 mit Formelsammlung",
+      "aufgabe": "Je zwei Aufgaben zu Barwert, EAR, Realzins und Anleihen",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Nominalzins 5 %, Inflation 2 %. Wie hoch ist der exakte Realzins nach der Fisher-Gleichung?",
+        "optionen": [
+          "7 %",
+          "ca. 2,94 %",
+          "2,5 %",
+          "10 %"
+        ],
+        "richtig": 1,
+        "erklaerung": "1 + r_real = 1,05 / 1,02 ≈ 1,0294, also ca. 2,94 %. 5 % − 2 % = 3 % ist nur die Näherung."
+      }
+    },
+    {
+      "datum": "2027-01-27",
+      "fach": "Informatik I",
+      "thema": "Altklausur Informatik I – Teil 2",
+      "aufgabe": "Zweite Hälfte der Altklausur, danach mit Lösung vergleichen",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Was sind Variablen in der funktionalen Programmierung mit Racket?",
+        "optionen": [
+          "Veränderbare Speicherbehälter",
+          "Namen, die einen Wert unveränderlich binden",
+          "Globale Zähler",
+          "Zeiger auf den Arbeitsspeicher"
+        ],
+        "richtig": 1,
+        "erklaerung": "Racket wird hier rein funktional genutzt (Lambda-Kalkül): kein Behälter-Prinzip, keine unerwarteten Nebeneffekte."
+      }
+    },
+    {
+      "datum": "2027-01-28",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Ableitungen + AT der Woche",
+      "aufgabe": "Quotientenregel üben, dann den aktuellen AT-Test",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "Wie lautet die Ableitung von f(x) = 1/x?",
+        "optionen": [
+          "1/x²",
+          "−1/x²",
+          "ln x",
+          "−1/x"
+        ],
+        "richtig": 1,
+        "erklaerung": "1/x = x^(−1), Potenzregel: −1 · x^(−2) = −1/x²."
+      }
+    },
+    {
+      "datum": "2027-01-29",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Wiederholung Matrizen",
+      "aufgabe": "Matrizenrechnung und Gauß nochmal ohne Hilfe",
+      "notion": "https://www.notion.so/414276432ef081899dd4fef241c9952e",
+      "quiz": {
+        "frage": "Gilt für Matrizen immer A · B = B · A?",
+        "optionen": [
+          "Ja, immer",
+          "Nein, die Matrixmultiplikation ist im Allgemeinen nicht kommutativ",
+          "Nur bei 2 × 2-Matrizen",
+          "Nur wenn A = B ist"
+        ],
+        "richtig": 1,
+        "erklaerung": "Oft ist B · A nicht einmal definiert, und auch bei quadratischen Matrizen kommen meist verschiedene Ergebnisse heraus."
+      }
+    },
+    {
+      "datum": "2027-01-30",
+      "fach": "Informatik I",
+      "thema": "Wiederholung Kapitel 4–5",
+      "aufgabe": "Merken-Abschnitte Kap. 4–5, Glossar-Begriffe abfragen",
+      "notion": "https://www.notion.so/423276432ef08180830ee350a7b1b668",
+      "quiz": {
+        "frage": "Welcher Ausdruck erzeugt die Liste mit den Elementen 1 und 2?",
+        "optionen": [
+          "(cons 1 2)",
+          "(cons 1 (cons 2 empty))",
+          "(cons (cons 1 2) empty)",
+          "(first 1 2)"
+        ],
+        "richtig": 1,
+        "erklaerung": "Eine Liste ist empty oder (cons x Liste). Das zweite Argument von cons muss also wieder eine Liste sein."
+      }
+    },
+    {
+      "datum": "2027-01-31",
+      "fach": "Informatik I",
+      "thema": "Probeklausur unter Zeitdruck",
+      "aufgabe": "Komplette Probe- oder Altklausur in Klausurzeit",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Was enthält die Schablone einer Funktion auf Listen?",
+        "optionen": [
+          "Nur (first l)",
+          "cond mit empty?-Fall und cons-Fall mit (first l) und Aufruf auf (rest l)",
+          "Eine Schleife",
+          "Nur den rekursiven Aufruf"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Schablone folgt der Datendefinition: ein Fall für die leere Liste, einer für (cons x L) mit Zugriff auf first und rekursivem Aufruf auf rest."
+      }
+    },
+    {
+      "datum": "2027-02-01",
+      "fach": "Informatik I",
+      "thema": "Fehler aus der Probeklausur nacharbeiten",
+      "aufgabe": "Jeden Fehler einmal sauber neu lösen",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Warum gibt (and (not (= n 0)) (> (/ 10 n) 1)) für n = 0 keinen Fehler?",
+        "optionen": [
+          "Weil Racket durch 0 teilen kann",
+          "Weil and beim ersten false abbricht",
+          "Weil not den Fehler abfängt",
+          "Doch, es gibt einen Fehler"
+        ],
+        "richtig": 1,
+        "erklaerung": "(not (= 0 0)) ist false, also bricht and sofort ab. So schützt man Ausdrücke gegen Division durch 0."
+      }
+    },
+    {
+      "datum": "2027-02-02",
+      "fach": "Informatik I",
+      "thema": "Schwache Themen wiederholen",
+      "aufgabe": "Die drei unsichersten Themen nochmal mit Aufgaben",
+      "notion": "https://www.notion.so/414276432ef081a28a34ef688d85cf58",
+      "quiz": {
+        "frage": "Woraus besteht eine Turing-Maschine?",
+        "optionen": [
+          "Aus Prozessor und Arbeitsspeicher",
+          "Aus einem Band, einem Schreib-Lese-Kopf, Zuständen und Übergangsregeln",
+          "Nur aus Zuständen",
+          "Aus einer Liste von Befehlen in Racket"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die Turing-Maschine ist ein theoretisches Maschinenmodell: Sie liest und schreibt Zeichen auf einem Band und wechselt dabei nach festen Regeln ihren Zustand."
+      }
+    },
+    {
+      "datum": "2027-02-03",
+      "fach": "Informatik I",
+      "thema": "Altklausur Informatik I – zweite Klausur",
+      "aufgabe": "Eine weitere Altklausur komplett",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Was ergibt (punkt? 5), wenn punkt mit define-struct definiert ist?",
+        "optionen": [
+          "true",
+          "false",
+          "Fehlermeldung",
+          "5"
+        ],
+        "richtig": 1,
+        "erklaerung": "Das Typ-Prädikat prüft, ob ein Wert ein Punkt ist. 5 ist eine Zahl, also false. Genau dafür nutzt man Prädikate bei gemischten Daten."
+      }
+    },
+    {
+      "datum": "2027-02-04",
+      "fach": "Informatik I",
+      "thema": "Letzte Runde: Glossar & Merken",
+      "aufgabe": "Alle Merken-Abschnitte + Glossar, keine neuen Themen mehr",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Gemischte Daten mit drei Untertypen: Wie viele cond-Klauseln braucht die Funktion?",
+        "optionen": [
+          "Eine",
+          "Zwei",
+          "Drei",
+          "So viele wie Felder"
+        ],
+        "richtig": 2,
+        "erklaerung": "Eine Klausel pro Fall der Datendefinition, also drei."
+      }
+    },
+    {
+      "datum": "2027-02-05",
+      "fach": "Informatik I",
+      "thema": "Locker wiederholen, früh schlafen",
+      "aufgabe": "Nur kurz Glossar, dann Pause und früh ins Bett",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93",
+      "quiz": {
+        "frage": "Welches Element verlässt eine FIFO-Queue zuerst?",
+        "optionen": [
+          "Das zuletzt eingefügte",
+          "Das zuerst eingefügte",
+          "Das kleinste",
+          "Ein zufälliges"
+        ],
+        "richtig": 1,
+        "erklaerung": "FIFO = First In, First Out, wie eine Warteschlange an der Kasse."
+      }
+    },
+    {
+      "datum": "2027-02-06",
+      "fach": "Informatik I",
+      "thema": "Klausurtag – Informatik I",
+      "aufgabe": "Ausschlafen, nur Glossar überfliegen, Uhrzeit und Raum im Learnweb prüfen",
+      "notion": "https://www.notion.so/414276432ef08164a056d55e253f2c93"
+    },
+    {
+      "datum": "2027-02-08",
+      "fach": "Investition und Finanzierung",
+      "thema": "Wiederholung Lecture 1–3",
+      "aufgabe": "Zeitstrahl, drei Regeln der Zeitreise, Barwert",
+      "notion": "https://www.notion.so/414276432ef0817dbe67fdaec60868de",
+      "quiz": {
+        "frage": "Wann darfst du zwei Cashflows direkt addieren?",
+        "optionen": [
+          "Immer",
+          "Nur wenn sie auf denselben Zeitpunkt bezogen sind",
+          "Nur wenn sie gleich groß sind",
+          "Nur bei positivem Zins"
+        ],
+        "richtig": 1,
+        "erklaerung": "Regel 1 der Zeitreise: Beträge zu verschiedenen Zeitpunkten erst auf einen gemeinsamen Zeitpunkt auf- oder abzinsen."
+      }
+    },
+    {
+      "datum": "2027-02-09",
+      "fach": "Investition und Finanzierung",
+      "thema": "Rechnen: Lecture 4–5",
+      "aufgabe": "EAR, Realzins und Anleihenpreise je drei Aufgaben",
+      "notion": "https://www.notion.so/414276432ef081c6a9d5ffe87a21508d",
+      "quiz": {
+        "frage": "Der Marktzins steigt. Was passiert mit dem Preis einer bestehenden Anleihe?",
+        "optionen": [
+          "Er steigt",
+          "Er fällt",
+          "Er bleibt gleich",
+          "Er steigt nur bei langer Laufzeit"
+        ],
+        "richtig": 1,
+        "erklaerung": "Anleihenpreis und Zins bewegen sich entgegengesetzt: Die festen Kupons werden mit dem höheren Zins stärker abgezinst."
+      }
+    },
+    {
+      "datum": "2027-02-10",
+      "fach": "Investition und Finanzierung",
+      "thema": "Wiederholung Lecture 6–8 (Theorie)",
+      "aufgabe": "Fisher-Separation, Hirshleifer, Dean je einmal erklären",
+      "notion": "https://www.notion.so/423276432ef08154b6f5eda6318c9bc6",
+      "quiz": {
+        "frage": "Was besagt die Fisher-Separation?",
+        "optionen": [
+          "Konsum und Investition hängen immer zusammen",
+          "Bei perfektem Kapitalmarkt ist die Investitionsentscheidung unabhängig von den Konsumvorlieben",
+          "Man sollte nie Kredite aufnehmen",
+          "Der Zins ist immer null"
+        ],
+        "richtig": 1,
+        "erklaerung": "Bei perfektem Kapitalmarkt investiert jeder bis zum gleichen Punkt. Die Konsumwünsche werden danach über Leihen oder Anlegen erfüllt."
+      }
+    },
+    {
+      "datum": "2027-02-11",
+      "fach": "Investition und Finanzierung",
+      "thema": "Rechnen: NPV & IRR",
+      "aufgabe": "NPV- und IRR-Aufgaben inkl. Fallen aus Lecture 9",
+      "notion": "https://www.notion.so/429276432ef08149bc3ec8bb3374800b",
+      "quiz": {
+        "frage": "Die Cashflows wechseln mehrmals das Vorzeichen. Was kann passieren?",
+        "optionen": [
+          "Nichts Besonderes",
+          "Es kann mehrere IRRs geben, deshalb nach NPV entscheiden",
+          "Der NPV ist immer negativ",
+          "Die IRR ist immer 0"
+        ],
+        "richtig": 1,
+        "erklaerung": "Jeder Vorzeichenwechsel kann eine weitere IRR erzeugen. Dann ist die IRR-Regel unbrauchbar, der NPV gilt immer."
+      }
+    },
+    {
+      "datum": "2027-02-12",
+      "fach": "Investition und Finanzierung",
+      "thema": "Probeklausur Finance",
+      "aufgabe": "Problem Sets bzw. Probeklausur unter Zeitdruck",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "NPV-Regel und IRR-Regel widersprechen sich. Welcher Regel folgst du?",
+        "optionen": [
+          "IRR",
+          "NPV",
+          "Der mit dem höheren Wert",
+          "Keiner"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die NPV-Regel gilt immer. Die IRR ist eine nützliche Zusatzinfo, wie empfindlich das Projekt auf den Zins reagiert."
+      }
+    },
+    {
+      "datum": "2027-02-13",
+      "fach": "Investition und Finanzierung",
+      "thema": "Fehler aus der Probeklausur nacharbeiten",
+      "aufgabe": "Jeden Fehler sauber neu rechnen, Formelsammlung ergänzen",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Wie hoch ist der effektive Jahreszins bei 10 % APR und stetiger Verzinsung?",
+        "optionen": [
+          "10 %",
+          "ca. 10,52 %",
+          "ca. 11 %",
+          "ca. 9,52 %"
+        ],
+        "richtig": 1,
+        "erklaerung": "Bei stetiger Verzinsung gilt EAR = e^APR − 1 = e^0,1 − 1 ≈ 0,1052."
+      }
+    },
+    {
+      "datum": "2027-02-14",
+      "fach": "Investition und Finanzierung",
+      "thema": "Problem Sets nochmal",
+      "aufgabe": "Die schwierigsten Aufgaben aus den Problem Sets ohne Lösung",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Eine Anleihe hat einen Kupon von 6 %, die Rendite liegt bei 4 %. Wie notiert sie?",
+        "optionen": [
+          "Unter pari",
+          "Zum Nennwert",
+          "Über pari (Premium)",
+          "Gar nicht"
+        ],
+        "richtig": 2,
+        "erklaerung": "Kupon > Rendite: Die Anleihe zahlt mehr als der Markt verlangt, deshalb kostet sie mehr als ihren Nennwert."
+      }
+    },
+    {
+      "datum": "2027-02-15",
+      "fach": "Investition und Finanzierung",
+      "thema": "Letzte Runde: Formelsammlung",
+      "aufgabe": "Formelsammlung + Glossar durchgehen, keine neuen Themen",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Wie viel sind 1.210 € in zwei Jahren heute wert, wenn der Zins 10 % beträgt?",
+        "optionen": [
+          "1.100 €",
+          "1.000 €",
+          "1.210 €",
+          "990 €"
+        ],
+        "richtig": 1,
+        "erklaerung": "Abzinsen über zwei Jahre: 1.210 / 1,1² = 1.210 / 1,21 = 1.000 €."
+      }
+    },
+    {
+      "datum": "2027-02-16",
+      "fach": "Investition und Finanzierung",
+      "thema": "Locker wiederholen, früh schlafen",
+      "aufgabe": "Nur kurz Glossar, Taschenrechner einpacken, früh ins Bett (Klausur um 08:00)",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd",
+      "quiz": {
+        "frage": "Wie entscheidest du nach der Maximax-Regel?",
+        "optionen": [
+          "Beste schlechteste Werte vergleichen",
+          "Die besten Werte vergleichen und den höchsten wählen",
+          "Erwartungswert bilden",
+          "Zufällig wählen"
+        ],
+        "richtig": 1,
+        "erklaerung": "Maximax ist die optimistische Regel: Sie schaut nur auf den besten möglichen Ausgang jeder Alternative."
+      }
+    },
+    {
+      "datum": "2027-02-17",
+      "fach": "Investition und Finanzierung",
+      "thema": "Klausurtag – Investition und Finanzierung um 08:00",
+      "aufgabe": "Früh aufstehen, frühstücken, Taschenrechner und Ausweis nicht vergessen",
+      "notion": "https://www.notion.so/414276432ef081d0a8d2e5007dcf3bbd"
+    },
+    {
+      "datum": "2027-02-18",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Wiederholung Differentialrechnung",
+      "aufgabe": "Alle Ableitungsregeln + Extremwertaufgaben",
+      "notion": "https://www.notion.so/414276432ef08191bfedf613e2c5fd78",
+      "quiz": {
+        "frage": "Es gilt f′(x₀) = 0 und f″(x₀) > 0. Was liegt bei x₀ vor?",
+        "optionen": [
+          "Lokales Maximum",
+          "Lokales Minimum",
+          "Wendepunkt",
+          "Sattelpunkt in jedem Fall"
+        ],
+        "richtig": 1,
+        "erklaerung": "f″ > 0 heißt linksgekrümmt (nach oben offen), also ein lokales Minimum."
+      }
+    },
+    {
+      "datum": "2027-02-19",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Wiederholung LGS, Matrizen, LOP",
+      "aufgabe": "Je eine Aufgabe zu allen LA-Themen",
+      "notion": "https://www.notion.so/414276432ef081899dd4fef241c9952e",
+      "quiz": {
+        "frage": "Wie wird beim Simplex aus einem Maximierungs- ein Minimierungsproblem?",
+        "optionen": [
+          "Zielfunktion mit −1 multiplizieren",
+          "Schlupfvariablen addieren",
+          "Die Nebenbedingungen umdrehen",
+          "Gar nicht"
+        ],
+        "richtig": 0,
+        "erklaerung": "max f(x) entspricht min −f(x). Die Nebenbedingungen bleiben gleich."
+      }
+    },
+    {
+      "datum": "2027-02-20",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Analysis – Ecoreps-Probeklausur 1",
+      "aufgabe": "Komplette Probeklausur unter Zeitdruck",
+      "notion": "https://www.notion.so/428276432ef0813c949ad0aa890a122d",
+      "quiz": {
+        "frage": "Die Preiselastizität der Nachfrage beträgt −2. Wie ist die Nachfrage?",
+        "optionen": [
+          "Unelastisch",
+          "Elastisch",
+          "Vollkommen unelastisch",
+          "Das lässt sich nicht sagen"
+        ],
+        "richtig": 1,
+        "erklaerung": "|η| = 2 > 1: Die Menge reagiert stärker als der Preis, also elastisch. Immer den Betrag mit 1 vergleichen."
+      }
+    },
+    {
+      "datum": "2027-02-21",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Algebra – Probeaufgaben",
+      "aufgabe": "LA-Teil einer Probeklausur unter Zeitdruck",
+      "notion": "https://www.notion.so/414276432ef081899dd4fef241c9952e",
+      "quiz": {
+        "frage": "Woran erkennst du im Simplex-Tableau, dass die Lösung optimal ist?",
+        "optionen": [
+          "Alle δ-Werte sind ≤ 0",
+          "Alle δ-Werte sind ≥ 0",
+          "Der Zielwert ist 0",
+          "Es gibt keine Schlupfvariablen mehr"
+        ],
+        "richtig": 0,
+        "erklaerung": "Kein δ > 0 heißt: Keine Variable verbessert das Ergebnis mehr. Genau so hast du es bei Q-2 gerechnet."
+      }
+    },
+    {
+      "datum": "2027-02-22",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Fehler aus den Probeklausuren nacharbeiten",
+      "aufgabe": "Jeden Fehler sauber neu rechnen",
+      "notion": "https://www.notion.so/414276432ef081e0b27efc54e55da871",
+      "quiz": {
+        "frage": "Welche Summe hat die geometrische Reihe a + aq + aq² + … für |q| < 1?",
+        "optionen": [
+          "a / (1 − q)",
+          "a · q",
+          "a / q",
+          "Sie divergiert"
+        ],
+        "richtig": 0,
+        "erklaerung": "Für |q| < 1 konvergiert die geometrische Reihe gegen a / (1 − q)."
+      }
+    },
+    {
+      "datum": "2027-02-23",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Locker wiederholen, früh schlafen",
+      "aufgabe": "Nur Formeln überfliegen, früh ins Bett (Klausur um 08:00)",
+      "notion": "https://www.notion.so/414276432ef081e0b27efc54e55da871",
+      "quiz": {
+        "frage": "Wie lautet die Ableitung von f(x) = ln x?",
+        "optionen": [
+          "ln x",
+          "1/x",
+          "eˣ",
+          "x · ln x"
+        ],
+        "richtig": 1,
+        "erklaerung": "(ln x)′ = 1/x für x > 0. Klassiker in jeder Klausur."
+      }
+    },
+    {
+      "datum": "2027-02-24",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Klausurtag – Analysis + Lineare Algebra um 08:00",
+      "aufgabe": "Letzte Klausur! Früh aufstehen, frühstücken, du schaffst das",
+      "notion": "https://www.notion.so/414276432ef081e0b27efc54e55da871"
     }
   ]
 }
