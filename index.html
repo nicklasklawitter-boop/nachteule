@@ -42,7 +42,7 @@
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 5 · mit Zitat des Tages</p>
+    <p class="leise klein">App-Version 7 · mit BWL-Notizen</p>
   </section>
 
   <main id="inhalt">
@@ -101,6 +101,7 @@
 
     <!-- 4. Notion -->
     <a id="notion" class="knopf-gelb" href="#" target="_blank" rel="noopener">Zu deinen Notizen ↗</a>
+    <button type="button" class="knopf-umriss" id="spickzettel" hidden>📖 Notizen hier in der App lesen</button>
 
     <!-- 2. Quiz zum Vortag -->
     <section class="karte" id="quiz"></section>
@@ -119,6 +120,10 @@
     <!-- 7. Woche -->
     <h2 class="abschnitt">Deine nächsten Tage</h2>
     <ul class="woche" id="woche"></ul>
+
+    <!-- BWL-Notizen offline -->
+    <h2 class="abschnitt" id="notizTitel" hidden>📚 BWL-Notizen <span class="leise klein">auch offline</span></h2>
+    <section class="notiz-liste" id="notizListe"></section>
 
     <!-- 8. Erinnerung -->
     <button type="button" class="knopf-umriss" id="erinnerung">🔔 Erinnerung aktivieren</button>
@@ -141,6 +146,19 @@
       <p class="leise klein">Im Prototyp ist das nur angedeutet: Es gibt keinen Server, deshalb wird noch nichts verschickt.</p>
       <button type="button" class="knopf-gelb" id="sheetOk">Alles klar</button>
     </div>
+  </div>
+
+  <!-- Notizen lesen -->
+  <div class="leser" id="leser" role="dialog" aria-modal="true" aria-labelledby="leserTitel" hidden>
+    <header class="leser-kopf">
+      <button type="button" class="leser-zu" id="leserZu" aria-label="Notizen schließen">‹ Zurück</button>
+      <a class="leser-notion" id="leserNotion" href="#" target="_blank" rel="noopener">In Notion ↗</a>
+    </header>
+    <nav class="leser-reiter" id="leserReiter"></nav>
+    <article class="leser-inhalt" id="leserInhalt">
+      <h2 id="leserTitel"></h2>
+      <div id="leserText"></div>
+    </article>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

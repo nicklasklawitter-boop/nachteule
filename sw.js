@@ -1,6 +1,7 @@
 /* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
    Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
-const CACHE = 'nachteule-v5';
+const VERSION = 7; // zusammen mit APP_VERSION in app.js hochzählen
+const CACHE = 'nachteule-v' + VERSION;
 
 const DATEIEN = [
   './',
@@ -8,6 +9,7 @@ const DATEIEN = [
   'style.css',
   'app.js',
   'lernplan.json',
+  'notizen/bwl.json',
   'manifest.json',
   'icons/icon.svg',
   'icons/icon-192.png',
@@ -26,7 +28,14 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((namen) => Promise.all(namen.filter((n) => n !== CACHE).map((n) => caches.delete(n))))
       .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: 'window' }))
+      .then((fenster) => fenster.forEach((f) => f.postMessage({ version: VERSION })))
   );
+});
+
+// Seite fragt: Welche Version bist du?
+self.addEventListener('message', (event) => {
+  if (event.data === 'version?' && event.source) event.source.postMessage({ version: VERSION });
 });
 
 // Erst aus dem Speicher antworten (schnell + offline), im Hintergrund aktualisieren.
@@ -34,8 +43,8 @@ self.addEventListener('fetch', (event) => {
   const anfrage = event.request;
   if (anfrage.method !== 'GET' || new URL(anfrage.url).origin !== self.location.origin) return;
 
-  // Lernplan: zuerst aus dem Netz (immer aktuell), offline aus dem Speicher
-  if (new URL(anfrage.url).pathname.endsWith('lernplan.json')) {
+  // Lernplan und Notizen: zuerst aus dem Netz (immer aktuell), offline aus dem Speicher
+  if (new URL(anfrage.url).pathname.endsWith('.json') && !new URL(anfrage.url).pathname.endsWith('manifest.json')) {
     event.respondWith(
       caches.open(CACHE).then((cache) =>
         fetch(anfrage.url, { cache: 'no-cache' })

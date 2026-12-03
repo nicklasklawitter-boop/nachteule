@@ -71,3 +71,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > packe zu jeder täglichen push um 7 uhr morgens noch einen motivationsspruch fürs leben den tag oder was auch immer von einer berühmten person oder charakter aus einem film
 
 **Ergebnis:** 23 Zitate von berühmten Personen und Filmfiguren (z. B. Yoda, Dumbledore, Gandalf, Goethe, Marie Curie). Jeden Tag kommt eins in der 7-Uhr-Push-Vorschau und auf der Spruch-Karte, mit Name und Film. Tippen zeigt das nächste.
+
+## Prompt 6 – Notizen in die App
+
+> packe auch links zu den themen um auf notion zu kommen oder lade einen kleinen teil oder den bwl teil zumindest hoch damit man ihn in der app hat
+
+**Ergebnis:** In der Wochenübersicht führt jedes Thema per Tippen zu Notion. Alle 10 BWL-Kapitel und das Klausur-Glossar sind in der App lesbar, auch offline: über „📖 Notizen hier in der App lesen“ am passenden Tag oder über die Liste „📚 BWL-Notizen“.

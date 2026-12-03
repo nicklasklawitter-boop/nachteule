@@ -267,6 +267,49 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .push-kopf span { color: #666; font-size: 13px; }
 .push-text { font-size: 14px; line-height: 1.35; white-space: pre-line; }
 
+/* ===== BWL-Notizen ===== */
+.notiz-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.notiz-knopf {
+  text-align: left; background: var(--nacht-2); color: var(--text); border: 2px solid var(--linie);
+  border-radius: 16px; padding: 10px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.notiz-knopf b { display: block; color: var(--gelb); font-size: 13px; }
+.woche .thema-link { color: var(--text); text-decoration: underline; text-decoration-color: var(--text-2); text-underline-offset: 3px; }
+.leser {
+  position: fixed; inset: 0; z-index: 25; background: var(--nacht); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top); animation: hochfahren .25s ease;
+}
+.leser[hidden] { display: none; }
+.leser-kopf { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid var(--linie); }
+.leser-zu { background: none; border: 0; color: var(--gelb); font: inherit; font-size: 17px; font-weight: 700; padding: 6px 4px; cursor: pointer; }
+.leser-notion { color: var(--text-2); font-size: 14px; }
+.leser-reiter { display: flex; gap: 6px; padding: 8px 14px 0; overflow-x: auto; }
+.leser-reiter:empty { display: none; }
+.leser-reiter button {
+  flex-shrink: 0; background: var(--nacht-2); color: var(--text); border: 2px solid var(--linie);
+  border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.leser-reiter button[aria-pressed="true"] { background: var(--gelb); color: var(--nacht); border-color: var(--gelb); font-weight: 700; }
+.leser-inhalt {
+  flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; width: 100%; max-width: 680px; margin: 0 auto;
+  padding: 6px 18px calc(30px + env(safe-area-inset-bottom)); line-height: 1.5; font-size: 16px;
+}
+.leser-inhalt h2 { font-size: 22px; margin: 12px 0 8px; }
+.leser-inhalt h3 { font-size: 18px; color: var(--gelb); margin: 22px 0 6px; }
+.leser-inhalt h4, .leser-inhalt h5 { font-size: 16px; margin: 16px 0 4px; }
+.leser-inhalt ul, .leser-inhalt ol { padding-left: 20px; margin: 6px 0; }
+.leser-inhalt li { margin: 4px 0; }
+.leser-inhalt hr { border: 0; border-top: 1px solid var(--linie); margin: 16px 0; }
+.leser-inhalt code { background: var(--nacht-3); padding: 1px 5px; border-radius: 6px; font-size: 14px; }
+.leser-inhalt .callout { background: var(--nacht-2); border-left: 4px solid var(--text-2); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+.leser-inhalt .callout-tip { border-color: var(--gelb); }
+.leser-inhalt .callout-warning { border-color: #ff8a65; }
+.leser-inhalt .callout-titel { font-weight: 700; margin-bottom: 4px; }
+.leser-inhalt .tabelle { overflow-x: auto; margin: 10px 0; }
+.leser-inhalt table { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.leser-inhalt th, .leser-inhalt td { border: 1px solid var(--linie); padding: 5px 8px; text-align: left; vertical-align: top; }
+.leser-inhalt th { background: var(--nacht-2); }
+
 /* ===== Toast ===== */
 .toast {
   position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
@@ -281,3 +324,6 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Versteckte Elemente wirklich verstecken */
+[hidden] { display: none !important; }

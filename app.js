@@ -11,6 +11,9 @@ const SPEICHER = {
   erinnerung: 'nachteule.erinnerung'
 };
 
+// Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
+const APP_VERSION = 7;
+
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
   { text: 'Tu es oder tu es nicht. Es gibt kein Versuchen.', wer: 'Yoda', quelle: 'Star Wars: Das Imperium schlägt zurück' },
@@ -320,6 +323,45 @@ function spruchFuerTag() {
   spruchNr = Math.abs(Math.round(ausIso(heute()).getTime() / 86400000)) % ZITATE.length;
 }
 
+/* ---------- BWL-Notizen in der App (offline) ---------- */
+let notizen = [];
+function notizMitId(id) { return notizen.find((n) => n.id === id); }
+function zeigeSpickzettel() {
+  const t = eintragFuer(heute());
+  const ids = (t && t.notizen ? t.notizen : []).filter(notizMitId);
+  const knopf = $('#spickzettel');
+  knopf.hidden = ids.length === 0;
+  knopf.dataset.ids = ids.join(',');
+}
+function zeigeNotizListe() {
+  $('#notizTitel').hidden = notizen.length === 0;
+  $('#notizListe').innerHTML = notizen.map((n) =>
+    '<button type="button" class="notiz-knopf" data-id="' + esc(n.id) + '"><b>' + esc(n.kurz) + '</b>' +
+    esc(n.titel.replace(/^Kapitel \d+ – /, '')) + '</button>').join('');
+}
+function leserOeffnen(ids, aktiv) {
+  const liste = ids.map(notizMitId).filter(Boolean);
+  if (!liste.length) return;
+  const n = notizMitId(aktiv) || liste[0];
+  $('#leserReiter').innerHTML = liste.length > 1
+    ? liste.map((x) => '<button type="button" data-id="' + esc(x.id) + '" aria-pressed="' + (x.id === n.id) + '">' + esc(x.kurz) + '</button>').join('')
+    : '';
+  $('#leserReiter').dataset.ids = liste.map((x) => x.id).join(',');
+  $('#leserTitel').textContent = n.titel;
+  $('#leserText').innerHTML = n.html; // eigene Notizen, beim Bauen schon sicher umgewandelt
+  $('#leserNotion').href = n.notion;
+  $('#leser').hidden = false;
+  $('#leserInhalt').scrollTop = 0;
+  const aktivKnopf = $('#leserReiter button[aria-pressed="true"]');
+  if (aktivKnopf) aktivKnopf.scrollIntoView({ inline: 'center', block: 'nearest' });
+  document.body.style.overflow = 'hidden';
+  $('#leserZu').focus();
+}
+function leserSchliessen() {
+  $('#leser').hidden = true;
+  document.body.style.overflow = '';
+}
+
 /* ---------- 7. Woche ---------- */
 function zeigeWoche() {
   const h = heute();
@@ -333,7 +375,11 @@ function zeigeWoche() {
     klausuren.forEach((k) => {
       was += '<div class="klausur-hinweis">📝 Klausur ' + esc(k.fach) + (k.uhrzeit ? ' um ' + k.uhrzeit : '') + '</div>';
     });
-    if (t) was += chip(t.fach) + '<div>' + esc(t.thema) + '</div>';
+    if (t) {
+      was += chip(t.fach) + (t.notion
+        ? '<div><a class="thema-link" href="' + esc(t.notion) + '" target="_blank" rel="noopener">' + esc(t.thema) + ' ↗</a></div>'
+        : '<div>' + esc(t.thema) + '</div>');
+    }
     if (!was) was = '<span class="leise">Frei: Pause oder Wiederholung</span>';
     const status = fertig.has(d) ? '✅' : (i === 0 ? '👉' : '');
     html +=
@@ -411,6 +457,7 @@ function allesZeigen() {
   zeigeMorgen();
   zeigeAufgabe();
   zeigeNotion();
+  zeigeSpickzettel();
   zeigeQuiz();
   zeigeCountdowns();
   zeigeSpruch(false);
@@ -426,6 +473,16 @@ function knoepfeVerbinden() {
   $('#sheetOk').addEventListener('click', erinnerungSchliessen);
   $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet') erinnerungSchliessen(); });
   $('#notion').addEventListener('click', (e) => { if ($('#notion').classList.contains('aus')) e.preventDefault(); });
+  $('#spickzettel').addEventListener('click', () => leserOeffnen($('#spickzettel').dataset.ids.split(',')));
+  $('#notizListe').addEventListener('click', (e) => {
+    const k = e.target.closest('.notiz-knopf');
+    if (k) leserOeffnen(notizen.map((n) => n.id), k.dataset.id);
+  });
+  $('#leserReiter').addEventListener('click', (e) => {
+    const k = e.target.closest('button');
+    if (k) leserOeffnen($('#leserReiter').dataset.ids.split(','), k.dataset.id);
+  });
+  $('#leserZu').addEventListener('click', leserSchliessen);
 
   $('#demoKnopf').addEventListener('click', () => {
     const panel = $('#demoPanel');
@@ -451,6 +508,7 @@ function knoepfeVerbinden() {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !$('#sheet').hidden) erinnerungSchliessen();
+    if (e.key === 'Escape' && !$('#leser').hidden) leserSchliessen();
   });
   // Neuer Tag, während die App offen ist? Beim Zurückkehren neu zeichnen.
   document.addEventListener('visibilitychange', () => { if (!document.hidden) allesZeigen(); });
@@ -471,21 +529,34 @@ async function start() {
     console.error(fehler);
     return;
   }
+  try {
+    const a = await fetch('notizen/bwl.json');
+    if (a.ok) notizen = (await a.json()).notizen || [];
+  } catch (e) {
+    console.warn('BWL-Notizen nicht geladen', e);
+  }
   knoepfeVerbinden();
   allesZeigen();
+  zeigeNotizListe();
 }
 
 start();
 
 // Service Worker: macht die App offline-fähig
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  // Neue App-Version installiert? Einmal neu laden, damit sie sofort sichtbar ist.
-  const hatteVersion = !!navigator.serviceWorker.controller;
-  let neuGeladen = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (hatteVersion && !neuGeladen) { neuGeladen = true; location.reload(); }
+  // Der Service Worker meldet seine Version. Ist sie neuer als diese Seite: einmal neu laden.
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    const v = e.data && e.data.version;
+    if (!v || v === APP_VERSION) return;
+    const schonVersucht = sessionStorage.getItem('nachteule.neugeladen') === String(v);
+    if (!schonVersucht) {
+      sessionStorage.setItem('nachteule.neugeladen', String(v));
+      location.reload();
+    }
   });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Service Worker nicht registriert', e));
+    navigator.serviceWorker.register('sw.js')
+      .then(() => { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('version?'); })
+      .catch((e) => console.warn('Service Worker nicht registriert', e));
   });
 }

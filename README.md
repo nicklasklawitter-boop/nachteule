@@ -45,6 +45,17 @@ Jeder Tag sieht so aus:
 - Nach Änderungen in `sw.js` die Zeile `const CACHE = 'nachteule-v1';` hochzählen (`v2`, `v3` …),
   damit das iPhone die neue Version lädt.
 
+## BWL-Notizen in der App (`notizen/bwl.json`)
+
+Die BWL-Kapitel und das Klausur-Glossar kommen aus dem Obsidian-Vault und sind in der App auch offline lesbar.
+Wenn du die Notizen im Vault änderst, hol sie so neu in die App:
+
+```bash
+python3 werkzeuge/notizen_bauen.py
+```
+
+Danach in `sw.js` (`VERSION`) und `app.js` (`APP_VERSION`) die Zahl um 1 erhöhen und hochladen.
+
 ## Lokal testen
 
 Am einfachsten: **Doppelklick auf `Nachteule starten.command`**. Es öffnet sich ein Terminal-Fenster und der Browser mit der App. Fenster offen lassen, zum Beenden schließen.
