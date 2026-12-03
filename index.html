@@ -42,7 +42,7 @@
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 7 · mit BWL-Notizen</p>
+    <p class="leise klein">App-Version 8 · mit BWL-Quiz</p>
   </section>
 
   <main id="inhalt">
@@ -106,6 +106,16 @@
     <!-- 2. Quiz zum Vortag -->
     <section class="karte" id="quiz"></section>
 
+    <!-- BWL-Quiz im Lektions-Stil -->
+    <section class="quiz-pfad" id="quizPfad" hidden>
+      <div class="pfad-kopf">
+        <h2 class="abschnitt">🎯 BWL-Quiz</h2>
+        <span class="xp-anzeige">⚡ <span id="xpZahl">0</span> XP</span>
+      </div>
+      <p class="leise klein">10 Kapitel · Auswahl, Wahr/Falsch, Lücke und eigene Antworten</p>
+      <ol class="pfad" id="pfad"></ol>
+    </section>
+
     <!-- 5. Countdown -->
     <h2 class="abschnitt">Countdown bis zur Klausur</h2>
     <section class="countdowns" id="countdowns"></section>
@@ -148,6 +158,20 @@
     </div>
   </div>
 
+  <!-- Quiz-Lektion -->
+  <div class="lektion" id="lektion" role="dialog" aria-modal="true" aria-label="Quiz-Lektion" hidden>
+    <header class="lektion-kopf">
+      <button type="button" class="lektion-zu" id="lektionZu" aria-label="Lektion schließen">✕</button>
+      <div class="lektion-leiste"><div class="lektion-balken" id="lektionBalken"></div></div>
+      <span class="lektion-xp" id="lektionXp">0 XP</span>
+    </header>
+    <div class="lektion-inhalt" id="lektionInhalt"></div>
+    <footer class="lektion-unten" id="lektionUnten">
+      <div id="lektionRueckmeldung" aria-live="polite"></div>
+      <button type="button" class="knopf-gelb" id="lektionPruefen" disabled>Prüfen</button>
+    </footer>
+  </div>
+
   <!-- Notizen lesen -->
   <div class="leser" id="leser" role="dialog" aria-modal="true" aria-labelledby="leserTitel" hidden>
     <header class="leser-kopf">
@@ -164,5 +188,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
+  <script src="quiz.js"></script>
 </body>
 </html>

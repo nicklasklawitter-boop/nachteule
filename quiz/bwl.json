@@ -1,0 +1,2004 @@
+{
+ "fach": "BWL",
+ "kapitel": [
+  {
+   "nr": 1,
+   "titel": "Einige Appetithäppchen",
+   "notiz": "bwl-1",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Feste Auftragsmenge von 500 Stück mit möglichst wenig Material- und Personaleinsatz. Welches Prinzip?",
+     "optionen": [
+      "Maximalprinzip",
+      "Minimalprinzip",
+      "Opportunitätsprinzip",
+      "Liquiditätsprinzip"
+     ],
+     "richtig": 1,
+     "erklaerung": "Der Output ist vorgegeben, der Input wird minimiert. Beim Maximalprinzip ist der Input fix und der Output wird maximiert."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Land A: 40 €/h Lohn, 4 Stück/h. Land B: 18 €/h Lohn, 1,5 Stück/h. Lohnstückkosten?",
+     "optionen": [
+      "A: 10 €/Stück, B: 12 €/Stück, A ist günstiger",
+      "A: 160 €/Stück, B: 27 €/Stück, B ist günstiger",
+      "A: 10 €/Stück, B: 27 €/Stück, A ist günstiger",
+      "A: 12 €/Stück, B: 10 €/Stück, B ist günstiger"
+     ],
+     "richtig": 0,
+     "erklaerung": "Lohnstückkosten = Lohn pro Stunde / Produktivität. A: 40 / 4 = 10 €. B: 18 / 1,5 = 12 €. A produziert trotz höherem Lohn günstiger."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Aussage zur Liquidität ist richtig?",
+     "optionen": [
+      "Liquidität sollte so hoch wie möglich sein, weil Bargeld sicher ist.",
+      "Liquidität ist eine Nebenbedingung: Kassenanfangsbestand + Einzahlungen − Auszahlungen ≥ 0 zu jedem Zeitpunkt. Zu viel Kasse kostet Rendite.",
+      "Liquidität ist nur am Jahresende bei der Bilanz wichtig.",
+      "Ein Unternehmen mit hoher Eigenkapitalrentabilität kann nicht illiquide werden."
+     ],
+     "richtig": 1,
+     "erklaerung": "Liquidität ist kein Maximierungsziel, sondern eine strenge Nebenbedingung. Auch profitable Unternehmen können zahlungsunfähig werden."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "A: 10.000 € Einsatz, 4.000 € Gewinn (40 %). B: 2.000 € Einsatz, 3.000 € Gewinn (150 %). Schlussfolgerung?",
+     "optionen": [
+      "B ist immer besser, weil die Rendite höher ist.",
+      "A ist immer besser, weil der absolute Gewinn höher ist.",
+      "Entscheidend ist die Verzinsung des Differenzkapitals, also was die zusätzlichen 8.000 € bei A bringen.",
+      "Beide sind gleich gut, weil beide positiv sind."
+     ],
+     "richtig": 2,
+     "erklaerung": "Differenzinvestition: A bindet 8.000 € mehr und bringt 1.000 € mehr Gewinn, also 12,5 % auf das Differenzkapital. Ob das lohnt, hängt von der Alternative für die 8.000 € ab."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wie sind Produktivität und Wirtschaftlichkeit definiert?",
+     "optionen": [
+      "Produktivität = Output GE / Input GE; Wirtschaftlichkeit = Output ME / Input ME",
+      "Produktivität = Gewinn / Eigenkapital; Wirtschaftlichkeit = Gewinn / Umsatz",
+      "Produktivität = Output ME / Input ME (Mengen); Wirtschaftlichkeit = Output GE / Input GE (Werte)",
+      "Beide Begriffe meinen dasselbe."
+     ],
+     "richtig": 2,
+     "erklaerung": "Produktivität ist ein Mengenverhältnis, Wirtschaftlichkeit ein Wertverhältnis. Gewinn durch Kapital ist Rentabilität."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Risikoloser Zins 0,5 %. I₁: 600.000 € zu 3 %. I₂: 200.000 € zu 5 %. Nicht teilbar. Welche Rendite muss die Differenzinvestition bringen, damit man indifferent ist, und was folgt?",
+     "optionen": [
+      "5 %, I₂ ist besser",
+      "2 %, I₁ ist besser, weil 2 % > 0,5 %",
+      "2 %, I₂ ist besser, weil 5 % > 2 %",
+      "0,5 %, beide gleich"
+     ],
+     "richtig": 1,
+     "erklaerung": "600.000 · 0,03 = 200.000 · 0,05 + 400.000 · r_Δ → 18.000 = 10.000 + 400.000 · r_Δ → r_Δ = 2 %. Die 400.000 € Differenz bringen bei I₁ also 2 %, risikolos gäbe es nur 0,5 % → I₁ wählen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Leon (200.000 €, Sparkonto −0,75 %): A = 150.000 € zu 8 %, B = 80.000 € zu 15,5 %. Welche Alternative maximiert sein Vermögen?",
+     "optionen": [
+      "B, weil 15,5 % > 8 %",
+      "A: 12.000 € vs. B: 12.400 − 525 = 11.875 €",
+      "B: 12.400 € vs. A: 12.000 €",
+      "Beide gleich"
+     ],
+     "richtig": 1,
+     "erklaerung": "Bei B müssen die 70.000 €, die gegenüber A übrig sind, aufs Sparkonto (−525 €). Die restlichen 50.000 € sind in beiden Fällen gleich und fallen aus dem Vergleich. Die höhere Prozentrendite allein entscheidet nicht (Opportunitätsprinzip)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Was gehört nicht zum Leitbild des Ehrbaren Kaufmanns (Kapitel 00)?",
+     "optionen": [
+      "Er steht zu seinem Wort, sein Handschlag gilt.",
+      "Er legt sein Wirken langfristig und nachhaltig an.",
+      "Er maximiert den kurzfristigen Gewinn, solange es legal ist.",
+      "Er tritt auch im internationalen Geschäft für seine Werte ein."
+     ],
+     "richtig": 2,
+     "erklaerung": "„Ehrbarkeit“ ist laut Folie nicht nur eine Frage der Zweckmäßigkeit, sondern der ethischen Fundierung des Wirtschaftssystems. Treu und Glauben, Vorbild sein, Verantwortung für die Wirtschafts- und Gesellschaftsordnung."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Die Umsätze der Nogrowth AG schwanken zwischen 100 und 105. In einer Grafik beginnt die y-Achse bei 100. Welcher Effekt entsteht?",
+     "optionen": [
+      "Die Grafik wirkt wie Stagnation.",
+      "Die Grafik wirkt wie starkes Wachstum, obwohl die Umsätze fast konstant sind.",
+      "Keiner, die Achse spielt keine Rolle.",
+      "Die Umsätze wirken geringer, als sie sind."
+     ],
+     "richtig": 1,
+     "erklaerung": "Abgeschnittene Achsen übertreiben kleine Schwankungen. Mit Achse ab 0 sieht man die Stagnation. Statistik-Falle aus Kapitel 1 (Krämer, „So lügt man mit Statistik“)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Beim Maximalprinzip ist der Input vorgegeben und der Output soll möglichst groß werden.",
+     "richtig": true,
+     "erklaerung": "Genau. Beim Minimalprinzip ist es umgekehrt: Output fest, Input möglichst klein."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Liquidität ist ein Ziel, das ein Unternehmen maximieren sollte.",
+     "richtig": false,
+     "erklaerung": "Liquidität ist eine strenge Nebenbedingung (Kasse + Einzahlungen − Auszahlungen ≥ 0), kein Maximierungsziel. Zu viel Kasse kostet Rendite."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein Land mit höherem Stundenlohn kann trotzdem niedrigere Lohnstückkosten haben.",
+     "richtig": true,
+     "erklaerung": "Lohnstückkosten = Lohn / Produktivität. Land A: 40 / 4 = 10 € pro Stück, Land B: 18 / 1,5 = 12 € pro Stück."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Produktivität = Output in Mengeneinheiten geteilt durch ___ in Mengeneinheiten.",
+     "antworten": [
+      "input",
+      "einsatz",
+      "faktoreinsatz"
+     ],
+     "erklaerung": "Produktivität ist ein Mengenverhältnis (Output ME / Input ME). Wirtschaftlichkeit ist das Wertverhältnis (Output GE / Input GE)."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre den Unterschied zwischen Produktivität und Wirtschaftlichkeit.",
+     "musterantwort": "Produktivität ist ein Mengenverhältnis: Output in Mengeneinheiten geteilt durch Input in Mengeneinheiten. Wirtschaftlichkeit ist ein Wertverhältnis: Output in Geldeinheiten geteilt durch Input in Geldeinheiten. Gewinn im Verhältnis zum Kapital ist dagegen die Rentabilität.",
+     "stichworte": [
+      [
+       "menge",
+       "stück"
+      ],
+      [
+       "wert",
+       "geld",
+       "euro",
+       "€"
+      ],
+      [
+       "output"
+      ],
+      [
+       "input"
+      ]
+     ],
+     "stichwort_namen": [
+      "Mengen",
+      "Werte (Geld)",
+      "Output",
+      "Input"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Investition A bringt 40 % Rendite auf 10.000 €, B 150 % auf 2.000 €. Warum reicht der Vergleich der Prozentzahlen nicht?",
+     "musterantwort": "Die Investitionen binden unterschiedlich viel Kapital. Man muss das Differenzkapital (8.000 €) betrachten: Was bringt es bei A zusätzlich (1.000 € = 12,5 %) und was würde es in der besten Alternative bringen? Entscheidend ist die Verzinsung der Differenzinvestition im Vergleich zur Alternative.",
+     "stichworte": [
+      [
+       "differenz"
+      ],
+      [
+       "kapital",
+       "8.000",
+       "8000"
+      ],
+      [
+       "alternative",
+       "opportunit"
+      ]
+     ],
+     "stichwort_namen": [
+      "Differenzinvestition",
+      "Differenzkapital",
+      "Alternative"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "titel": "Fragen und Modelle",
+   "notiz": "bwl-2",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Wovon hängt die Güte eines betriebswirtschaftlichen Modells ab?",
+     "optionen": [
+      "Von seiner Realitätsnähe: je detaillierter, desto besser",
+      "Vom jeweiligen Zweck des Modells",
+      "Davon, ob es mathematisch formuliert ist",
+      "Davon, wie viele Prämissen es hat: je weniger, desto besser"
+     ],
+     "richtig": 1,
+     "erklaerung": "Die Güte lässt sich nie isoliert beurteilen, nur im Hinblick auf den Zweck (Verstehen, Vorhersagen, Handeln)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Investition kostet heute 1.000 €, bringt in einem Jahr 1.100 €. Zins 5 %. C₀ und Entscheidung?",
+     "optionen": [
+      "C₀ = 100 €, investieren",
+      "C₀ ≈ 47,62 €, investieren",
+      "C₀ ≈ −47,62 €, nicht investieren",
+      "C₀ = 45 €, nicht investieren, weil unter 5 %"
+     ],
+     "richtig": 1,
+     "erklaerung": "C₀ = −1.000 + 1.100 / 1,05 = 47,62 €. Regel: investieren, wenn C₀ > 0."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Warum endet das Gefangenendilemma in einem ineffizienten Gleichgewicht?",
+     "optionen": [
+      "Weil die Spieler irrational handeln",
+      "Weil individuell rationales Verhalten im Widerspruch zu kollektiv rationalem Verhalten steht und keine bindenden Absprachen möglich sind",
+      "Weil ein Spieler mehr Informationen hat als der andere",
+      "Weil Kooperation für beide schlechter wäre"
+     ],
+     "richtig": 1,
+     "erklaerung": "Gestehen/Konkurrieren ist für jeden einzeln dominant. Ohne bindende Absprachen landen beide schlechter als bei Kooperation (z. B. Apotheken-Preiskampf, Kartelle, OPEC)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Aus 20 beobachteten Familienunternehmen wird eine allgemeine Gesetzmäßigkeit abgeleitet. Welche Methode?",
+     "optionen": [
+      "Deduktion, methodisch unproblematisch",
+      "Induktion, methodisch oft problematisch",
+      "Deduktion, methodisch oft problematisch",
+      "Induktion, logisch zwingend"
+     ],
+     "richtig": 1,
+     "erklaerung": "Induktion: vom Besonderen zum Allgemeinen, methodisch oft problematisch. Deduktion: vom Allgemeinen zum Besonderen, logisch zwingend, aber nur so gut wie die Annahmen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Woran scheiterten viele Kreditausfall-Modelle in der Finanzkrise 2007–2009?",
+     "optionen": [
+      "An zu hohen Zinsen im Modell",
+      "An der Annahme, dass Kreditausfälle unabhängig voneinander auftreten",
+      "Daran, dass sie verbal statt analytisch formuliert waren",
+      "An fehlender Rechenleistung"
+     ],
+     "richtig": 1,
+     "erklaerung": "Bei einer Konjunkturverschlechterung fallen viele Kreditnehmer gleichzeitig aus, das Risiko wurde massiv unterschätzt."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Weingüter W1 und W2: Beide senken → je 2.500. Nur einer senkt → 8.000 für ihn, 1.000 für den anderen. Keiner senkt → je 5.000. Was ist das Gleichgewicht in dominanten Strategien?",
+     "optionen": [
+      "Keiner senkt, je 5.000",
+      "Beide senken, je 2.500",
+      "Nur W1 senkt",
+      "Es gibt keine dominante Strategie."
+     ],
+     "richtig": 1,
+     "erklaerung": "Für jedes Weingut ist „senken“ immer besser: 8.000 > 5.000 (falls der andere nicht senkt) und 2.500 > 1.000 (falls der andere senkt). Es ist ein Dilemma, weil beide mit „nicht senken“ (je 5.000) besser stünden, sich aber nicht bindend absprechen können."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wie muss man die Matrix aus Frage 6 ändern, damit kein Dilemma mehr vorliegt?",
+     "optionen": [
+      "„Keiner senkt“ auf je 10.000 setzen",
+      "„Beide senken“ auf je 6.000 setzen, dann ist das Gleichgewicht auch kollektiv das beste",
+      "„Nur einer senkt“ auf 9.000 setzen",
+      "Gar nicht, Preiskämpfe sind immer ein Dilemma."
+     ],
+     "richtig": 1,
+     "erklaerung": "Offizielle Lösung (Tutorium 1, Aufgabe 3d): Mit je 6.000 bei „beide senken“ bleibt senken dominant und es gibt kein Feld mehr, in dem beide besser stehen. a) würde das Dilemma sogar verschärfen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Kalkulationszins 10 %. A: −800 / 400 / 400 / 400. B: −600 / 200 / 400 / 400. Welche Investition ist besser?",
+     "optionen": [
+      "A, weil sie mehr Rückflüsse hat",
+      "B, C₀ ≈ 212,92 vs. A ≈ 194,74",
+      "Keine, beide haben C₀ < 0.",
+      "Beide gleich"
+     ],
+     "richtig": 1,
+     "erklaerung": "C₀(A) = −800 + 363,64 + 330,58 + 300,53 ≈ 194,74. C₀(B) = −600 + 181,82 + 330,58 + 300,53 ≈ 212,92. Beide lohnen sich (C₀ > 0), B ist besser."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Bei einem Deduktionsschluss sind die allgemeinen Ausgangssätze falsch. Was gilt?",
+     "optionen": [
+      "Der Schluss ist ungültig.",
+      "Der Schluss kann logisch gültig sein, das Ergebnis ist aber nicht relevant.",
+      "Das Ergebnis ist trotzdem richtig.",
+      "Es handelt sich automatisch um Induktion."
+     ],
+     "richtig": 1,
+     "erklaerung": "Für die Gültigkeit müssen die allgemeinen Sätze nicht stimmen, für die Relevanz des Ergebnisses aber schon (Folie 16)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein Modell ist umso besser, je genauer es die Wirklichkeit abbildet.",
+     "richtig": false,
+     "erklaerung": "Die Güte eines Modells hängt vom Zweck ab (Verstehen, Vorhersagen, Handeln). Ein einfaches Modell kann für seinen Zweck besser sein."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Bei einem Kapitalwert C₀ > 0 lohnt sich eine Investition.",
+     "richtig": true,
+     "erklaerung": "C₀ > 0 heißt: Die Investition bringt mehr als die Anlage zum Kalkulationszins."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Induktion schließt vom Allgemeinen auf das Besondere.",
+     "richtig": false,
+     "erklaerung": "Umgekehrt: Induktion geht vom Besonderen zum Allgemeinen (methodisch oft problematisch). Deduktion geht vom Allgemeinen zum Besonderen."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Im Gefangenendilemma steht individuell rationales Verhalten im Widerspruch zu ___ rationalem Verhalten.",
+     "antworten": [
+      "kollektiv",
+      "kollektivem",
+      "gemeinsam"
+     ],
+     "erklaerung": "Jeder wählt für sich die dominante Strategie, zusammen landen beide schlechter als bei Kooperation."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre das Gefangenendilemma an einem Beispiel aus der Wirtschaft.",
+     "musterantwort": "Zwei Anbieter (z. B. Apotheken oder Weingüter) könnten beide hohe Preise halten. Für jeden einzeln ist Preissenken aber immer besser (dominante Strategie). Ohne bindende Absprache senken beide und stehen schlechter da als bei Kooperation: Das Gleichgewicht ist ineffizient.",
+     "stichworte": [
+      [
+       "dominant"
+      ],
+      [
+       "kooperation",
+       "absprache",
+       "zusammenarbeit"
+      ],
+      [
+       "gleichgewicht"
+      ],
+      [
+       "schlechter",
+       "ineffizient"
+      ]
+     ],
+     "stichwort_namen": [
+      "dominante Strategie",
+      "Kooperation",
+      "Gleichgewicht",
+      "beide schlechter"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Wie berechnet man den Kapitalwert und wann investiert man?",
+     "musterantwort": "Man zinst alle Zahlungen mit dem Kalkulationszins auf heute ab und addiert sie: C₀ = −Anschaffung + Summe der Rückflüsse / (1 + i)^t. Ist C₀ > 0, lohnt sich die Investition. Bei mehreren Alternativen nimmt man die mit dem höchsten Kapitalwert.",
+     "stichworte": [
+      [
+       "abzins",
+       "abgezinst",
+       "(1 + i)",
+       "(1+i)",
+       "diskont"
+      ],
+      [
+       "kalkulationszins",
+       "zins"
+      ],
+      [
+       "> 0",
+       "größer 0",
+       "größer als 0",
+       "positiv",
+       ">0"
+      ]
+     ],
+     "stichwort_namen": [
+      "abzinsen",
+      "Kalkulationszins",
+      "C₀ > 0"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "titel": "Planung",
+   "notiz": "bwl-3",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Was beschreibt das Gegenstromprinzip?",
+     "optionen": [
+      "Die Unternehmensleitung gibt alle Pläne vor, die Bereiche setzen sie um.",
+      "Die Bereiche planen selbstständig, die Leitung übernimmt die Pläne unverändert.",
+      "Vorgaben von oben und Machbarkeit von unten werden in mehreren Abstimmungsschleifen abgeglichen.",
+      "Alle Teilpläne werden nacheinander aufgestellt, beginnend mit dem Absatzplan."
+     ],
+     "richtig": 2,
+     "erklaerung": "Gegenstromprinzip = Kombination aus Top-Down und Bottom-Up. a) ist Top-Down (Akzeptanzproblem), b) ist Bottom-Up (Gefahr, strategische Ziele zu verfehlen), d) ist sequenzielle Planung."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wann ist sequenzielle Planung (Absatz → Produktion → Beschaffung → Finanzen) optimal?",
+     "optionen": [
+      "Immer, weil sie billiger ist als simultane Planung",
+      "Nur wenn keine Interdependenzen zwischen den Teilplänen bestehen oder sie nur in eine Richtung laufen",
+      "Nur bei strategischer Planung",
+      "Wenn die Teilpläne um gemeinsame knappe Ressourcen konkurrieren"
+     ],
+     "richtig": 1,
+     "erklaerung": "Bei gegenseitigen Abhängigkeiten (z. B. gemeinsames Budget, gemeinsame Maschinen) ist simultane Planung nötig, die aber deutlich teurer und aufwendiger ist. d) beschreibt genau den Fall, in dem sequenziell nicht optimal ist."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Nullhypothese H₀: „Proband ist nicht infiziert“. Was ist ein Fehler 1. Art?",
+     "optionen": [
+      "Ein Gesunder wird als infiziert gemeldet.",
+      "Ein Infizierter wird als gesund gemeldet.",
+      "Ein Infizierter wird als infiziert gemeldet.",
+      "Der Test wird gar nicht durchgeführt."
+     ],
+     "richtig": 0,
+     "erklaerung": "Fehler 1. Art (α): H₀ ist wahr, wird aber abgelehnt → falsch positiv, „Fehlalarm“. b) wäre der Fehler 2. Art (β): H₀ ist falsch, wird aber beibehalten."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Test liefert zu 99,5 % das richtige Ergebnis (in beide Richtungen). Getestet werden 1.000.000 Menschen, niemand ist infiziert. Wie viele werden fälschlich als infiziert gemeldet?",
+     "optionen": [
+      "0",
+      "ca. 500",
+      "ca. 5.000",
+      "ca. 995.000"
+     ],
+     "richtig": 2,
+     "erklaerung": "1.000.000 · 0,5 % = 5.000 falsch Positive (Fehler 1. Art). Auch ein sehr guter Test erzeugt bei vielen Tests viele Fehlalarme (Folie 19–20)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Szenariotechnik: Investition A bringt 750.000 / 400.000 / −200.000 (best / average / worst), B bringt 300.000 / 200.000 / 100.000. Welche Aussage passt zur Vorlesung?",
+     "optionen": [
+      "A ist immer besser, weil sie in zwei von drei Szenarien mehr bringt.",
+      "B ist immer besser, weil sie nie Verlust macht.",
+      "Es gibt keine eindeutige Antwort, die Wahl hängt von der Risikoeinstellung ab.",
+      "Szenariotechnik ist nur für die operative Planung geeignet."
+     ],
+     "richtig": 2,
+     "erklaerung": "A hat die höheren Gewinne, aber im Worst Case einen Verlust. B verliert in keinem Szenario. Mit Eintrittswahrscheinlichkeiten kann man weiter rechnen, die Entscheidung bleibt aber risikoabhängig."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Schwangerschaftstest: Sensitivität 99 %, Spezifität 99,99 %, 15 % der Käuferinnen sind schwanger. Wie viel Prozent aller Tests sind falsch?",
+     "optionen": [
+      "1 %",
+      "0,1585 %",
+      "0,0085 %",
+      "14,86 %"
+     ],
+     "richtig": 1,
+     "erklaerung": "Falsch negativ: 0,01 · 0,15 = 0,0015. Falsch positiv: 0,0001 · 0,85 = 0,000085. Summe 0,001585 = 0,1585 % (bei 1 Mio. Tests: 1.500 + 85 = 1.585). Tutorium Aufgabe 4."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Zuordnung der Planungshorizonte stimmt?",
+     "optionen": [
+      "Strategisch = kurzfristig und sehr detailliert",
+      "Operativ = kurzfristig, sehr detailliert, tagesaktuell",
+      "Taktisch = langfristige Grundausrichtung",
+      "Operativ = mittelfristige Konkretisierung der Strategie"
+     ],
+     "richtig": 1,
+     "erklaerung": "Strategisch = langfristig, grundlegende Ausrichtung. Taktisch = mittelfristige Konkretisierung. Operativ = kurzfristig, detailliert."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Das Travelling-Salesman-Problem ist ein Beispiel für welchen Defekt bei Planungsproblemen?",
+     "optionen": [
+      "Zielsetzungsdefekt",
+      "Wirkungsdefekt",
+      "Bewertungsdefekt",
+      "Lösungsdefekt"
+     ],
+     "richtig": 3,
+     "erklaerung": "Lösungsdefekte sind algorithmische und rechentechnische Grenzen bei sehr komplexen Optimierungsproblemen. Zielsetzungsdefekt = Zielkonflikte, Wirkungs- und Bewertungsdefekte = fehlende Daten, falsche Anreize, schlechte Datenqualität."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Stichprobe von Gesamtkapitalrenditen einzelner Unternehmen (4 %, 27 %, 16 %, −2 % …). Was muss man beachten, wenn man die Rendite „der Branche“ schätzen will?",
+     "optionen": [
+      "Nichts, man nimmt einfach den Durchschnitt der Prozentwerte.",
+      "Die Durchschnittsrendite eines Unternehmens ist etwas anderes als die Durchschnittsrendite des in der Branche eingesetzten Kapitals (gewichteter Durchschnitt nach Kapital).",
+      "Negative Renditen müssen weggelassen werden.",
+      "Stichproben sind für Prognosen ungeeignet."
+     ],
+     "richtig": 1,
+     "erklaerung": "Ein großes Unternehmen mit 4 % zählt für die Kapitalrendite der Branche mehr als ein kleines mit 27 %. Einfacher vs. gewichteter Durchschnitt, Folie 16 (Verbindung zu „relative Kennzahlen“ aus Kapitel 1)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein Fehler 1. Art ist ein Fehlalarm: H₀ stimmt, wird aber abgelehnt.",
+     "richtig": true,
+     "erklaerung": "Fehler 1. Art (α) = falsch positiv. Fehler 2. Art (β) = H₀ ist falsch, wird aber beibehalten."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Sequenzielle Planung ist immer optimal, weil sie einfacher ist.",
+     "richtig": false,
+     "erklaerung": "Nur ohne Interdependenzen (oder bei Abhängigkeiten in nur eine Richtung). Sonst braucht es simultane Planung."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Operative Planung ist kurzfristig und sehr detailliert.",
+     "richtig": true,
+     "erklaerung": "Strategisch = langfristig, taktisch = mittelfristig, operativ = kurzfristig und detailliert."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Die Kombination aus Top-Down- und Bottom-Up-Planung heißt ___.",
+     "antworten": [
+      "gegenstromprinzip",
+      "gegenstromverfahren",
+      "gegenstrom"
+     ],
+     "erklaerung": "Beim Gegenstromprinzip werden Vorgaben von oben und Machbarkeit von unten in mehreren Schleifen abgeglichen."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre Fehler 1. und 2. Art am Beispiel eines Corona-Tests (H₀: nicht infiziert).",
+     "musterantwort": "Fehler 1. Art: Ein Gesunder wird als infiziert gemeldet (H₀ stimmt, wird abgelehnt, falsch positiv, Fehlalarm). Fehler 2. Art: Ein Infizierter wird als gesund gemeldet (H₀ ist falsch, wird beibehalten, falsch negativ).",
+     "stichworte": [
+      [
+       "falsch positiv",
+       "fehlalarm",
+       "gesund"
+      ],
+      [
+       "falsch negativ",
+       "infiziert",
+       "übersehen"
+      ],
+      [
+       "h₀",
+       "h0",
+       "nullhypothese",
+       "hypothese"
+      ]
+     ],
+     "stichwort_namen": [
+      "falsch positiv",
+      "falsch negativ",
+      "Nullhypothese"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Was ist das Gegenstromprinzip und welche Vorteile hat es?",
+     "musterantwort": "Die Unternehmensleitung gibt Ziele vor (Top-Down), die Abteilungen melden zurück, was machbar ist (Bottom-Up). In mehreren Abstimmungsrunden gleicht man beides ab. Vorteil: Die strategischen Ziele bleiben im Blick und die Pläne werden von den Mitarbeitenden eher akzeptiert.",
+     "stichworte": [
+      [
+       "top-down",
+       "top down",
+       "oben"
+      ],
+      [
+       "bottom-up",
+       "bottom up",
+       "unten"
+      ],
+      [
+       "abstimm",
+       "schleife",
+       "runde",
+       "abgleich"
+      ]
+     ],
+     "stichwort_namen": [
+      "Top-Down",
+      "Bottom-Up",
+      "Abstimmung"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "titel": "Absatz",
+   "notiz": "bwl-4",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Unter welcher Bedingung lohnt sich räumliche Preisdifferenzierung (z. B. Pharmaprodukte in verschiedenen Ländern)?",
+     "optionen": [
+      "Immer, wenn es zwei Länder gibt",
+      "Wenn auf den Teilmärkten unterschiedliche Preis-Absatz-Funktionen vorliegen und Kunden nicht unbemerkt auf dem billigeren Markt kaufen können",
+      "Nur wenn die Produkte in beiden Ländern unterschiedlich sind",
+      "Wenn die Konsumentenrente auf beiden Märkten gleich ist"
+     ],
+     "richtig": 1,
+     "erklaerung": "Ohne unterschiedliche Zahlungsbereitschaften bringt die Differenzierung nichts. Ohne Schutz vor Arbitrage (z. B. Auto-Reimporte) unterläuft der billige Markt den teuren. c) wäre Produktdifferenzierung, nicht Preisdifferenzierung."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Preis-Absatz-Funktion p = 10 − ½x, Marktpreis 5. Wie hoch ist die Konsumentenrente?",
+     "optionen": [
+      "50",
+      "25",
+      "12,5",
+      "4"
+     ],
+     "richtig": 1,
+     "erklaerung": "Bei p = 5 werden x = 10 Stück verkauft. KR = ½ · 10 · (10 − 5) = 25. Offiziell als Integral: ∫₀¹⁰ (5 − ½x) dx = [5x − ¼x²]₀¹⁰ = 50 − 25 = 25. 50 wäre der Umsatz."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "x = √(16 − p), aktueller Preis p = 7. Wie groß ist die direkte Preiselastizität der Nachfrage?",
+     "optionen": [
+      "≈ −0,39",
+      "≈ −2,33",
+      "≈ −0,17",
+      "≈ +0,39"
+     ],
+     "richtig": 0,
+     "erklaerung": "x = 3, dx/dp = −1 / (2√9) = −1/6. η = dx/dp · p/x = −1/6 · 7/3 = −7/18 ≈ −0,39. Bei 5 % Preiserhöhung sinkt die Menge also um ca. 1,94 %."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Mensch kauft mit 1 % ein Motorrad, ein Mann zwischen 20 und 35 mit 2,5 %. Spot 1 erreicht 100.000 Männer zwischen 20 und 35, Spot 2 erreicht 200.000 repräsentative Zuschauer (gleiche Kosten). Welcher ist besser?",
+     "optionen": [
+      "Spot 2, weil er doppelt so viele Menschen erreicht",
+      "Spot 1: 2.500 statt 2.000 erwartete Käufer",
+      "Beide gleich, weil 2,5 % · 100.000 = 1 % · 250.000",
+      "Das lässt sich ohne Preis-Absatz-Funktion nicht sagen"
+     ],
+     "richtig": 1,
+     "erklaerung": "Spot 1: 100.000 · 2,5 % = 2.500. Spot 2: 200.000 · 1 % = 2.000. Medienplanung mit bedingten Wahrscheinlichkeiten: P(Kauf | Merkmal) statt P(Kauf)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Aussage zum Produktlebenszyklus stimmt?",
+     "optionen": [
+      "Der Gewinn erreicht sein Maximum erst nach dem Umsatzmaximum.",
+      "Er ist eine allgemeingültige empirische Gesetzmäßigkeit.",
+      "Er ist anschaulich, aber die Phasen lassen sich meist erst im Nachhinein eindeutig abgrenzen.",
+      "In der Einführungsphase sind die Gewinne am höchsten."
+     ],
+     "richtig": 2,
+     "erklaerung": "Stärke: anschaulich, hilfreich auf aggregierter Ebene. Schwächen: keine allgemeingültige Gesetzmäßigkeit, Marketingverhalten wird vernachlässigt, Phasen erst im Nachhinein klar. Der Gewinn hat sein Maximum schon in der Reife, vor dem Umsatz."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "p = 10 − ½x. Erst wird zum Preis 8 verkauft, danach an die übrigen Kunden zum Preis 5. Umsatz und Konsumentenrente insgesamt?",
+     "optionen": [
+      "Umsatz 50, KR 25",
+      "Umsatz 62, KR 13",
+      "Umsatz 32, KR 4",
+      "Umsatz 62, KR 25"
+     ],
+     "richtig": 1,
+     "erklaerung": "Stufe 1: 4 Stück à 8 → Umsatz 32, KR = ½ · 4 · 2 = 4. Stufe 2: 6 Stück à 5 → Umsatz 30, KR = ½ · 6 · 3 = 9. Summe: Umsatz 62 (statt 50), KR 13 (statt 25). Preisdifferenzierung schöpft Konsumentenrente ab."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "x = √(10 − p). Wie groß ist die Preiselastizität bei p = 6?",
+     "optionen": [
+      "−3/4",
+      "−1/4",
+      "−3/2",
+      "−6"
+     ],
+     "richtig": 0,
+     "erklaerung": "dx/dp = −0,5 / √(10 − p), also η = −0,5p / (10 − p) = −3/4 bei p = 6. Kettenregel nicht vergessen (innere Ableitung −1). Tutorium Aufgabe 5a."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Gleiche Funktion: Preis steigt von 6 auf 7,75. Mit η = −0,75 schätzt man Δx ≈ −0,44. Tatsächlich ist Δx = −0,5. Was folgt daraus?",
+     "optionen": [
+      "Die Elastizität wurde falsch berechnet.",
+      "Die Näherung über die Elastizität gilt nur für kleine Preisänderungen und ist bei großen ungenau.",
+      "Die Nachfrage ist unelastisch, deshalb gibt es keine Abweichung.",
+      "Man hätte den neuen Preis in die Elastizität einsetzen müssen."
+     ],
+     "richtig": 1,
+     "erklaerung": "Relative Preisänderung 29,17 % → Δx ≈ −0,75 · 29,17 % · 2 = −0,4376. Exakt: √2,25 − √4 = 1,5 − 2 = −0,5. Die Tangente weicht bei großen Änderungen von der Kurve ab. Tutorium Aufgabe 5b/c."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "p = 20 − 0,8x. Erst wird zu 16 verkauft, danach mit 25 % Rabatt. Um wie viel höher wäre die Konsumentenrente gewesen, wenn sofort der Rabattpreis verlangt worden wäre?",
+     "optionen": [
+      "10",
+      "20",
+      "40",
+      "5"
+     ],
+     "richtig": 1,
+     "erklaerung": "p₂ = 12, x₁ = 5, x₂ = 10. Mit Differenzierung: KR = ½ · 4 · 5 + ½ · 4 · 5 = 20. Sofort p₂: KR = ½ · 8 · 10 = 40. Differenz 20 = genau das Rechteck (16 − 12) · 5. Tutorium Aufgabe 6."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Zu welchem Instrument des Marketing-Mix gehört ein Skonto?",
+     "optionen": [
+      "Produktpolitik",
+      "Distributionspolitik",
+      "Kommunikationspolitik",
+      "Preis- und Konditionenpolitik"
+     ],
+     "richtig": 3,
+     "erklaerung": "Rabatte (Mengen-, Treuerabatt), Skonti, Zahlungsziele, Liefer- und Kreditierungsbedingungen gehören zur Konditionenpolitik. Distribution = Absatzkanäle und Logistik."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Preisdifferenzierung schöpft Konsumentenrente ab.",
+     "richtig": true,
+     "erklaerung": "Wer mehr zahlen würde, zahlt bei Preisdifferenzierung auch mehr. Ein Teil der Konsumentenrente wird zu Umsatz."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein Skonto gehört zur Distributionspolitik.",
+     "richtig": false,
+     "erklaerung": "Skonti, Rabatte und Zahlungsziele gehören zur Preis- und Konditionenpolitik."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Die Näherung über die Preiselastizität stimmt auch bei großen Preisänderungen genau.",
+     "richtig": false,
+     "erklaerung": "Sie gilt nur für kleine Änderungen. Bei großen Änderungen weicht die Tangente von der Kurve ab."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Die 4 Ps des Marketing-Mix sind Produkt, Preis, Promotion (Kommunikation) und ___.",
+     "antworten": [
+      "place",
+      "distribution",
+      "distributionspolitik",
+      "vertrieb"
+     ],
+     "erklaerung": "Place = Distribution: Absatzkanäle und Logistik."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Was ist die Konsumentenrente und wie berechnet man sie bei einer linearen Preis-Absatz-Funktion?",
+     "musterantwort": "Die Konsumentenrente ist die Differenz zwischen dem, was Kunden höchstens zahlen würden (Zahlungsbereitschaft), und dem, was sie tatsächlich zahlen. Bei linearer PAF ist sie ein Dreieck: ½ · Menge · (Höchstpreis − Marktpreis). Beispiel p = 10 − ½x bei p = 5: ½ · 10 · 5 = 25.",
+     "stichworte": [
+      [
+       "zahlungsbereitschaft",
+       "bereit",
+       "höchstens"
+      ],
+      [
+       "dreieck",
+       "½",
+       "1/2",
+       "0,5",
+       "halb"
+      ],
+      [
+       "preis"
+      ]
+     ],
+     "stichwort_namen": [
+      "Zahlungsbereitschaft",
+      "Dreieck (½ · …)",
+      "Preis"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Unter welchen Bedingungen lohnt sich räumliche Preisdifferenzierung?",
+     "musterantwort": "Die Teilmärkte müssen unterschiedliche Preis-Absatz-Funktionen haben (unterschiedliche Zahlungsbereitschaften). Und die Märkte müssen getrennt sein: Kunden dürfen nicht einfach im billigen Markt kaufen und im teuren weiterverkaufen (keine Arbitrage, z. B. Reimporte).",
+     "stichworte": [
+      [
+       "preis-absatz",
+       "zahlungsbereitschaft",
+       "nachfrage"
+      ],
+      [
+       "arbitrage",
+       "reimport",
+       "weiterverkauf",
+       "getrennt"
+      ]
+     ],
+     "stichwort_namen": [
+      "Preis-Absatz-Funktionen",
+      "keine Arbitrage"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "titel": "Produktion",
+   "notiz": "bwl-5",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Zur Montage eines Fahrrads braucht man genau 2 Räder und 1 Rahmen, Ersetzen ist unmöglich. Welcher Isoquantentyp liegt vor?",
+     "optionen": [
+      "Typ 1: Limitationalität",
+      "Typ 2: perfekte Substitutionalität",
+      "Typ 3: unvollkommene Substitutionalität",
+      "Cobb-Douglas"
+     ],
+     "richtig": 0,
+     "erklaerung": "Festes Einsatzverhältnis, keine Substitution → limitational. Typ 2: ein Faktor ersetzt den anderen vollständig (Unkraut jäten vs. Herbizide). Typ 3: gekrümmte Isoquanten (Arbeit und Energie im Straßenbau), z. B. Cobb-Douglas."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wo liegt die Minimalkostenkombination grafisch?",
+     "optionen": [
+      "Im Schnittpunkt zweier Isoquanten",
+      "Dort, wo die Isoquante die niedrigste Kostengerade gerade berührt (Tangentialpunkt)",
+      "Am Ursprung des Koordinatensystems",
+      "Dort, wo beide Faktoren in gleicher Menge eingesetzt werden"
+     ],
+     "richtig": 1,
+     "erklaerung": "Die MKK ist die Faktorkombination, mit der eine gegebene Menge zu minimalen Kosten hergestellt wird: Tangentialpunkt von Isoquante und Kostengerade. Verbindet man die MKK für alle Mengen, erhält man die Kostenfunktion K(x)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Unternehmen überlegt, die Produktion um eine Einheit zu erhöhen. Welche Größe ist dafür entscheidend?",
+     "optionen": [
+      "Die Fixkosten",
+      "Die Durchschnittskosten K(x)/x",
+      "Die Grenzkosten K′(x)",
+      "Die Gesamtkosten K(x)"
+     ],
+     "richtig": 2,
+     "erklaerung": "Grenzkosten = Kostenzuwachs der zusätzlichen Einheit, Instrument für Entscheidungen über Mengenvariation. Durchschnittskosten beurteilen die Wirtschaftlichkeit insgesamt. Grafisch: Grenzkosten = Tangentensteigung an K(x), Durchschnittskosten = Steigung der Ursprungsgeraden."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Straßenbau: x = (r₁ · r₂)^½, eine Arbeitsstunde kostet q₁ = 50 €, eine Einheit Energie (100 kWh) q₂ = 20 €. Kostenfunktion?",
+     "optionen": [
+      "K(x) = 70x",
+      "K(x) ≈ 31,62x",
+      "K(x) ≈ 63,25x",
+      "K(x) = 1.000x"
+     ],
+     "richtig": 2,
+     "erklaerung": "Allgemein K(x) = 2 · √(q₁ · q₂) · x = 2 · √1.000 · x ≈ 63,25x. Herleitung: r₂ = x²/r₁ einsetzen, nach r₁ ableiten, null setzen → r₁ = √(q₂/q₁) · x."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Der Lohn (Preis des Faktors Arbeit) sinkt, der Output bleibt konstant. Was passiert mit der Minimalkostenkombination?",
+     "optionen": [
+      "Der Arbeitseinsatz sinkt.",
+      "Der Arbeitseinsatz steigt, weil Arbeit relativ billiger wird.",
+      "Nichts, die Isoquante bleibt gleich.",
+      "Die Kostenfunktion verschiebt sich nach oben."
+     ],
+     "richtig": 1,
+     "erklaerung": "Die Kostengeraden werden flacher, die MKK wandert zu mehr Arbeit (Preiseffekt). Die Produktion insgesamt wird billiger (Einkommenseffekt), die Kostenfunktion verschiebt sich nach unten. Bei konstanten Gesamtkosten statt konstantem Output hängt die Wirkung von der Mengenvariation ab."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "x = 2 · r₁^0,5 · r₂^0,5, beide Faktorpreise betragen 2. Wie lautet die Kostenfunktion?",
+     "optionen": [
+      "K(x) = 4x",
+      "K(x) = x",
+      "K(x) = 2x",
+      "K(x) = x²"
+     ],
+     "richtig": 2,
+     "erklaerung": "r₂ = x²/(4r₁), einsetzen, ableiten → r₁ = √(q₂/q₁) · x/2. Allgemein K(x) = x · √(q₁ · q₂) = x · √4 = 2x. Achtung: Durch den Faktor 2 in der Produktionsfunktion fällt die 2 vor der Wurzel weg."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "x = r₁^(1/3) · r₂^(2/3), q₁ = 2 €, q₂ = 4 €, x = 12. Wie hoch sind die minimalen Kosten?",
+     "optionen": [
+      "72 €",
+      "48 €",
+      "36 €",
+      "144 €"
+     ],
+     "richtig": 0,
+     "erklaerung": "r₂ = 12^(3/2) / √r₁ → K(r₁) = 2r₁ + 4 · 12^(3/2) · r₁^(−1/2) → K′ = 2 − 2 · 12^(3/2) · r₁^(−3/2) = 0 → r₁ = 12, r₂ = 12 → K = 2 · 12 + 4 · 12 = 72 €."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Eisdiele: K(x) = 3x + (2x + 2)^0,5, x = Anzahl Sorten, derzeit 22. Mit welchen Kosten muss die Inhaberin (ungefähr) für eine weitere Sorte rechnen?",
+     "optionen": [
+      "≈ 3,31 (Durchschnittskosten)",
+      "≈ 1,41 (Fixkosten)",
+      "≈ 71,37 (variable Kosten)",
+      "≈ 3,15 (Grenzkosten)"
+     ],
+     "richtig": 3,
+     "erklaerung": "„Eine weitere Einheit“ → Grenzkosten: K′(x) = 3 + 1/√(2x + 2) → K′(22) = 3 + 1/√46 ≈ 3,15. Fixkosten K(0) = √2, variable Kosten K(22) − √2 ≈ 71,37, Durchschnitt K(22)/22 ≈ 3,31."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wie betrachtet der Wirtschaftswissenschaftler (anders als der Ingenieur) die Produktion?",
+     "optionen": [
+      "Er analysiert jeden technischen Ablauf im Detail.",
+      "Als „Black Box“: Er steuert über Inputs und Outputs (mengen- und wertmäßig).",
+      "Nur über die Fixkosten.",
+      "Ausschließlich über die Absatzmenge."
+     ],
+     "richtig": 1,
+     "erklaerung": "Hoher Abstraktionsgrad. Grenze dieser Sicht (Folie): Zeitliche Abläufe, Lager, Qualität, Lieferkettenrisiken und der Konflikt zwischen Serien- und Auftragsfertigung bleiben in K(x) unsichtbar."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Bei Limitationalität kann man einen Faktor durch einen anderen ersetzen.",
+     "richtig": false,
+     "erklaerung": "Limitational heißt: festes Einsatzverhältnis, keine Substitution (z. B. 2 Räder + 1 Rahmen)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Für die Entscheidung über eine zusätzliche Einheit sind die Grenzkosten entscheidend.",
+     "richtig": true,
+     "erklaerung": "Grenzkosten K′(x) zeigen den Kostenzuwachs der nächsten Einheit. Durchschnittskosten beurteilen die Wirtschaftlichkeit insgesamt."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Sinkt der Lohn bei konstantem Output, wird in der Minimalkostenkombination weniger Arbeit eingesetzt.",
+     "richtig": false,
+     "erklaerung": "Arbeit wird relativ billiger, also wird mehr Arbeit eingesetzt (Preiseffekt)."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Die Minimalkostenkombination liegt dort, wo die Isoquante die Kostengerade gerade ___.",
+     "antworten": [
+      "berührt",
+      "beruehrt",
+      "tangiert",
+      "berühren"
+     ],
+     "erklaerung": "Tangentialpunkt von Isoquante und niedrigster erreichbarer Kostengerade."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre den Unterschied zwischen Grenzkosten und Durchschnittskosten. Wofür braucht man welche?",
+     "musterantwort": "Grenzkosten K′(x) sind die Kosten der nächsten zusätzlichen Einheit, man braucht sie für Entscheidungen über die Menge (mehr oder weniger produzieren?). Durchschnittskosten K(x)/x sind die Kosten pro Stück und zeigen die Wirtschaftlichkeit insgesamt.",
+     "stichworte": [
+      [
+       "k′",
+       "k'",
+       "ableitung",
+       "zusätzlich",
+       "nächste",
+       "weitere"
+      ],
+      [
+       "k(x)/x",
+       "pro stück",
+       "stückkosten",
+       "durchschnitt"
+      ],
+      [
+       "menge",
+       "entscheid"
+      ]
+     ],
+     "stichwort_namen": [
+      "zusätzliche Einheit (K′)",
+      "Kosten pro Stück",
+      "Mengenentscheidung"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Warum betrachtet der Wirtschaftswissenschaftler die Produktion als „Black Box“ und wo liegen die Grenzen?",
+     "musterantwort": "Er interessiert sich nicht für technische Details, sondern steuert über Inputs und Outputs (Mengen und Werte), also über die Kostenfunktion K(x). Grenzen: Zeitliche Abläufe, Lager, Qualität, Risiken der Lieferkette und der Konflikt Serien- vs. Auftragsfertigung sind in K(x) nicht sichtbar.",
+     "stichworte": [
+      [
+       "input"
+      ],
+      [
+       "output"
+      ],
+      [
+       "lager",
+       "qualität",
+       "liefer",
+       "zeit",
+       "serie",
+       "auftrag"
+      ]
+     ],
+     "stichwort_namen": [
+      "Input",
+      "Output",
+      "Grenzen (Lager, Qualität …)"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "titel": "Information & Motivation",
+   "notiz": "bwl-6",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Gebrauchtwagen der Qualitätsklassen 1–4 mit Werten 12.000 / 10.000 / 8.000 / 6.000. Was passiert bei asymmetrischer Information (nur die Verkäufer kennen die Qualität)?",
+     "optionen": [
+      "Alle Wagen werden zum Durchschnittswert 9.000 gehandelt.",
+      "Alle Klassen werden zu ihrem jeweiligen Wert gehandelt.",
+      "Am Ende werden nur Wagen der Klasse 4 zum Preis 6.000 gehandelt.",
+      "Es werden nur Wagen der Klasse 1 gehandelt."
+     ],
+     "richtig": 2,
+     "erklaerung": "Zum Durchschnittspreis ziehen sich die Verkäufer guter Wagen zurück, der Durchschnitt sinkt weiter, bis nur noch „Lemons“ übrig sind. Preis, Qualität und Marktvolumen sind niedriger. b) gilt bei symmetrischer Information."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wer handelt beim Signaling (Spence) und wer beim Screening (Stiglitz)?",
+     "optionen": [
+      "Signaling: schlechter informierte Seite · Screening: besser informierte Seite",
+      "Signaling: besser informierte Seite sendet kostspielige Signale · Screening: schlechter informierte Seite bietet Verträge zur Selbstselektion an",
+      "Beide werden vom Staat durchgeführt.",
+      "Beides ist dasselbe."
+     ],
+     "richtig": 1,
+     "erklaerung": "Signaling: z. B. anspruchsvolles Studium, Garantien. Screening/Selbstselektion: z. B. Versicherungstarife mit unterschiedlichen Selbstbehalten, Kunden ordnen sich selbst ein."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Hohe Produktivität: Lohn 150, Studienaufwand 40. Niedrige Produktivität: Lohn 100 ohne Abschluss, Studienaufwand 60. Unternehmen zahlen Absolventen 150. Was passiert?",
+     "optionen": [
+      "Alle studieren, weil 150 > 100.",
+      "Niemand studiert.",
+      "Nur die Produktiven studieren (110 > 100, aber 90 < 100) → trennendes Gleichgewicht.",
+      "Nur die weniger Produktiven studieren."
+     ],
+     "richtig": 2,
+     "erklaerung": "150 − 40 = 110 > 100 lohnt sich, 150 − 60 = 90 < 100 nicht. Der Abschluss trennt die Typen, auch wenn das Studium die Produktivität gar nicht erhöht."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Was ist nach Herzberg ein Hygienefaktor?",
+     "optionen": [
+      "Anerkennung",
+      "Verantwortung",
+      "Lohn/Gehalt",
+      "Arbeitsinhalte"
+     ],
+     "richtig": 2,
+     "erklaerung": "Hygienefaktoren (Fehlen → Unzufriedenheit): Lohn, Arbeitsbedingungen, Unternehmenspolitik, Beziehung zu Vorgesetzten und Kollegen, Status, Sicherheit. Motivatoren (→ Zufriedenheit): Leistung, Anerkennung, Arbeitsinhalte, Verantwortung, Beförderung, Wachstum."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wie lautet Maslows Bedürfnispyramide von unten nach oben?",
+     "optionen": [
+      "Physiologisch → Sicherheit → Sozial → Anerkennung → Selbstverwirklichung",
+      "Sicherheit → Physiologisch → Anerkennung → Sozial → Selbstverwirklichung",
+      "Physiologisch → Sozial → Sicherheit → Selbstverwirklichung → Anerkennung",
+      "Selbstverwirklichung → Anerkennung → Sozial → Sicherheit → Physiologisch"
+     ],
+     "richtig": 0,
+     "erklaerung": "Maslow (1943). d) ist dieselbe Reihenfolge, aber von oben nach unten."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Zitronen: Einkauf konventionell 0,50 bzw. 0,40, nachhaltig 0,70 bzw. 0,90. Zahlungsbereitschaft 1,10 (konventionell) und 1,70 (nachhaltig). Käufer können die Herkunft nicht erkennen. Gleichgewicht?",
+     "optionen": [
+      "Beide Stände verkaufen nachhaltige Zitronen zu 1,70.",
+      "Käufer zahlen 1,40 (Durchschnitt), beide Sorten werden angeboten.",
+      "Käufer zahlen nur 1,10, angeboten werden nur konventionelle Zitronen.",
+      "Es wird gar nicht gehandelt."
+     ],
+     "richtig": 2,
+     "erklaerung": "Bei gleichem Preis ist konventionelle Ware für beide Stände billiger, also hat jeder den Anreiz, konventionell zu verkaufen. Käufer antizipieren das und zahlen 1,10. Nachhaltige Zitronen werden verdrängt (Market for Lemons)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Gleiche Situation, eine Zertifizierung kostet 0,20 je kg. Wer lässt zertifizieren?",
+     "optionen": [
+      "Beide",
+      "Nur Victor (0,80 > 0,60), Annalena nicht (0,60 < 0,70)",
+      "Nur Annalena",
+      "Keiner, weil die Zertifizierung zu teuer ist"
+     ],
+     "richtig": 1,
+     "erklaerung": "Victor: 1,70 − 0,70 − 0,20 = 0,80 vs. konventionell 1,10 − 0,50 = 0,60. Annalena: 1,70 − 0,90 − 0,20 = 0,60 vs. 1,10 − 0,40 = 0,70. Das Zertifikat ist ein glaubwürdiges Signal, der Markt für nachhaltige Zitronen entsteht wieder."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "In der Neoklassik gilt U(y, l) mit ∂U/∂l < 0. Was bedeutet das?",
+     "optionen": [
+      "Mehr Einkommen senkt den Nutzen.",
+      "Mehr Arbeit/Anstrengung senkt den Nutzen („Arbeitsleid“), entspricht Menschenbild X.",
+      "Arbeit ist etwas Natürliches, entspricht Menschenbild Y.",
+      "Der Nutzen hängt nicht von der Arbeit ab."
+     ],
+     "richtig": 1,
+     "erklaerung": "Folge: Die Vergütung y(l) muss einen Arbeitsanreiz setzen (z. B. erfolgsabhängige Vergütung). ∂U/∂y > 0 heißt: mehr Einkommen ist besser."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Eine Versicherung bietet einen Tarif mit hohem Selbstbehalt und niedriger Prämie und einen mit niedrigem Selbstbehalt und hoher Prämie an. Welcher Mechanismus ist das?",
+     "optionen": [
+      "Signaling",
+      "Screening / Selbstselektion",
+      "Reputation",
+      "Moral Hazard"
+     ],
+     "richtig": 1,
+     "erklaerung": "Die schlechter informierte Seite (Versicherung) gestaltet Verträge so, dass sich gute Risiken (wählen hohen Selbstbehalt) und schlechte Risiken selbst einsortieren. Stiglitz."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Beim Signaling handelt die schlechter informierte Seite.",
+     "richtig": false,
+     "erklaerung": "Signaling: die besser informierte Seite sendet ein kostspieliges Signal (Spence). Screening: die schlechter informierte Seite (Stiglitz)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Lohn ist nach Herzberg ein Hygienefaktor.",
+     "richtig": true,
+     "erklaerung": "Hygienefaktoren verhindern Unzufriedenheit (Lohn, Arbeitsbedingungen, Sicherheit). Motivatoren schaffen Zufriedenheit (Anerkennung, Verantwortung)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Im Market for Lemons werden am Ende vor allem gute Gebrauchtwagen gehandelt.",
+     "richtig": false,
+     "erklaerung": "Bei asymmetrischer Information ziehen sich gute Anbieter zurück, bis nur noch schlechte Qualität („Lemons“) übrig ist."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Ganz oben in Maslows Bedürfnispyramide steht die ___.",
+     "antworten": [
+      "selbstverwirklichung"
+     ],
+     "erklaerung": "Von unten: Physiologisch → Sicherheit → Sozial → Anerkennung → Selbstverwirklichung."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre den Market for Lemons (Akerlof) am Gebrauchtwagenmarkt.",
+     "musterantwort": "Nur die Verkäufer kennen die Qualität (asymmetrische Information). Käufer zahlen deshalb nur einen Durchschnittspreis. Für gute Wagen ist der zu niedrig, ihre Verkäufer ziehen sich zurück. Der Durchschnitt sinkt weiter, bis nur noch schlechte Wagen („Lemons“) gehandelt werden: adverse Selektion.",
+     "stichworte": [
+      [
+       "asymmetrisch",
+       "nur die verkäufer",
+       "informationsvorsprung"
+      ],
+      [
+       "durchschnitt"
+      ],
+      [
+       "zurück",
+       "verlassen",
+       "verdräng"
+      ],
+      [
+       "schlecht",
+       "lemon",
+       "adverse"
+      ]
+     ],
+     "stichwort_namen": [
+      "asymmetrische Information",
+      "Durchschnittspreis",
+      "Gute ziehen sich zurück",
+      "nur schlechte Qualität"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Was ist der Unterschied zwischen Signaling und Screening? Nenne je ein Beispiel.",
+     "musterantwort": "Signaling (Spence): Die besser informierte Seite sendet ein kostspieliges Signal, z. B. ein anspruchsvolles Studium oder eine Garantie. Screening (Stiglitz): Die schlechter informierte Seite bietet verschiedene Verträge an, sodass sich die Typen selbst einsortieren, z. B. Versicherungstarife mit unterschiedlichem Selbstbehalt.",
+     "stichworte": [
+      [
+       "besser informiert",
+       "signal"
+      ],
+      [
+       "schlechter informiert",
+       "selbstselektion",
+       "selbst ein"
+      ],
+      [
+       "studium",
+       "garantie",
+       "abschluss",
+       "zertifik"
+      ],
+      [
+       "versicherung",
+       "selbstbehalt",
+       "tarif"
+      ]
+     ],
+     "stichwort_namen": [
+      "besser Informierte: Signal",
+      "schlechter Informierte: Selbstselektion",
+      "Beispiel Signal",
+      "Beispiel Versicherung"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "titel": "Organisation",
+   "notiz": "bwl-7",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Was besagt das Kongruenzprinzip?",
+     "optionen": [
+      "Alle Stellen müssen gleich viele Mitarbeiter haben.",
+      "Aufgabe, Kompetenz und Verantwortung einer Stelle müssen deckungsgleich sein.",
+      "Aufbau- und Ablauforganisation müssen identisch sein.",
+      "Jede Leitungsstelle hat genau drei Untergebene."
+     ],
+     "richtig": 1,
+     "erklaerung": "Wer eine Aufgabe hat, braucht die passenden Befugnisse und muss dafür auch Rechenschaft ablegen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Stelle unterstützt die Leitung fachlich, hat aber keine Weisungsbefugnis?",
+     "optionen": [
+      "Ausführungsstelle",
+      "Leitungsstelle",
+      "Stabsstelle",
+      "Instanz"
+     ],
+     "richtig": 2,
+     "erklaerung": "Stabsstellen sind spezialisierte Leitungshilfsstellen ohne Fremdentscheidungs- und Weisungsbefugnis. Leitungsstellen haben Weisungs- und Kontrollkompetenz, Ausführungsstellen keine Leitungskompetenz, Dienstleistungsstellen unterstützen mehrere Leitungsstellen zentral."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Leitungsspanne 3, Leitungstiefe 4. Wie viele Stellen gibt es insgesamt und wie hoch ist die Leitungsintensität?",
+     "optionen": [
+      "40 Stellen, Leitungsintensität ≈ 0,48",
+      "27 Stellen, Leitungsintensität ≈ 0,33",
+      "81 Stellen, Leitungsintensität ≈ 0,48",
+      "40 Stellen, Leitungsintensität ≈ 2,08"
+     ],
+     "richtig": 0,
+     "erklaerung": "Ebenen 1 + 3 + 9 + 27 = 40 = (3⁴ − 1)/(3 − 1). Leitungsstellen 13, Ausführungsstellen 27. Leitungsintensität = Leitungsstellen / Ausführungsstellen = 13/27 ≈ 0,48. d) wäre der Kehrwert."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Großkonzern mit sehr unterschiedlichen Produktlinien (Pumpen, Haushaltsgeräte, Software). Welche Organisationsform passt laut Vorlesung?",
+     "optionen": [
+      "Funktionale Organisation",
+      "Geschäftsbereichsorganisation (divisional)",
+      "Keine, Großkonzerne brauchen keine Aufbauorganisation",
+      "Reine Stablinienorganisation ohne zweite Ebene"
+     ],
+     "richtig": 1,
+     "erklaerung": "Heterogenes Leistungsprogramm, Großunternehmen → Gliederung der 2. Ebene nach Produkten, Regionen oder Kundengruppen. Funktional passt zu kleinen und mittleren Unternehmen mit homogenem Programm in stabiler Umwelt."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Schokoladenhersteller kauft eine Kakaoplantage. Welche Unternehmensverbindung ist das?",
+     "optionen": [
+      "Horizontal",
+      "Vertikal (rückwärts)",
+      "Anorganisch (Konglomerat)",
+      "Kooperation ohne Kapitalbeteiligung"
+     ],
+     "richtig": 1,
+     "erklaerung": "Vorgelagerte Wertschöpfungsstufe → vertikal, Ziel: Unabhängigkeit von fremden Lieferanten. Horizontal = gleiche Stufe derselben Branche (Konkurrenz ausschalten). Anorganisch = branchenfremd (Risikodiversifikation)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Leitungsspanne 4, Leitungstiefe 3. Stellenanzahl und Leitungsintensität?",
+     "optionen": [
+      "21 Stellen, Leitungsintensität = 5/16 ≈ 0,31",
+      "64 Stellen, Leitungsintensität = 0,25",
+      "21 Stellen, Leitungsintensität = 16/5",
+      "16 Stellen, Leitungsintensität = 0,31"
+     ],
+     "richtig": 0,
+     "erklaerung": "Ebenen 1 + 4 + 16 = 21 = (4³ − 1)/(4 − 1). Leitungsstellen 1 + 4 = 5, Ausführungsstellen 16 → 5/16 ≈ 0,31. Größere Spanne → flachere Hierarchie, weniger Leitung pro Ausführungsstelle."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "„Die zentrale Beschwerdestelle ermöglicht systematische Produkt- und Serviceverbesserungen.“ Welcher Organisationsbegriff?",
+     "optionen": [
+      "Institutional",
+      "Funktional",
+      "Instrumental",
+      "Keiner"
+     ],
+     "richtig": 2,
+     "erklaerung": "Instrumental: Das Unternehmen hat eine Organisation als Mittel zur Zielerreichung. Funktional: „Wir richten eine Beschwerdestelle ein“ (Tätigkeit). Institutional: „Die Mafia ist eine Organisation“ (das Unternehmen ist eine Organisation)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Kooperationsform ist laut Folie „im Regelfall nicht legal“?",
+     "optionen": [
+      "Joint Venture",
+      "Konsortium",
+      "Kartell",
+      "Arbeitsgemeinschaft"
+     ],
+     "richtig": 2,
+     "erklaerung": "Kooperationsformen mit zunehmender Bindung: langfristige Liefer- und Abnahmeverträge → Interessen- und Arbeitsgemeinschaften → Konsortien → Kartelle (meist illegal) → Joint Ventures. Danach kommen Konzentrationen: Kapitalbeteiligung → Konzern → Fusion."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Interdependenzen sind typisch für die Geschäftsbereichsorganisation?",
+     "optionen": [
+      "Innerbetriebliche Leistungsverflechtungen",
+      "Markt- und Ressourceninterdependenzen",
+      "Keine",
+      "Nur steuerliche Interdependenzen"
+     ],
+     "richtig": 1,
+     "erklaerung": "Geschäftsbereiche treffen sich auf denselben Absatz- oder Beschaffungsmärkten und teilen Ressourcen. Bei funktionaler Organisation sind innerbetriebliche Leistungsverflechtungen typisch (Beschaffung → Produktion → Vertrieb)."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Eine Stabsstelle hat Weisungsbefugnis gegenüber den Abteilungen.",
+     "richtig": false,
+     "erklaerung": "Stabsstellen unterstützen die Leitung fachlich, haben aber keine Weisungsbefugnis."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Kauft ein Schokoladenhersteller eine Kakaoplantage, ist das eine vertikale Unternehmensverbindung.",
+     "richtig": true,
+     "erklaerung": "Vorgelagerte Wertschöpfungsstufe = vertikal (rückwärts). Gleiche Stufe = horizontal, branchenfremd = anorganisch."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Kartelle sind im Regelfall legal.",
+     "richtig": false,
+     "erklaerung": "Laut Folie sind Kartelle im Regelfall nicht legal."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Nach dem ___ müssen Aufgabe, Kompetenz und Verantwortung einer Stelle übereinstimmen.",
+     "antworten": [
+      "kongruenzprinzip",
+      "kongruenz"
+     ],
+     "erklaerung": "Wer eine Aufgabe hat, braucht die passenden Befugnisse und trägt dafür die Verantwortung."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Wann passt eine funktionale Organisation und wann eine Geschäftsbereichsorganisation (divisional)?",
+     "musterantwort": "Funktional (nach Beschaffung, Produktion, Vertrieb …) passt zu kleinen und mittleren Unternehmen mit einheitlichem (homogenem) Programm in stabiler Umwelt. Divisional (nach Produkten, Regionen oder Kunden) passt zu Großunternehmen mit sehr unterschiedlichem (heterogenem) Leistungsprogramm.",
+     "stichworte": [
+      [
+       "homogen",
+       "einheitlich",
+       "klein",
+       "mittel"
+      ],
+      [
+       "heterogen",
+       "unterschiedlich",
+       "groß"
+      ],
+      [
+       "produkt",
+       "region",
+       "kunde"
+      ]
+     ],
+     "stichwort_namen": [
+      "homogen / klein",
+      "heterogen / groß",
+      "Produkte, Regionen, Kunden"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Leitungsspanne 3, Leitungstiefe 4: Wie viele Stellen gibt es? Erkläre den Rechenweg.",
+     "musterantwort": "Pro Ebene verdreifacht sich die Zahl: 1 + 3 + 9 + 27 = 40 Stellen. Davon sind 13 Leitungsstellen (1 + 3 + 9) und 27 Ausführungsstellen. Leitungsintensität = 13 / 27 ≈ 0,48.",
+     "stichworte": [
+      [
+       "40"
+      ],
+      [
+       "27"
+      ],
+      [
+       "13"
+      ]
+     ],
+     "stichwort_namen": [
+      "40 Stellen",
+      "27 Ausführungsstellen",
+      "13 Leitungsstellen"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "titel": "Unternehmenstypen & Finanzierung",
+   "notiz": "bwl-8",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Was kennzeichnet die „naive Gesellschaft“?",
+     "optionen": [
+      "Kapitalgeber haben volle Informations-, Mitsprache- und Kündigungsrechte.",
+      "Kapitalgeber bekommen einen festen Zins und ihr Kapital zurück.",
+      "Kapitalgeber sind proportional an Gewinn und Verlust beteiligt, haben aber keine Informations-, Mitwirkungs- oder Kündigungsrechte.",
+      "Die Haftung der Kapitalgeber ist auf die Einlage beschränkt, es gibt einen Aufsichtsrat."
+     ],
+     "richtig": 2,
+     "erklaerung": "Theoretisches Grundmodell (Leinensack Fashion: 3 Investoren à 100.000 € für je 20 %). Probleme: Qualitätsunsicherheit vor dem Einstieg, Verhaltensunsicherheit danach. a) = idealtypische Personengesellschaft, d) = idealtypische Kapitalgesellschaft, b) = Fremdkapital."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Was ist der zentrale Nachteil der idealtypischen Personengesellschaft bei sehr vielen Gesellschaftern?",
+     "optionen": [
+      "Fehlendes Kündigungsrecht",
+      "Hohe Informations- und Koordinationskosten",
+      "Die Haftungsbeschränkung führt zu Moral Hazard.",
+      "Die Gesellschafter können Falschinformationen nicht aufdecken."
+     ],
+     "richtig": 1,
+     "erklaerung": "Umfassende Rechte für alle (Information, Mitsprache, Vertretung, Kündigung) wirken gut gegen Unsicherheit, werden aber bei vielen Beteiligten teuer. Die Kapitalgesellschaft löst das über Delegation an ein Management, Aufsichtsrat und Haftungsbeschränkung."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Mindestkapitalien gelten?",
+     "optionen": [
+      "GmbH 25.000 € Stammkapital, AG 50.000 € Grundkapital",
+      "GmbH 50.000 €, AG 25.000 €",
+      "OHG 25.000 €, KG 50.000 €",
+      "GmbH 1 €, AG 1 €"
+     ],
+     "richtig": 0,
+     "erklaerung": "Einzelkaufmann, OHG und KG haben kein Mindestkapital. Die UG (haftungsbeschränkt) ist eine Spezialform der GmbH ohne Mindestkapital, muss aber ein Viertel der Gewinne in die Rücklage stecken."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Risikoloser Zins 4 %, Totalausfallwahrscheinlichkeit 10 % (sonst volle Rückzahlung). Welchen Zins verlangt ein risikoneutraler Kreditgeber?",
+     "optionen": [
+      "14 %",
+      "4,4 %",
+      "15,56 %",
+      "10 %"
+     ],
+     "richtig": 2,
+     "erklaerung": "1,04 = 0,1 · 0 + 0,9 · (1 + x) → 1 + x = 1,1556 → x = 15,56 % = 4 % + 11,56 % Risikoaufschlag. „4 % + 10 %“ reicht nicht, weil der Aufschlag nur in 90 % der Fälle gezahlt wird."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Unternehmen behält seinen Gewinn ein und investiert ihn. Welche Finanzierungsform ist das?",
+     "optionen": [
+      "Eigenfinanzierung als Außenfinanzierung",
+      "Fremdfinanzierung als Innenfinanzierung",
+      "Eigenfinanzierung als Innenfinanzierung (Selbstfinanzierung)",
+      "Fremdfinanzierung als Außenfinanzierung"
+     ],
+     "richtig": 2,
+     "erklaerung": "Selbstfinanzierung aus Gewinn: Eigenkapital, das von innen kommt. Einlagen = Eigen- und Außenfinanzierung, Kredite = Fremd- und Außenfinanzierung, Pensionsrückstellungen = Fremd- und Innenfinanzierung."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Kapitalmarktzins 0 %. Kredite werden mit 80 % samt Zinsen zurückgezahlt, mit 20 % gar nicht. Welcher Zins sichert dem risikoneutralen Kapitalgeber im Erwartungswert sein Kapital?",
+     "optionen": [
+      "20 %",
+      "25 %",
+      "16 %",
+      "80 %"
+     ],
+     "richtig": 1,
+     "erklaerung": "Mit 20 % kämen im Erwartungswert nur 0,8 · 1,2 = 0,96 zurück. Nötig: 0,8 · (1 + x) = 1 → x = 25 %."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Warum verlangen „alte“ Fremdkapitalgeber oft Covenants?",
+     "optionen": [
+      "Weil sie am Gewinn beteiligt sein wollen",
+      "Weil neue riskante Kredite auch ihr Risiko erhöhen: Neue Gläubiger betrachten nur das durchschnittliche Risiko, Verluste im Insolvenzfall tragen alle Gläubiger.",
+      "Weil Covenants gesetzlich vorgeschrieben sind",
+      "Weil sie dadurch Eigentümer werden"
+     ],
+     "richtig": 1,
+     "erklaerung": "Grenz- vs. Durchschnittsbetrachtung: Verhaltensunsicherheit gegenüber dem Management. Covenants = Verhaltens- und Finanzierungsklauseln. Alternativ: nur begrenzt Kapital geben, Sicherheiten verlangen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Wer haftet in der KG mit dem Privatvermögen?",
+     "optionen": [
+      "Alle Gesellschafter",
+      "Nur der Komplementär",
+      "Nur der Kommanditist",
+      "Niemand"
+     ],
+     "richtig": 1,
+     "erklaerung": "Komplementär haftet unbeschränkt und führt die Geschäfte, der Kommanditist haftet nur mit seiner Einlage. OHG: alle haften. GmbH, AG: keiner mit dem Privatvermögen."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Aussage über Eigen- vs. Fremdkapital stimmt?",
+     "optionen": [
+      "Fremdkapitalgeber haben Anspruch auf einen festen Zins, keine Haftung und sind von der Unternehmensleitung ausgeschlossen.",
+      "Eigenkapitalgeber haben einen festen Zinsanspruch.",
+      "Fremdkapital steht unbefristet zur Verfügung.",
+      "Eigenkapitalgeber haben bei Liquidation einen Rückanspruch in Höhe ihrer Forderung."
+     ],
+     "richtig": 0,
+     "erklaerung": "EK: Eigentümerstellung, Haftung mindestens in Höhe der Einlage, volle Teilhabe an Gewinn und Verlust, unbefristet, quotaler Anspruch bei Liquidation. FK: Gläubigerstellung, keine Haftung, fester Zins, befristet, Rückanspruch in Höhe der Forderung."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Für eine GmbH braucht man mindestens 25.000 € Stammkapital.",
+     "richtig": true,
+     "erklaerung": "GmbH 25.000 €, AG 50.000 €. OHG, KG und Einzelkaufmann haben kein Mindestkapital."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "In der KG haftet der Kommanditist unbeschränkt mit dem Privatvermögen.",
+     "richtig": false,
+     "erklaerung": "Unbeschränkt haftet nur der Komplementär. Der Kommanditist haftet nur mit seiner Einlage."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Bei 10 % Ausfallrisiko und 4 % risikolosem Zins reichen 14 % Kreditzins.",
+     "richtig": false,
+     "erklaerung": "1,04 = 0,9 · (1 + x) → x ≈ 15,56 %. Der Aufschlag wird ja nur in 90 % der Fälle gezahlt."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Behält ein Unternehmen seinen Gewinn ein, nennt man das Selbstfinanzierung, eine Form der ___finanzierung.",
+     "antworten": [
+      "innen",
+      "innenfinanzierung",
+      "eigen",
+      "eigenfinanzierung"
+     ],
+     "erklaerung": "Selbstfinanzierung = Eigenfinanzierung aus dem Unternehmen heraus (Innenfinanzierung)."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Nenne Unterschiede zwischen Eigenkapital und Fremdkapital.",
+     "musterantwort": "Eigenkapitalgeber sind Eigentümer, haften mindestens mit ihrer Einlage, sind voll an Gewinn und Verlust beteiligt, haben Mitspracherechte und das Kapital ist unbefristet. Fremdkapitalgeber sind Gläubiger, haften nicht, bekommen einen festen Zins, haben meist keine Mitsprache und das Kapital ist befristet.",
+     "stichworte": [
+      [
+       "eigentümer",
+       "eigentum"
+      ],
+      [
+       "gläubiger",
+       "fester zins",
+       "zins"
+      ],
+      [
+       "haft"
+      ],
+      [
+       "befristet",
+       "unbefristet",
+       "frist"
+      ]
+     ],
+     "stichwort_namen": [
+      "Eigentümer",
+      "Gläubiger / Zins",
+      "Haftung",
+      "Befristung"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Wie berechnet ein risikoneutraler Kreditgeber den Zins bei Ausfallrisiko? Rechne mit 4 % risikolosem Zins und 10 % Ausfall.",
+     "musterantwort": "Der erwartete Rückfluss muss dem risikolosen entsprechen: 1,04 = 0,9 · (1 + x) + 0,1 · 0. Daraus 1 + x = 1,04 / 0,9 ≈ 1,1556, also x ≈ 15,56 %. Das sind 4 % plus 11,56 % Risikoaufschlag.",
+     "stichworte": [
+      [
+       "1,04",
+       "1.04"
+      ],
+      [
+       "0,9",
+       "0.9",
+       "90"
+      ],
+      [
+       "15,56",
+       "15.56",
+       "15,6"
+      ]
+     ],
+     "stichwort_namen": [
+      "1,04",
+      "0,9",
+      "≈ 15,56 %"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "titel": "Rechnungswesen",
+   "notiz": "bwl-9",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Ein Unternehmen tilgt einen Bankkredit und überweist dafür 10.000 €. Wie ist das einzuordnen?",
+     "optionen": [
+      "Auszahlung und Ausgabe",
+      "Auszahlung, aber keine Ausgabe",
+      "Ausgabe, aber keine Auszahlung",
+      "Aufwand, aber keine Ausgabe"
+     ],
+     "richtig": 1,
+     "erklaerung": "Die Kasse sinkt um 10.000 € (Auszahlung), aber die Verbindlichkeiten sinken um denselben Betrag. Das Geldvermögen (Zahlungsmittel + Forderungen − Verbindlichkeiten) bleibt gleich, also keine Ausgabe. Kategorie 1 auf Folie 14."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Fertigungsstraße: 100 Mio. € Anschaffung, Wiederbeschaffungskosten +10 Mio. € pro Jahr, 4 Jahre linear, 50 Mio. € Erlöse pro Jahr. Wie hoch ist das Betriebsergebnis der Kostenrechnung in Periode 2?",
+     "optionen": [
+      "25 Mio. €",
+      "22,5 Mio. €",
+      "20 Mio. €",
+      "17,5 Mio. €"
+     ],
+     "richtig": 2,
+     "erklaerung": "Die Kostenrechnung schreibt auf den Wiederbeschaffungswert ab (Substanzerhaltung): Periode 2 → 120 / 4 = 30, also 50 − 30 = 20. Die 25 wären der Jahresüberschuss der Bilanz (Abschreibung auf 100 Mio., Nominalkapitalerhaltung), 22,5 ist Periode 1."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Der Inhaber einer Einzelunternehmung arbeitet voll mit, zahlt sich aber kein Gehalt. In der Kostenrechnung wird dafür ein kalkulatorischer Unternehmerlohn angesetzt. Was ist das?",
+     "optionen": [
+      "Aufwand, aber keine Kosten",
+      "Aufwand und Kosten",
+      "Ausgabe, aber kein Aufwand",
+      "Kosten, aber kein Aufwand"
+     ],
+     "richtig": 3,
+     "erklaerung": "Die Arbeit verbraucht Ressourcen für die Leistungserstellung (Kosten), es wird aber nichts gebucht und nichts gezahlt (kein Aufwand). Das sind Zusatzkosten, Kategorie 9. Gegenbeispiel Kategorie 7: Spenden sind Aufwand, aber keine Kosten."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ein Unternehmen hat ein positives Eigenkapital, aber Kassenanfangsbestand + Einzahlungen − Auszahlungen < 0. Was gilt?",
+     "optionen": [
+      "Es ist zahlungsunfähig, ein Insolvenzgrund liegt vor, obwohl es nicht überschuldet ist.",
+      "Es ist überschuldet, aber zahlungsfähig.",
+      "Es gibt keinen Insolvenzgrund, weil das Eigenkapital positiv ist.",
+      "Es liegt nur eine drohende Zahlungsunfähigkeit vor, weil die Bilanz in Ordnung ist."
+     ],
+     "richtig": 0,
+     "erklaerung": "Überschuldung (Vermögenssicht: EK = Vermögen − FK > 0) und Zahlungsunfähigkeit (Zahlungssicht) sind getrennte Insolvenzgründe. Hier fehlt das dispositive finanzielle Gleichgewicht. In der Praxis ist Zahlungsunfähigkeit fast immer dabei (92 % der Fälle auf Folie 21)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Marginaler Tannenbaum: Beschaffungspreis 30 €, Preisschild 45 €, Entsorgung kostet 5 €, der Interessent ist der letzte Kunde. Preisuntergrenze?",
+     "optionen": [
+      "45 €",
+      "30 €",
+      "−5 €",
+      "35 €"
+     ],
+     "richtig": 2,
+     "erklaerung": "Die 30 € sind versunken und für die Entscheidung irrelevant. Durch den Verkauf spart der Händler nur die 5 € Entsorgung. Er würde sogar bis zu 5 € draufzahlen, um den Baum loszuwerden. Welche Größe relevant ist, hängt von der Entscheidungssituation ab."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Der Pizzeria-Inhaber erhält den Bescheid über bewilligte Coronahilfe, das Geld kommt erst nächsten Monat. Wie ist das einzuordnen?",
+     "optionen": [
+      "Einzahlung und Einnahme",
+      "Einnahme und (neutraler) Ertrag, aber noch keine Einzahlung",
+      "Nur Einzahlung",
+      "Leistung, aber kein Ertrag"
+     ],
+     "richtig": 1,
+     "erklaerung": "Mit dem Bescheid entsteht eine Forderung → Geldvermögen steigt (Einnahme) und es ist ein Wertzuwachs der Periode (Ertrag). Er stammt nicht aus der Leistungserstellung, also keine Leistung. Zahlungsmittel fließen erst später zu."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Eine Kundin, die angeschrieben hat, bezahlt ihre Schulden. Ist das eine Einnahme?",
+     "optionen": [
+      "Ja, Geld fließt zu.",
+      "Nein, nur eine Einzahlung: Kasse ↑, Forderung ↓, Geldvermögen bleibt gleich.",
+      "Ja, und zusätzlich ein Ertrag.",
+      "Nein, es ist eine Leistung."
+     ],
+     "richtig": 1,
+     "erklaerung": "Die Einnahme (und der Ertrag) entstanden schon beim „Anschreiben“. Gleiches Muster wie Kredit tilgen auf der Auszahlungsseite."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Der Inhaber nutzt eigene Räume für die Pizzeria, die ein Bekannter für eine Vinothek mieten würde. Wie wird das erfasst?",
+     "optionen": [
+      "Aufwand und Kosten",
+      "Aufwand, aber keine Kosten",
+      "Kosten, aber kein Aufwand (kalkulatorische Miete, Zusatzkosten)",
+      "Gar nicht"
+     ],
+     "richtig": 2,
+     "erklaerung": "Es fließt nichts und es wird nichts gebucht (kein Aufwand), aber durch die Eigennutzung entgeht eine Miete (Opportunitätskosten) → Zusatzkosten in der Kostenrechnung, wie der kalkulatorische Unternehmerlohn."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welches Erhaltungsziel verfolgt die Kostenrechnung, welches die Bilanz/GuV?",
+     "optionen": [
+      "Kostenrechnung: Nominalkapitalerhaltung · Bilanz: Substanzerhaltung",
+      "Beide: Substanzerhaltung",
+      "Kostenrechnung: Substanzerhaltung (Abschreibung auf Wiederbeschaffungswert) · Bilanz: Nominalkapitalerhaltung (Abschreibung auf Anschaffungswert)",
+      "Keines von beiden hat ein Erhaltungsziel."
+     ],
+     "richtig": 2,
+     "erklaerung": "Darum zeigt das Fertigungsstraßen-Beispiel 25 Mio. € Jahresüberschuss in jedem Jahr, aber Betriebsergebnisse von 22,5 / 20 / 17,5 / 15. Der Kapitalwert der Investitionsrechnung ist 58,49 Mio. €."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Die Tilgung eines Kredits ist eine Auszahlung, aber keine Ausgabe.",
+     "richtig": true,
+     "erklaerung": "Die Kasse sinkt, die Verbindlichkeiten sinken genauso. Das Geldvermögen bleibt gleich, also keine Ausgabe."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein kalkulatorischer Unternehmerlohn ist Aufwand, aber keine Kosten.",
+     "richtig": false,
+     "erklaerung": "Umgekehrt: Kosten, aber kein Aufwand (Zusatzkosten). Es wird nichts gebucht und nichts gezahlt."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Ein Unternehmen mit positivem Eigenkapital kann trotzdem insolvent sein.",
+     "richtig": true,
+     "erklaerung": "Zahlungsunfähigkeit ist ein eigener Insolvenzgrund, unabhängig von der Überschuldung."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Die Kostenrechnung verfolgt Substanzerhaltung, die Bilanz verfolgt ___erhaltung.",
+     "antworten": [
+      "nominalkapital",
+      "nominalkapitalerhaltung",
+      "nominal",
+      "kapital"
+     ],
+     "erklaerung": "Darum schreibt die Kostenrechnung auf den Wiederbeschaffungswert ab, die Bilanz auf die Anschaffungskosten."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre die Begriffe Auszahlung, Ausgabe, Aufwand und Kosten.",
+     "musterantwort": "Auszahlung: Zahlungsmittel (Kasse, Bank) nehmen ab. Ausgabe: Das Geldvermögen (Zahlungsmittel + Forderungen − Verbindlichkeiten) nimmt ab. Aufwand: gebuchter Wertverbrauch einer Periode (GuV). Kosten: Wertverbrauch für die betriebliche Leistungserstellung (Kostenrechnung).",
+     "stichworte": [
+      [
+       "kasse",
+       "zahlungsmittel",
+       "bank"
+      ],
+      [
+       "geldvermögen",
+       "forderung",
+       "verbindlichkeit"
+      ],
+      [
+       "periode",
+       "guv",
+       "gebucht",
+       "wertverbrauch"
+      ],
+      [
+       "leistung",
+       "betrieb"
+      ]
+     ],
+     "stichwort_namen": [
+      "Kasse / Zahlungsmittel",
+      "Geldvermögen",
+      "Periode / GuV",
+      "Leistungserstellung"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Ein Tannenbaum wurde für 30 € gekauft, die Entsorgung kostet 5 €. Was ist die Preisuntergrenze für den letzten Kunden und warum?",
+     "musterantwort": "Die Preisuntergrenze liegt bei −5 €. Die 30 € sind versunkene Kosten und für die Entscheidung egal. Verkauft der Händler, spart er nur die 5 € Entsorgung. Er würde sogar bis zu 5 € draufzahlen, um den Baum loszuwerden.",
+     "stichworte": [
+      [
+       "−5",
+       "-5",
+       "minus 5"
+      ],
+      [
+       "versunken",
+       "sunk",
+       "irrelevant",
+       "egal"
+      ],
+      [
+       "entsorgung"
+      ]
+     ],
+     "stichwort_namen": [
+      "−5 €",
+      "versunkene Kosten",
+      "Entsorgung"
+     ]
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "titel": "Steuern",
+   "notiz": "bwl-10",
+   "fragen": [
+    {
+     "typ": "auswahl",
+     "frage": "Was ist die Lohnsteuer?",
+     "optionen": [
+      "Eine eigene Steuer neben der Einkommensteuer",
+      "Eine Erhebungsform der Einkommensteuer",
+      "Eine Verbrauchsteuer",
+      "Eine Gemeindesteuer auf Arbeitslöhne"
+     ],
+     "richtig": 1,
+     "erklaerung": "Lohnsteuer und Kapitalertragsteuer („Quellensteuer“) sind keine eigenen Steuern, sondern Erhebungsformen der Einkommensteuer (Folie 2)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Ledig, zu versteuerndes Einkommen B = 52.159 €, Einkommensteuer T(B) = 11.465 €. Welche Aussage stimmt?",
+     "optionen": [
+      "Durchschnittssteuersatz 36,23 %, Grenzsteuersatz 21,98 %",
+      "Durchschnitts- und Grenzsteuersatz sind beide 21,98 %",
+      "Durchschnittssteuersatz 22 %, Grenzsteuersatz 42 %",
+      "Durchschnittssteuersatz 21,98 %, Grenzsteuersatz 36,23 %"
+     ],
+     "richtig": 3,
+     "erklaerung": "Durchschnitt = T(B) / B = 11.465 / 52.159 = 21,98 %. Grenzsteuersatz = T'(B), also die Belastung des letzten Euros = 36,23 %. Bei progressivem Tarif liegt der Durchschnitt unter dem Grenzsteuersatz. 42 % gelten erst ab 68.481 €."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "EBIT 1.000, Steuersatz 21 %. Firma L zahlt 300 Zinsen, Firma U ist schuldenfrei. Wie viel bekommen die Kapitalgeber von L zusammen mehr als die von U?",
+     "optionen": [
+      "63",
+      "300",
+      "147",
+      "0, weil Zinsen nur zwischen Kapitalgebern umverteilen"
+     ],
+     "richtig": 0,
+     "erklaerung": "U: 790 an Aktionäre. L: 300 Zinsen + 553 Gewinn = 853. Differenz 63 = 21 % · 300. Das ist der Tax Shield: Zinsen mindern die Steuerschuld des Unternehmens, Dividenden nicht."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Welche Zuordnung ist richtig?",
+     "optionen": [
+      "Umsatzsteuer = direkte Personensteuer",
+      "Gewerbesteuer = indirekte Verbrauchsteuer",
+      "Gewerbesteuer = direkte Real-/Sachsteuer, Umsatzsteuer = indirekte Verkehrsteuer",
+      "Tabaksteuer = direkte Personensteuer"
+     ],
+     "richtig": 2,
+     "erklaerung": "Direkt: Personensteuern (ESt, KSt, Vermögen-, Erbschaftsteuer) und Real-/Sachsteuern (Gewerbe-, Grundsteuer). Indirekt: Verkehrsteuern (USt, Kfz-Steuer) und Verbrauchsteuern (Mineralöl-, Tabaksteuer). Folie 11."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "K zahlt für Produkt X höchstens 110 €, V hat Kosten von 100 €. Es gilt 19 % Umsatzsteuer. Was passiert?",
+     "optionen": [
+      "V verlangt 119 €, K kauft trotzdem.",
+      "Es kommt kein Kauf zustande: Der Wohlfahrtsgewinn beider fällt weg und der Staat nimmt keine Steuer ein.",
+      "V trägt die Steuer selbst und verkauft für 110 €.",
+      "Der Staat nimmt 19 € ein, K zahlt 110 €."
+     ],
+     "richtig": 1,
+     "erklaerung": "V braucht mindestens 100 · 1,19 = 119 € > 110 €. Ohne Steuer hätten sich beide zwischen 100 und 110 € geeinigt. Mit Steuer entsteht nichts: kein Handel, kein Gewinn, keine Steuereinnahme (Folie 18)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "T(B) = 0 bis 5.000 · 0,2B − 1.000 bis 15.000 · 0,5B − 5.500 darüber. Durchschnitts- und Grenzsteuersatz bei B = 20.000?",
+     "optionen": [
+      "22,5 % und 50 %",
+      "50 % und 22,5 %",
+      "10 % und 20 %",
+      "27,5 % und 50 %"
+     ],
+     "richtig": 0,
+     "erklaerung": "T(20.000) = 10.000 − 5.500 = 4.500 → 4.500 / 20.000 = 22,5 %. Grenzsteuersatz = Steigung im Abschnitt = 50 %. Bei B = 10.000: T = 1.000 → 10 % und 20 %."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "T₁(B) = 0 bis 10.000, sonst 0,4B − 4.000. T₂(B) = 0,1B bis 10.000, sonst 0,3B − 2.000. Welchen Tarif bevorzugt ein Haushalt mit 12.000 €, welchen einer mit 50.000 €?",
+     "optionen": [
+      "Beide T₁",
+      "12.000 €: T₁ (800 statt 1.600) · 50.000 €: T₂ (13.000 statt 16.000)",
+      "12.000 €: T₂ · 50.000 €: T₁",
+      "Beide T₂"
+     ],
+     "richtig": 1,
+     "erklaerung": "T₁(12.000) = 4.800 − 4.000 = 800, T₂(12.000) = 3.600 − 2.000 = 1.600. T₁(50.000) = 16.000, T₂(50.000) = 13.000. Bei 20.000 € sind beide gleich (je 4.000, Durchschnitt 20 %, Grenz 40 % vs. 30 %)."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Mutter AG (Deutschland, 50 % Steuern) liefert Waren an die Tochter AG (Ausland, 40 %). Welcher Verrechnungspreis maximiert den Konzerngewinn nach Steuern?",
+     "optionen": [
+      "Möglichst hoch",
+      "Möglichst niedrig, damit der Gewinn bei der Tochter (40 %) entsteht",
+      "Egal, Verrechnungspreise sind ein Nullsummenspiel.",
+      "Genau die Herstellkosten der Mutter, das ist gesetzlich vorgeschrieben."
+     ],
+     "richtig": 1,
+     "erklaerung": "Vor Steuern ist der Preis ein Nullsummenspiel, nach Steuern spart jeder ins Ausland verschobene Euro 10 Cent. Liefert die Tochter an die Mutter, gilt umgekehrt: möglichst hoch. In der Praxis begrenzt durch den Fremdvergleichsgrundsatz."
+    },
+    {
+     "typ": "auswahl",
+     "frage": "Die Biersteuer soll Einnahmen bringen und den Alkoholkonsum senken. Welcher Konflikt besteht?",
+     "optionen": [
+      "Keiner, beide Ziele verstärken sich.",
+      "Je besser die Lenkung wirkt (weniger Bierkonsum), desto geringer die Steuereinnahmen (Finanzierungsfunktion).",
+      "Die Biersteuer ist eine Personensteuer und kann nicht lenken.",
+      "Lenkungssteuern sind nach § 3 AO verboten."
+     ],
+     "richtig": 1,
+     "erklaerung": "Finanzierungs- vs. Lenkungsfunktion. Nach § 3 AO darf die Einnahmeerzielung Nebenzweck sein, deshalb sind Lenkungssteuern zulässig. Biersteuer ist eine indirekte Verbrauchsteuer."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Die Lohnsteuer ist eine eigene Steuerart neben der Einkommensteuer.",
+     "richtig": false,
+     "erklaerung": "Lohnsteuer und Kapitalertragsteuer sind nur Erhebungsformen der Einkommensteuer."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Bei einem progressiven Tarif liegt der Durchschnittssteuersatz unter dem Grenzsteuersatz.",
+     "richtig": true,
+     "erklaerung": "Der letzte Euro wird höher besteuert als der Durchschnitt aller Euros."
+    },
+    {
+     "typ": "wahrfalsch",
+     "aussage": "Die Umsatzsteuer ist eine direkte Steuer.",
+     "richtig": false,
+     "erklaerung": "Die Umsatzsteuer ist eine indirekte Verkehrsteuer. Direkt sind z. B. Einkommen-, Körperschaft- und Gewerbesteuer."
+    },
+    {
+     "typ": "luecke",
+     "satz": "Dass Fremdkapitalzinsen die Steuerlast senken, nennt man ___.",
+     "antworten": [
+      "tax shield",
+      "taxshield",
+      "steuerschild",
+      "tax-shield"
+     ],
+     "erklaerung": "Zinsen mindern den steuerpflichtigen Gewinn, Dividenden nicht. Vorteil = Steuersatz · Zinsen."
+    },
+    {
+     "typ": "freitext",
+     "frage": "Was ist der Unterschied zwischen Durchschnittssteuersatz und Grenzsteuersatz?",
+     "musterantwort": "Durchschnittssteuersatz = gesamte Steuer geteilt durch das Einkommen, T(B) / B. Grenzsteuersatz = Steuer auf den letzten (nächsten) Euro, also die Ableitung T′(B). Bei progressivem Tarif ist der Grenzsteuersatz höher als der Durchschnittssteuersatz.",
+     "stichworte": [
+      [
+       "t(b)/b",
+       "t(b) / b",
+       "geteilt",
+       "gesamte"
+      ],
+      [
+       "letzte",
+       "nächste",
+       "zusätzlich",
+       "ableitung",
+       "t′",
+       "t'"
+      ],
+      [
+       "progress"
+      ]
+     ],
+     "stichwort_namen": [
+      "T(B) / B",
+      "letzter Euro",
+      "progressiv"
+     ]
+    },
+    {
+     "typ": "freitext",
+     "frage": "Erkläre den Konflikt bei einer Lenkungssteuer am Beispiel der Biersteuer.",
+     "musterantwort": "Die Steuer soll Einnahmen bringen (Finanzierungsfunktion) und den Alkoholkonsum senken (Lenkungsfunktion). Je besser die Lenkung wirkt, desto weniger Bier wird gekauft und desto weniger Steuern kommen rein. Die beiden Ziele widersprechen sich.",
+     "stichworte": [
+      [
+       "einnahme",
+       "finanzier"
+      ],
+      [
+       "lenk",
+       "konsum",
+       "weniger"
+      ],
+      [
+       "widerspr",
+       "konflikt",
+       "je besser"
+      ]
+     ],
+     "stichwort_namen": [
+      "Einnahmen",
+      "Lenkung",
+      "Zielkonflikt"
+     ]
+    }
+   ]
+  }
+ ]
+}

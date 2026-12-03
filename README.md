@@ -56,6 +56,18 @@ python3 werkzeuge/notizen_bauen.py
 
 Danach in `sw.js` (`VERSION`) und `app.js` (`APP_VERSION`) die Zahl um 1 erhöhen und hochladen.
 
+## BWL-Quiz (`quiz/bwl.json`)
+
+Lernpfad mit 10 Kapiteln. Jede Lektion hat 8 gemischte Fragen: Auswahl, Wahr/Falsch, Lücke und eine eigene Antwort (Freitext mit Musterantwort und Stichwort-Check). Falsche Fragen kommen am Ende nochmal, es gibt XP und bis zu 3 Sterne.
+
+- Auswahl-Fragen kommen aus den Kapitel-Quizzen im Vault.
+- Wahr/Falsch, Lücke und Freitext stehen in `werkzeuge/bwl_quiz_extra.json`. Dort kannst du eigene Fragen ergänzen.
+- Danach neu bauen und hochladen:
+
+```bash
+python3 werkzeuge/quiz_bauen.py
+```
+
 ## Lokal testen
 
 Am einfachsten: **Doppelklick auf `Nachteule starten.command`**. Es öffnet sich ein Terminal-Fenster und der Browser mit der App. Fenster offen lassen, zum Beenden schließen.

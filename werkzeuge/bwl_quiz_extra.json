@@ -1,0 +1,860 @@
+{
+  "_hinweis": "Zusätzliche Fragen pro Kapitel. Typen: wahrfalsch (richtig: true/false), luecke (Satz mit ___ und erlaubte Antworten), freitext (Musterantwort + Stichworte; jedes Stichwort ist eine Liste erlaubter Schreibweisen). Nach Änderungen: python3 werkzeuge/quiz_bauen.py Optional stichwort_namen: so heißen die Stichworte in der App.",
+  "1": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim Maximalprinzip ist der Input vorgegeben und der Output soll möglichst groß werden.",
+      "richtig": true,
+      "erklaerung": "Genau. Beim Minimalprinzip ist es umgekehrt: Output fest, Input möglichst klein."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Liquidität ist ein Ziel, das ein Unternehmen maximieren sollte.",
+      "richtig": false,
+      "erklaerung": "Liquidität ist eine strenge Nebenbedingung (Kasse + Einzahlungen − Auszahlungen ≥ 0), kein Maximierungsziel. Zu viel Kasse kostet Rendite."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Land mit höherem Stundenlohn kann trotzdem niedrigere Lohnstückkosten haben.",
+      "richtig": true,
+      "erklaerung": "Lohnstückkosten = Lohn / Produktivität. Land A: 40 / 4 = 10 € pro Stück, Land B: 18 / 1,5 = 12 € pro Stück."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Produktivität = Output in Mengeneinheiten geteilt durch ___ in Mengeneinheiten.",
+      "antworten": [
+        "input",
+        "einsatz",
+        "faktoreinsatz"
+      ],
+      "erklaerung": "Produktivität ist ein Mengenverhältnis (Output ME / Input ME). Wirtschaftlichkeit ist das Wertverhältnis (Output GE / Input GE)."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre den Unterschied zwischen Produktivität und Wirtschaftlichkeit.",
+      "musterantwort": "Produktivität ist ein Mengenverhältnis: Output in Mengeneinheiten geteilt durch Input in Mengeneinheiten. Wirtschaftlichkeit ist ein Wertverhältnis: Output in Geldeinheiten geteilt durch Input in Geldeinheiten. Gewinn im Verhältnis zum Kapital ist dagegen die Rentabilität.",
+      "stichworte": [
+        [
+          "menge",
+          "stück"
+        ],
+        [
+          "wert",
+          "geld",
+          "euro",
+          "€"
+        ],
+        [
+          "output"
+        ],
+        [
+          "input"
+        ]
+      ],
+      "stichwort_namen": [
+        "Mengen",
+        "Werte (Geld)",
+        "Output",
+        "Input"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Investition A bringt 40 % Rendite auf 10.000 €, B 150 % auf 2.000 €. Warum reicht der Vergleich der Prozentzahlen nicht?",
+      "musterantwort": "Die Investitionen binden unterschiedlich viel Kapital. Man muss das Differenzkapital (8.000 €) betrachten: Was bringt es bei A zusätzlich (1.000 € = 12,5 %) und was würde es in der besten Alternative bringen? Entscheidend ist die Verzinsung der Differenzinvestition im Vergleich zur Alternative.",
+      "stichworte": [
+        [
+          "differenz"
+        ],
+        [
+          "kapital",
+          "8.000",
+          "8000"
+        ],
+        [
+          "alternative",
+          "opportunit"
+        ]
+      ],
+      "stichwort_namen": [
+        "Differenzinvestition",
+        "Differenzkapital",
+        "Alternative"
+      ]
+    }
+  ],
+  "2": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Modell ist umso besser, je genauer es die Wirklichkeit abbildet.",
+      "richtig": false,
+      "erklaerung": "Die Güte eines Modells hängt vom Zweck ab (Verstehen, Vorhersagen, Handeln). Ein einfaches Modell kann für seinen Zweck besser sein."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei einem Kapitalwert C₀ > 0 lohnt sich eine Investition.",
+      "richtig": true,
+      "erklaerung": "C₀ > 0 heißt: Die Investition bringt mehr als die Anlage zum Kalkulationszins."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Induktion schließt vom Allgemeinen auf das Besondere.",
+      "richtig": false,
+      "erklaerung": "Umgekehrt: Induktion geht vom Besonderen zum Allgemeinen (methodisch oft problematisch). Deduktion geht vom Allgemeinen zum Besonderen."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Im Gefangenendilemma steht individuell rationales Verhalten im Widerspruch zu ___ rationalem Verhalten.",
+      "antworten": [
+        "kollektiv",
+        "kollektivem",
+        "gemeinsam"
+      ],
+      "erklaerung": "Jeder wählt für sich die dominante Strategie, zusammen landen beide schlechter als bei Kooperation."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre das Gefangenendilemma an einem Beispiel aus der Wirtschaft.",
+      "musterantwort": "Zwei Anbieter (z. B. Apotheken oder Weingüter) könnten beide hohe Preise halten. Für jeden einzeln ist Preissenken aber immer besser (dominante Strategie). Ohne bindende Absprache senken beide und stehen schlechter da als bei Kooperation: Das Gleichgewicht ist ineffizient.",
+      "stichworte": [
+        [
+          "dominant"
+        ],
+        [
+          "kooperation",
+          "absprache",
+          "zusammenarbeit"
+        ],
+        [
+          "gleichgewicht"
+        ],
+        [
+          "schlechter",
+          "ineffizient"
+        ]
+      ],
+      "stichwort_namen": [
+        "dominante Strategie",
+        "Kooperation",
+        "Gleichgewicht",
+        "beide schlechter"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Wie berechnet man den Kapitalwert und wann investiert man?",
+      "musterantwort": "Man zinst alle Zahlungen mit dem Kalkulationszins auf heute ab und addiert sie: C₀ = −Anschaffung + Summe der Rückflüsse / (1 + i)^t. Ist C₀ > 0, lohnt sich die Investition. Bei mehreren Alternativen nimmt man die mit dem höchsten Kapitalwert.",
+      "stichworte": [
+        [
+          "abzins",
+          "abgezinst",
+          "(1 + i)",
+          "(1+i)",
+          "diskont"
+        ],
+        [
+          "kalkulationszins",
+          "zins"
+        ],
+        [
+          "> 0",
+          "größer 0",
+          "größer als 0",
+          "positiv",
+          ">0"
+        ]
+      ],
+      "stichwort_namen": [
+        "abzinsen",
+        "Kalkulationszins",
+        "C₀ > 0"
+      ]
+    }
+  ],
+  "3": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Fehler 1. Art ist ein Fehlalarm: H₀ stimmt, wird aber abgelehnt.",
+      "richtig": true,
+      "erklaerung": "Fehler 1. Art (α) = falsch positiv. Fehler 2. Art (β) = H₀ ist falsch, wird aber beibehalten."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sequenzielle Planung ist immer optimal, weil sie einfacher ist.",
+      "richtig": false,
+      "erklaerung": "Nur ohne Interdependenzen (oder bei Abhängigkeiten in nur eine Richtung). Sonst braucht es simultane Planung."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Operative Planung ist kurzfristig und sehr detailliert.",
+      "richtig": true,
+      "erklaerung": "Strategisch = langfristig, taktisch = mittelfristig, operativ = kurzfristig und detailliert."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Die Kombination aus Top-Down- und Bottom-Up-Planung heißt ___.",
+      "antworten": [
+        "gegenstromprinzip",
+        "gegenstromverfahren",
+        "gegenstrom"
+      ],
+      "erklaerung": "Beim Gegenstromprinzip werden Vorgaben von oben und Machbarkeit von unten in mehreren Schleifen abgeglichen."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre Fehler 1. und 2. Art am Beispiel eines Corona-Tests (H₀: nicht infiziert).",
+      "musterantwort": "Fehler 1. Art: Ein Gesunder wird als infiziert gemeldet (H₀ stimmt, wird abgelehnt, falsch positiv, Fehlalarm). Fehler 2. Art: Ein Infizierter wird als gesund gemeldet (H₀ ist falsch, wird beibehalten, falsch negativ).",
+      "stichworte": [
+        [
+          "falsch positiv",
+          "fehlalarm",
+          "gesund"
+        ],
+        [
+          "falsch negativ",
+          "infiziert",
+          "übersehen"
+        ],
+        [
+          "h₀",
+          "h0",
+          "nullhypothese",
+          "hypothese"
+        ]
+      ],
+      "stichwort_namen": [
+        "falsch positiv",
+        "falsch negativ",
+        "Nullhypothese"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Was ist das Gegenstromprinzip und welche Vorteile hat es?",
+      "musterantwort": "Die Unternehmensleitung gibt Ziele vor (Top-Down), die Abteilungen melden zurück, was machbar ist (Bottom-Up). In mehreren Abstimmungsrunden gleicht man beides ab. Vorteil: Die strategischen Ziele bleiben im Blick und die Pläne werden von den Mitarbeitenden eher akzeptiert.",
+      "stichworte": [
+        [
+          "top-down",
+          "top down",
+          "oben"
+        ],
+        [
+          "bottom-up",
+          "bottom up",
+          "unten"
+        ],
+        [
+          "abstimm",
+          "schleife",
+          "runde",
+          "abgleich"
+        ]
+      ],
+      "stichwort_namen": [
+        "Top-Down",
+        "Bottom-Up",
+        "Abstimmung"
+      ]
+    }
+  ],
+  "4": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Preisdifferenzierung schöpft Konsumentenrente ab.",
+      "richtig": true,
+      "erklaerung": "Wer mehr zahlen würde, zahlt bei Preisdifferenzierung auch mehr. Ein Teil der Konsumentenrente wird zu Umsatz."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Skonto gehört zur Distributionspolitik.",
+      "richtig": false,
+      "erklaerung": "Skonti, Rabatte und Zahlungsziele gehören zur Preis- und Konditionenpolitik."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Näherung über die Preiselastizität stimmt auch bei großen Preisänderungen genau.",
+      "richtig": false,
+      "erklaerung": "Sie gilt nur für kleine Änderungen. Bei großen Änderungen weicht die Tangente von der Kurve ab."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Die 4 Ps des Marketing-Mix sind Produkt, Preis, Promotion (Kommunikation) und ___.",
+      "antworten": [
+        "place",
+        "distribution",
+        "distributionspolitik",
+        "vertrieb"
+      ],
+      "erklaerung": "Place = Distribution: Absatzkanäle und Logistik."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Was ist die Konsumentenrente und wie berechnet man sie bei einer linearen Preis-Absatz-Funktion?",
+      "musterantwort": "Die Konsumentenrente ist die Differenz zwischen dem, was Kunden höchstens zahlen würden (Zahlungsbereitschaft), und dem, was sie tatsächlich zahlen. Bei linearer PAF ist sie ein Dreieck: ½ · Menge · (Höchstpreis − Marktpreis). Beispiel p = 10 − ½x bei p = 5: ½ · 10 · 5 = 25.",
+      "stichworte": [
+        [
+          "zahlungsbereitschaft",
+          "bereit",
+          "höchstens"
+        ],
+        [
+          "dreieck",
+          "½",
+          "1/2",
+          "0,5",
+          "halb"
+        ],
+        [
+          "preis"
+        ]
+      ],
+      "stichwort_namen": [
+        "Zahlungsbereitschaft",
+        "Dreieck (½ · …)",
+        "Preis"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Unter welchen Bedingungen lohnt sich räumliche Preisdifferenzierung?",
+      "musterantwort": "Die Teilmärkte müssen unterschiedliche Preis-Absatz-Funktionen haben (unterschiedliche Zahlungsbereitschaften). Und die Märkte müssen getrennt sein: Kunden dürfen nicht einfach im billigen Markt kaufen und im teuren weiterverkaufen (keine Arbitrage, z. B. Reimporte).",
+      "stichworte": [
+        [
+          "preis-absatz",
+          "zahlungsbereitschaft",
+          "nachfrage"
+        ],
+        [
+          "arbitrage",
+          "reimport",
+          "weiterverkauf",
+          "getrennt"
+        ]
+      ],
+      "stichwort_namen": [
+        "Preis-Absatz-Funktionen",
+        "keine Arbitrage"
+      ]
+    }
+  ],
+  "5": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei Limitationalität kann man einen Faktor durch einen anderen ersetzen.",
+      "richtig": false,
+      "erklaerung": "Limitational heißt: festes Einsatzverhältnis, keine Substitution (z. B. 2 Räder + 1 Rahmen)."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für die Entscheidung über eine zusätzliche Einheit sind die Grenzkosten entscheidend.",
+      "richtig": true,
+      "erklaerung": "Grenzkosten K′(x) zeigen den Kostenzuwachs der nächsten Einheit. Durchschnittskosten beurteilen die Wirtschaftlichkeit insgesamt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Sinkt der Lohn bei konstantem Output, wird in der Minimalkostenkombination weniger Arbeit eingesetzt.",
+      "richtig": false,
+      "erklaerung": "Arbeit wird relativ billiger, also wird mehr Arbeit eingesetzt (Preiseffekt)."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Die Minimalkostenkombination liegt dort, wo die Isoquante die Kostengerade gerade ___.",
+      "antworten": [
+        "berührt",
+        "beruehrt",
+        "tangiert",
+        "berühren"
+      ],
+      "erklaerung": "Tangentialpunkt von Isoquante und niedrigster erreichbarer Kostengerade."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre den Unterschied zwischen Grenzkosten und Durchschnittskosten. Wofür braucht man welche?",
+      "musterantwort": "Grenzkosten K′(x) sind die Kosten der nächsten zusätzlichen Einheit, man braucht sie für Entscheidungen über die Menge (mehr oder weniger produzieren?). Durchschnittskosten K(x)/x sind die Kosten pro Stück und zeigen die Wirtschaftlichkeit insgesamt.",
+      "stichworte": [
+        [
+          "k′",
+          "k'",
+          "ableitung",
+          "zusätzlich",
+          "nächste",
+          "weitere"
+        ],
+        [
+          "k(x)/x",
+          "pro stück",
+          "stückkosten",
+          "durchschnitt"
+        ],
+        [
+          "menge",
+          "entscheid"
+        ]
+      ],
+      "stichwort_namen": [
+        "zusätzliche Einheit (K′)",
+        "Kosten pro Stück",
+        "Mengenentscheidung"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Warum betrachtet der Wirtschaftswissenschaftler die Produktion als „Black Box“ und wo liegen die Grenzen?",
+      "musterantwort": "Er interessiert sich nicht für technische Details, sondern steuert über Inputs und Outputs (Mengen und Werte), also über die Kostenfunktion K(x). Grenzen: Zeitliche Abläufe, Lager, Qualität, Risiken der Lieferkette und der Konflikt Serien- vs. Auftragsfertigung sind in K(x) nicht sichtbar.",
+      "stichworte": [
+        [
+          "input"
+        ],
+        [
+          "output"
+        ],
+        [
+          "lager",
+          "qualität",
+          "liefer",
+          "zeit",
+          "serie",
+          "auftrag"
+        ]
+      ],
+      "stichwort_namen": [
+        "Input",
+        "Output",
+        "Grenzen (Lager, Qualität …)"
+      ]
+    }
+  ],
+  "6": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Beim Signaling handelt die schlechter informierte Seite.",
+      "richtig": false,
+      "erklaerung": "Signaling: die besser informierte Seite sendet ein kostspieliges Signal (Spence). Screening: die schlechter informierte Seite (Stiglitz)."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Lohn ist nach Herzberg ein Hygienefaktor.",
+      "richtig": true,
+      "erklaerung": "Hygienefaktoren verhindern Unzufriedenheit (Lohn, Arbeitsbedingungen, Sicherheit). Motivatoren schaffen Zufriedenheit (Anerkennung, Verantwortung)."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Im Market for Lemons werden am Ende vor allem gute Gebrauchtwagen gehandelt.",
+      "richtig": false,
+      "erklaerung": "Bei asymmetrischer Information ziehen sich gute Anbieter zurück, bis nur noch schlechte Qualität („Lemons“) übrig ist."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Ganz oben in Maslows Bedürfnispyramide steht die ___.",
+      "antworten": [
+        "selbstverwirklichung"
+      ],
+      "erklaerung": "Von unten: Physiologisch → Sicherheit → Sozial → Anerkennung → Selbstverwirklichung."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre den Market for Lemons (Akerlof) am Gebrauchtwagenmarkt.",
+      "musterantwort": "Nur die Verkäufer kennen die Qualität (asymmetrische Information). Käufer zahlen deshalb nur einen Durchschnittspreis. Für gute Wagen ist der zu niedrig, ihre Verkäufer ziehen sich zurück. Der Durchschnitt sinkt weiter, bis nur noch schlechte Wagen („Lemons“) gehandelt werden: adverse Selektion.",
+      "stichworte": [
+        [
+          "asymmetrisch",
+          "nur die verkäufer",
+          "informationsvorsprung"
+        ],
+        [
+          "durchschnitt"
+        ],
+        [
+          "zurück",
+          "verlassen",
+          "verdräng"
+        ],
+        [
+          "schlecht",
+          "lemon",
+          "adverse"
+        ]
+      ],
+      "stichwort_namen": [
+        "asymmetrische Information",
+        "Durchschnittspreis",
+        "Gute ziehen sich zurück",
+        "nur schlechte Qualität"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Was ist der Unterschied zwischen Signaling und Screening? Nenne je ein Beispiel.",
+      "musterantwort": "Signaling (Spence): Die besser informierte Seite sendet ein kostspieliges Signal, z. B. ein anspruchsvolles Studium oder eine Garantie. Screening (Stiglitz): Die schlechter informierte Seite bietet verschiedene Verträge an, sodass sich die Typen selbst einsortieren, z. B. Versicherungstarife mit unterschiedlichem Selbstbehalt.",
+      "stichworte": [
+        [
+          "besser informiert",
+          "signal"
+        ],
+        [
+          "schlechter informiert",
+          "selbstselektion",
+          "selbst ein"
+        ],
+        [
+          "studium",
+          "garantie",
+          "abschluss",
+          "zertifik"
+        ],
+        [
+          "versicherung",
+          "selbstbehalt",
+          "tarif"
+        ]
+      ],
+      "stichwort_namen": [
+        "besser Informierte: Signal",
+        "schlechter Informierte: Selbstselektion",
+        "Beispiel Signal",
+        "Beispiel Versicherung"
+      ]
+    }
+  ],
+  "7": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Eine Stabsstelle hat Weisungsbefugnis gegenüber den Abteilungen.",
+      "richtig": false,
+      "erklaerung": "Stabsstellen unterstützen die Leitung fachlich, haben aber keine Weisungsbefugnis."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Kauft ein Schokoladenhersteller eine Kakaoplantage, ist das eine vertikale Unternehmensverbindung.",
+      "richtig": true,
+      "erklaerung": "Vorgelagerte Wertschöpfungsstufe = vertikal (rückwärts). Gleiche Stufe = horizontal, branchenfremd = anorganisch."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Kartelle sind im Regelfall legal.",
+      "richtig": false,
+      "erklaerung": "Laut Folie sind Kartelle im Regelfall nicht legal."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Nach dem ___ müssen Aufgabe, Kompetenz und Verantwortung einer Stelle übereinstimmen.",
+      "antworten": [
+        "kongruenzprinzip",
+        "kongruenz"
+      ],
+      "erklaerung": "Wer eine Aufgabe hat, braucht die passenden Befugnisse und trägt dafür die Verantwortung."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Wann passt eine funktionale Organisation und wann eine Geschäftsbereichsorganisation (divisional)?",
+      "musterantwort": "Funktional (nach Beschaffung, Produktion, Vertrieb …) passt zu kleinen und mittleren Unternehmen mit einheitlichem (homogenem) Programm in stabiler Umwelt. Divisional (nach Produkten, Regionen oder Kunden) passt zu Großunternehmen mit sehr unterschiedlichem (heterogenem) Leistungsprogramm.",
+      "stichworte": [
+        [
+          "homogen",
+          "einheitlich",
+          "klein",
+          "mittel"
+        ],
+        [
+          "heterogen",
+          "unterschiedlich",
+          "groß"
+        ],
+        [
+          "produkt",
+          "region",
+          "kunde"
+        ]
+      ],
+      "stichwort_namen": [
+        "homogen / klein",
+        "heterogen / groß",
+        "Produkte, Regionen, Kunden"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Leitungsspanne 3, Leitungstiefe 4: Wie viele Stellen gibt es? Erkläre den Rechenweg.",
+      "musterantwort": "Pro Ebene verdreifacht sich die Zahl: 1 + 3 + 9 + 27 = 40 Stellen. Davon sind 13 Leitungsstellen (1 + 3 + 9) und 27 Ausführungsstellen. Leitungsintensität = 13 / 27 ≈ 0,48.",
+      "stichworte": [
+        [
+          "40"
+        ],
+        [
+          "27"
+        ],
+        [
+          "13"
+        ]
+      ],
+      "stichwort_namen": [
+        "40 Stellen",
+        "27 Ausführungsstellen",
+        "13 Leitungsstellen"
+      ]
+    }
+  ],
+  "8": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Für eine GmbH braucht man mindestens 25.000 € Stammkapital.",
+      "richtig": true,
+      "erklaerung": "GmbH 25.000 €, AG 50.000 €. OHG, KG und Einzelkaufmann haben kein Mindestkapital."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "In der KG haftet der Kommanditist unbeschränkt mit dem Privatvermögen.",
+      "richtig": false,
+      "erklaerung": "Unbeschränkt haftet nur der Komplementär. Der Kommanditist haftet nur mit seiner Einlage."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei 10 % Ausfallrisiko und 4 % risikolosem Zins reichen 14 % Kreditzins.",
+      "richtig": false,
+      "erklaerung": "1,04 = 0,9 · (1 + x) → x ≈ 15,56 %. Der Aufschlag wird ja nur in 90 % der Fälle gezahlt."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Behält ein Unternehmen seinen Gewinn ein, nennt man das Selbstfinanzierung, eine Form der ___finanzierung.",
+      "antworten": [
+        "innen",
+        "innenfinanzierung",
+        "eigen",
+        "eigenfinanzierung"
+      ],
+      "erklaerung": "Selbstfinanzierung = Eigenfinanzierung aus dem Unternehmen heraus (Innenfinanzierung)."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Nenne Unterschiede zwischen Eigenkapital und Fremdkapital.",
+      "musterantwort": "Eigenkapitalgeber sind Eigentümer, haften mindestens mit ihrer Einlage, sind voll an Gewinn und Verlust beteiligt, haben Mitspracherechte und das Kapital ist unbefristet. Fremdkapitalgeber sind Gläubiger, haften nicht, bekommen einen festen Zins, haben meist keine Mitsprache und das Kapital ist befristet.",
+      "stichworte": [
+        [
+          "eigentümer",
+          "eigentum"
+        ],
+        [
+          "gläubiger",
+          "fester zins",
+          "zins"
+        ],
+        [
+          "haft"
+        ],
+        [
+          "befristet",
+          "unbefristet",
+          "frist"
+        ]
+      ],
+      "stichwort_namen": [
+        "Eigentümer",
+        "Gläubiger / Zins",
+        "Haftung",
+        "Befristung"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Wie berechnet ein risikoneutraler Kreditgeber den Zins bei Ausfallrisiko? Rechne mit 4 % risikolosem Zins und 10 % Ausfall.",
+      "musterantwort": "Der erwartete Rückfluss muss dem risikolosen entsprechen: 1,04 = 0,9 · (1 + x) + 0,1 · 0. Daraus 1 + x = 1,04 / 0,9 ≈ 1,1556, also x ≈ 15,56 %. Das sind 4 % plus 11,56 % Risikoaufschlag.",
+      "stichworte": [
+        [
+          "1,04",
+          "1.04"
+        ],
+        [
+          "0,9",
+          "0.9",
+          "90"
+        ],
+        [
+          "15,56",
+          "15.56",
+          "15,6"
+        ]
+      ],
+      "stichwort_namen": [
+        "1,04",
+        "0,9",
+        "≈ 15,56 %"
+      ]
+    }
+  ],
+  "9": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Tilgung eines Kredits ist eine Auszahlung, aber keine Ausgabe.",
+      "richtig": true,
+      "erklaerung": "Die Kasse sinkt, die Verbindlichkeiten sinken genauso. Das Geldvermögen bleibt gleich, also keine Ausgabe."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein kalkulatorischer Unternehmerlohn ist Aufwand, aber keine Kosten.",
+      "richtig": false,
+      "erklaerung": "Umgekehrt: Kosten, aber kein Aufwand (Zusatzkosten). Es wird nichts gebucht und nichts gezahlt."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Ein Unternehmen mit positivem Eigenkapital kann trotzdem insolvent sein.",
+      "richtig": true,
+      "erklaerung": "Zahlungsunfähigkeit ist ein eigener Insolvenzgrund, unabhängig von der Überschuldung."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Die Kostenrechnung verfolgt Substanzerhaltung, die Bilanz verfolgt ___erhaltung.",
+      "antworten": [
+        "nominalkapital",
+        "nominalkapitalerhaltung",
+        "nominal",
+        "kapital"
+      ],
+      "erklaerung": "Darum schreibt die Kostenrechnung auf den Wiederbeschaffungswert ab, die Bilanz auf die Anschaffungskosten."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre die Begriffe Auszahlung, Ausgabe, Aufwand und Kosten.",
+      "musterantwort": "Auszahlung: Zahlungsmittel (Kasse, Bank) nehmen ab. Ausgabe: Das Geldvermögen (Zahlungsmittel + Forderungen − Verbindlichkeiten) nimmt ab. Aufwand: gebuchter Wertverbrauch einer Periode (GuV). Kosten: Wertverbrauch für die betriebliche Leistungserstellung (Kostenrechnung).",
+      "stichworte": [
+        [
+          "kasse",
+          "zahlungsmittel",
+          "bank"
+        ],
+        [
+          "geldvermögen",
+          "forderung",
+          "verbindlichkeit"
+        ],
+        [
+          "periode",
+          "guv",
+          "gebucht",
+          "wertverbrauch"
+        ],
+        [
+          "leistung",
+          "betrieb"
+        ]
+      ],
+      "stichwort_namen": [
+        "Kasse / Zahlungsmittel",
+        "Geldvermögen",
+        "Periode / GuV",
+        "Leistungserstellung"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Ein Tannenbaum wurde für 30 € gekauft, die Entsorgung kostet 5 €. Was ist die Preisuntergrenze für den letzten Kunden und warum?",
+      "musterantwort": "Die Preisuntergrenze liegt bei −5 €. Die 30 € sind versunkene Kosten und für die Entscheidung egal. Verkauft der Händler, spart er nur die 5 € Entsorgung. Er würde sogar bis zu 5 € draufzahlen, um den Baum loszuwerden.",
+      "stichworte": [
+        [
+          "−5",
+          "-5",
+          "minus 5"
+        ],
+        [
+          "versunken",
+          "sunk",
+          "irrelevant",
+          "egal"
+        ],
+        [
+          "entsorgung"
+        ]
+      ],
+      "stichwort_namen": [
+        "−5 €",
+        "versunkene Kosten",
+        "Entsorgung"
+      ]
+    }
+  ],
+  "10": [
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Lohnsteuer ist eine eigene Steuerart neben der Einkommensteuer.",
+      "richtig": false,
+      "erklaerung": "Lohnsteuer und Kapitalertragsteuer sind nur Erhebungsformen der Einkommensteuer."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Bei einem progressiven Tarif liegt der Durchschnittssteuersatz unter dem Grenzsteuersatz.",
+      "richtig": true,
+      "erklaerung": "Der letzte Euro wird höher besteuert als der Durchschnitt aller Euros."
+    },
+    {
+      "typ": "wahrfalsch",
+      "aussage": "Die Umsatzsteuer ist eine direkte Steuer.",
+      "richtig": false,
+      "erklaerung": "Die Umsatzsteuer ist eine indirekte Verkehrsteuer. Direkt sind z. B. Einkommen-, Körperschaft- und Gewerbesteuer."
+    },
+    {
+      "typ": "luecke",
+      "satz": "Dass Fremdkapitalzinsen die Steuerlast senken, nennt man ___.",
+      "antworten": [
+        "tax shield",
+        "taxshield",
+        "steuerschild",
+        "tax-shield"
+      ],
+      "erklaerung": "Zinsen mindern den steuerpflichtigen Gewinn, Dividenden nicht. Vorteil = Steuersatz · Zinsen."
+    },
+    {
+      "typ": "freitext",
+      "frage": "Was ist der Unterschied zwischen Durchschnittssteuersatz und Grenzsteuersatz?",
+      "musterantwort": "Durchschnittssteuersatz = gesamte Steuer geteilt durch das Einkommen, T(B) / B. Grenzsteuersatz = Steuer auf den letzten (nächsten) Euro, also die Ableitung T′(B). Bei progressivem Tarif ist der Grenzsteuersatz höher als der Durchschnittssteuersatz.",
+      "stichworte": [
+        [
+          "t(b)/b",
+          "t(b) / b",
+          "geteilt",
+          "gesamte"
+        ],
+        [
+          "letzte",
+          "nächste",
+          "zusätzlich",
+          "ableitung",
+          "t′",
+          "t'"
+        ],
+        [
+          "progress"
+        ]
+      ],
+      "stichwort_namen": [
+        "T(B) / B",
+        "letzter Euro",
+        "progressiv"
+      ]
+    },
+    {
+      "typ": "freitext",
+      "frage": "Erkläre den Konflikt bei einer Lenkungssteuer am Beispiel der Biersteuer.",
+      "musterantwort": "Die Steuer soll Einnahmen bringen (Finanzierungsfunktion) und den Alkoholkonsum senken (Lenkungsfunktion). Je besser die Lenkung wirkt, desto weniger Bier wird gekauft und desto weniger Steuern kommen rein. Die beiden Ziele widersprechen sich.",
+      "stichworte": [
+        [
+          "einnahme",
+          "finanzier"
+        ],
+        [
+          "lenk",
+          "konsum",
+          "weniger"
+        ],
+        [
+          "widerspr",
+          "konflikt",
+          "je besser"
+        ]
+      ],
+      "stichwort_namen": [
+        "Einnahmen",
+        "Lenkung",
+        "Zielkonflikt"
+      ]
+    }
+  ]
+}

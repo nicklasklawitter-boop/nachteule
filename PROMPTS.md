@@ -77,3 +77,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > packe auch links zu den themen um auf notion zu kommen oder lade einen kleinen teil oder den bwl teil zumindest hoch damit man ihn in der app hat
 
 **Ergebnis:** In der Wochenübersicht führt jedes Thema per Tippen zu Notion. Alle 10 BWL-Kapitel und das Klausur-Glossar sind in der App lesbar, auch offline: über „📖 Notizen hier in der App lesen“ am passenden Tag oder über die Liste „📚 BWL-Notizen“.
+
+## Prompt 7 – Quiz wie Duolingo
+
+> wichtig wäre, dass man natürlich auch quizze wie bei duolingo auf der app hat wir machen das als demo dann mal für bwl das da quizze sind für kapitel 1-10 wo man längere antworten geben kann aber auch wahr falsch etc
+
+**Ergebnis:** Lernpfad „🎯 BWL-Quiz“ mit 10 Kapiteln (151 Fragen). Jede Lektion hat 8 gemischte Fragen: Auswahl (aus den Vault-Quizzen), Wahr/Falsch, Lückentext und eine Freitext-Antwort. Bei der Freitext-Antwort prüft die App Stichworte, zeigt eine Musterantwort, und man bewertet sich selbst. Dazu Fortschrittsbalken, XP, Sterne, Wiederholung falscher Fragen und ein Link zu den passenden Notizen.

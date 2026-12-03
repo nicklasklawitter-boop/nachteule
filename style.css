@@ -310,6 +310,92 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .leser-inhalt th, .leser-inhalt td { border: 1px solid var(--linie); padding: 5px 8px; text-align: left; vertical-align: top; }
 .leser-inhalt th { background: var(--nacht-2); }
 
+/* ===== BWL-Quiz: Lernpfad ===== */
+.pfad-kopf { display: flex; justify-content: space-between; align-items: center; }
+.xp-anzeige { background: var(--nacht-2); border: 1px solid var(--linie); border-radius: 999px; padding: 4px 10px; font-weight: 700; color: var(--gelb); font-size: 14px; }
+.quiz-pfad > p { margin: 2px 0 6px; }
+.pfad { list-style: none; margin: 0; padding: 8px 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pfad-punkt { position: relative; display: flex; flex-direction: column; align-items: center; transform: translateX(calc(var(--versatz) * 38px)); }
+.pfad-knopf {
+  width: 68px; height: 62px; border-radius: 50%; border: 0; font: inherit; font-size: 24px; font-weight: 800; cursor: pointer;
+  background: var(--nacht-3); color: var(--text); box-shadow: 0 6px 0 #14214a; transition: transform .1s, box-shadow .1s;
+}
+.pfad-knopf:active { transform: translateY(5px); box-shadow: 0 1px 0 #14214a; }
+.pfad-knopf.fertig { background: var(--gelb); color: var(--nacht); box-shadow: 0 6px 0 #b8901f; }
+.pfad-knopf.naechstes { background: var(--gruen); color: #0b2a1c; box-shadow: 0 6px 0 #23955a; animation: pulsieren 1.8s ease-in-out infinite; }
+@keyframes pulsieren { 50% { transform: scale(1.07); } }
+.pfad-start {
+  position: absolute; top: -30px; background: var(--blase); color: var(--blase-text); font-size: 12px; font-weight: 800;
+  padding: 3px 9px; border-radius: 9px; letter-spacing: .05em; animation: huepfen 1.6s ease-in-out infinite;
+}
+.pfad-start::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--blase); }
+.pfad-punkt:has(.pfad-start) { margin-top: 26px; }
+.pfad-sterne { color: var(--gelb); font-size: 14px; letter-spacing: 2px; margin-top: 6px; }
+.pfad-sterne .leer, .ende-sterne .leer { color: var(--linie); }
+.pfad-titel { font-size: 12px; color: var(--text-2); max-width: 150px; text-align: center; line-height: 1.2; margin-bottom: 6px; }
+
+/* ===== BWL-Quiz: Lektion ===== */
+.lektion {
+  position: fixed; inset: 0; z-index: 22; background: var(--nacht); display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top); animation: hochfahren .25s ease;
+}
+.lektion-kopf { display: flex; align-items: center; gap: 12px; padding: 12px 16px; max-width: 680px; width: 100%; margin: 0 auto; }
+.lektion-zu { background: none; border: 0; color: var(--text-2); font-size: 24px; padding: 4px 6px; cursor: pointer; }
+.lektion-leiste { flex: 1; height: 16px; background: var(--nacht-3); border-radius: 999px; overflow: hidden; }
+.lektion-balken { height: 100%; width: 0; background: var(--gruen); border-radius: 999px; transition: width .4s ease; box-shadow: inset 0 -4px 0 #0003, inset 0 3px 0 #fff4; }
+.lektion-xp { color: var(--gelb); font-weight: 800; font-size: 15px; min-width: 52px; text-align: right; }
+.lektion-inhalt { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 18px 20px; max-width: 680px; width: 100%; margin: 0 auto; }
+.lektion-inhalt.rein { animation: reinGleiten .3s ease; }
+@keyframes reinGleiten { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+.lektion-typ { color: var(--text-2); font-weight: 700; font-size: 14px; margin: 4px 0 6px; }
+.lektion-typ .nochmal { display: block; color: #ffb38a; margin-bottom: 2px; }
+.lektion-frage { font-size: 21px; line-height: 1.35; margin: 0 0 18px; }
+.option.gewaehlt { border-color: #7ab8ff; background: #1d3a73; }
+.option.gewaehlt.falsch { border-color: var(--rot); background: #4a1f2a; }
+.option.gewaehlt.richtig { border-color: var(--gruen); background: #173d33; }
+.wf-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.option.wf { justify-content: center; font-size: 18px; font-weight: 700; padding: 22px 12px; }
+.luecke-satz { line-height: 2; }
+.luecke-feld {
+  font: inherit; font-size: 19px; font-weight: 700; width: 9em; max-width: 100%; margin: 0 6px; padding: 2px 8px;
+  background: transparent; color: var(--gelb); border: 0; border-bottom: 3px solid var(--gelb); border-radius: 0; outline: none; text-align: center;
+}
+.luecke-feld.richtig { color: var(--gruen); border-color: var(--gruen); }
+.luecke-feld.falsch { color: var(--rot); border-color: var(--rot); text-decoration: line-through; }
+.freitext-feld {
+  width: 100%; font: inherit; font-size: 16px; line-height: 1.45; color: var(--text); background: var(--nacht-2);
+  border: 2px solid var(--linie); border-radius: 14px; padding: 12px; resize: vertical; box-sizing: border-box;
+}
+.freitext-feld:focus { outline: none; border-color: #7ab8ff; }
+.lektion-unten { padding: 14px 18px calc(16px + env(safe-area-inset-bottom)); border-top: 2px solid var(--linie); transition: background .2s; }
+.lektion-unten > * { max-width: 644px; margin-left: auto; margin-right: auto; }
+.lektion-unten .knopf-gelb { width: 100%; display: block; }
+.lektion-unten .knopf-gelb:disabled { opacity: .4; }
+.lektion-unten.gut { background: #173d33; border-color: #173d33; }
+.lektion-unten.schlecht { background: #4a1f2a; border-color: #4a1f2a; }
+.lektion-unten.gut .rm-titel { color: var(--gruen); }
+.lektion-unten.schlecht .rm-titel { color: var(--rot); }
+.lektion-unten.offen #lektionRueckmeldung { margin-bottom: 12px; max-height: 42vh; overflow-y: auto; }
+.rm-titel { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+.rm-text { margin: 0 0 6px; font-size: 15px; line-height: 1.4; }
+.stichworte { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.stichwort { font-size: 13px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+.stichwort.ja { background: #173d33; color: var(--gruen); }
+.stichwort.nein { background: #4a1f2a; color: #ffb3b3; }
+.lektion-unten details { background: var(--nacht-2); border-radius: 12px; padding: 8px 12px; margin: 6px 0; font-size: 15px; line-height: 1.4; }
+.lektion-unten summary { font-weight: 700; cursor: pointer; }
+.lektion-unten details p { margin: 6px 0 0; }
+.selbst-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.selbst-reihe .knopf-gelb, .selbst-reihe .knopf-umriss { width: 100%; }
+.lektion-ende { text-align: center; padding-top: 10px; }
+.ende-eule { border-radius: 28px; animation: huepfen 1.2s ease-in-out infinite; }
+.lektion-ende h2 { font-size: 26px; margin: 14px 0 2px; color: var(--gelb); }
+.ende-sterne { font-size: 44px; color: var(--gelb); letter-spacing: 6px; margin: 10px 0; }
+.ende-zahlen { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 18px; }
+.ende-zahlen div { background: var(--nacht-2); border: 2px solid var(--linie); border-radius: 16px; padding: 12px 8px; }
+.ende-zahlen b { display: block; font-size: 24px; }
+.ende-zahlen span { font-size: 13px; color: var(--text-2); }
+
 /* ===== Toast ===== */
 .toast {
   position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));

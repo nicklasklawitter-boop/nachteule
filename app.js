@@ -12,7 +12,7 @@ const SPEICHER = {
 };
 
 // Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
-const APP_VERSION = 7;
+const APP_VERSION = 8;
 
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
@@ -499,8 +499,11 @@ function knoepfeVerbinden() {
   $('#simZurueck').addEventListener('click', () => simSetzen(true, plusTage(heute(), -1)));
   $('#simVor').addEventListener('click', () => simSetzen(true, plusTage(heute(), 1)));
   $('#zuruecksetzen').addEventListener('click', () => {
-    if (confirm('Serie, abgehakte Aufgaben und Erinnerung zurücksetzen?')) {
+    if (confirm('Serie, abgehakte Aufgaben, Erinnerung und Quiz-Fortschritt zurücksetzen?')) {
       schreiben(SPEICHER.erledigt, []);
+      schreiben('nachteule.quiz', {});
+      schreiben('nachteule.xp', 0);
+      if (typeof zeigePfad === 'function') zeigePfad();
       schreiben(SPEICHER.erinnerung, false);
       allesZeigen();
       toast('Zurückgesetzt');
