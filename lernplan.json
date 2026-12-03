@@ -1,165 +1,325 @@
 {
   "klausuren": [
-    { "fach": "BWL", "kurz": "BWL", "datum": "2026-12-18", "uhrzeit": "16:30" },
-    { "fach": "Informatik I", "kurz": "Info I", "datum": "2027-02-06", "uhrzeit": "" },
-    { "fach": "Investition und Finanzierung", "kurz": "InvFin", "datum": "2027-02-17", "uhrzeit": "08:00" },
-    { "fach": "Analysis + Lineare Algebra", "kurz": "Mathe", "datum": "2027-02-24", "uhrzeit": "08:00" }
+    {
+      "fach": "BWL",
+      "kurz": "BWL",
+      "datum": "2026-12-18",
+      "uhrzeit": "16:30"
+    },
+    {
+      "fach": "Informatik I",
+      "kurz": "Info I",
+      "datum": "2027-02-06",
+      "uhrzeit": ""
+    },
+    {
+      "fach": "Investition und Finanzierung",
+      "kurz": "InvFin",
+      "datum": "2027-02-17",
+      "uhrzeit": "08:00"
+    },
+    {
+      "fach": "Analysis + Lineare Algebra",
+      "kurz": "Mathe",
+      "datum": "2027-02-24",
+      "uhrzeit": "08:00"
+    }
   ],
   "tage": [
     {
-      "datum": "2026-12-01",
-      "fach": "BWL",
-      "thema": "Ökonomisches Prinzip",
-      "aufgabe": "Skript Kapitel 1 lesen und Maximal-/Minimalprinzip mit eigenen Beispielen erklären",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-oekonomisches-prinzip",
-      "quiz": {
-        "frage": "Was besagt das Minimalprinzip?",
-        "optionen": [
-          "Mit gegebenen Mitteln ein möglichst großes Ergebnis erreichen",
-          "Ein vorgegebenes Ergebnis mit möglichst wenig Mitteln erreichen",
-          "Möglichst wenig produzieren, um Kosten zu sparen"
-        ],
-        "richtig": 1,
-        "erklaerung": "Beim Minimalprinzip ist das Ziel fest vorgegeben, gespart wird beim Einsatz der Mittel. Beim Maximalprinzip sind die Mittel fest."
-      }
-    },
-    {
       "datum": "2026-12-02",
       "fach": "BWL",
-      "thema": "Kostenrechnung: fixe und variable Kosten",
-      "aufgabe": "Kapitel Kostenrechnung lesen und 5 Übungsaufgaben rechnen",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-kostenrechnung",
+      "thema": "Kapitel 4 – Absatz: Preiselastizität & Konsumentenrente",
+      "aufgabe": "Kapitel-Quiz 4 bestanden (5/5), Preiselastizität geübt",
+      "notion": "https://www.notion.so/428276432ef0815eb5c5db94afa492bb",
       "quiz": {
-        "frage": "Welche Kosten sind typischerweise variabel?",
+        "frage": "x = √(16 − p), aktueller Preis p = 7. Wie groß ist die direkte Preiselastizität der Nachfrage?",
         "optionen": [
-          "Miete für die Lagerhalle",
-          "Gehalt der Geschäftsführung",
-          "Materialkosten pro produziertem Stück"
+          "≈ −0,39",
+          "≈ −2,33",
+          "≈ −0,17",
+          "≈ +0,39"
         ],
-        "richtig": 2,
-        "erklaerung": "Variable Kosten ändern sich mit der Produktionsmenge. Miete und feste Gehälter fallen unabhängig von der Menge an, sie sind fix."
+        "richtig": 0,
+        "erklaerung": "x = 3, dx/dp = −1 / (2√9) = −1/6. η = dx/dp · p/x = −1/6 · 7/3 = −7/18 ≈ −0,39. Bei 5 % Preiserhöhung sinkt die Menge also um ca. 1,94 %."
       }
     },
     {
       "datum": "2026-12-03",
-      "fach": "Informatik I",
-      "thema": "Rekursion in Racket",
-      "aufgabe": "Drei rekursive Funktionen auf Listen in DrRacket schreiben",
-      "notion": "https://www.notion.so/PLATZHALTER-info-rekursion",
+      "fach": "Analysis + Lineare Algebra",
+      "thema": "Lineare Optimierung mit dem Simplex-Verfahren",
+      "aufgabe": "Q-2 Lineare Optimierung im Learnweb abgeben (erledigt 19:18)",
+      "notion": "https://www.notion.so/42b276432ef0815f9b2cddfed40e35e8",
       "quiz": {
-        "frage": "Was braucht jede rekursive Funktion, damit sie irgendwann endet?",
+        "frage": "Woran erkennst du im Simplex-Tableau, dass die aktuelle Lösung optimal ist?",
         "optionen": [
-          "Einen Basisfall (Abbruchbedingung)",
-          "Eine Schleife mit Zähler",
-          "Mindestens zwei Parameter"
+          "Alle δ-Werte sind ≤ 0",
+          "Alle δ-Werte sind ≥ 0",
+          "Der Zielwert ist 0",
+          "Alle Schlupfvariablen sind in der Basis"
         ],
         "richtig": 0,
-        "erklaerung": "Der Basisfall, z. B. (empty? liste), stoppt die Rekursion. Ohne ihn ruft sich die Funktion endlos selbst auf."
+        "erklaerung": "δ zeigt, ob eine Variable das Ergebnis noch verbessert. Sind alle δ ≤ 0, bringt kein Tausch mehr etwas: optimal. Sonst nach der Bland-Regel das erste δ > 0 als Pivotspalte nehmen und per Engpass (kleinstes x/f) die Pivotzeile wählen."
       }
     },
     {
       "datum": "2026-12-04",
       "fach": "BWL",
-      "thema": "Break-even-Analyse",
-      "aufgabe": "Break-even-Formel herleiten und 3 Aufgaben aus der Übung lösen",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-break-even",
+      "thema": "Kapitel 5 – Minimalkostenkombination & Kostenfunktion",
+      "aufgabe": "MKK am Straßenbau-Beispiel rechnen, dann Learnweb-Test 5",
+      "notion": "https://www.notion.so/414276432ef08101afe5f21dcf048cc3",
       "quiz": {
-        "frage": "Fixkosten 10.000 €, Preis 50 €/Stück, variable Kosten 30 €/Stück. Wo liegt der Break-even-Punkt?",
-        "optionen": ["200 Stück", "333 Stück", "500 Stück"],
-        "richtig": 2,
-        "erklaerung": "Break-even = Fixkosten ÷ Deckungsbeitrag pro Stück = 10.000 € ÷ (50 € − 30 €) = 500 Stück."
+        "frage": "Wo liegt die Minimalkostenkombination grafisch?",
+        "optionen": [
+          "Im Schnittpunkt zweier Isoquanten",
+          "Dort, wo die Isoquante die niedrigste Kostengerade gerade berührt (Tangentialpunkt)",
+          "Am Ursprung des Koordinatensystems",
+          "Dort, wo beide Faktoren in gleicher Menge eingesetzt werden"
+        ],
+        "richtig": 1,
+        "erklaerung": "Die MKK ist die Faktorkombination, mit der eine gegebene Menge zu minimalen Kosten hergestellt wird: Tangentialpunkt von Isoquante und Kostengerade. Verbindet man die MKK für alle Mengen, erhält man die Kostenfunktion K(x)."
       }
     },
     {
       "datum": "2026-12-05",
       "fach": "Analysis + Lineare Algebra",
-      "thema": "Folgen und Grenzwerte",
-      "aufgabe": "Übungsblatt Folgen: Aufgaben 1–4",
-      "notion": "https://www.notion.so/PLATZHALTER-mathe-folgen",
+      "thema": "Differentialrechnung (AT07)",
+      "aufgabe": "AT07 im Learnweb bearbeiten, schließt Mo 07.12. um 08:00",
+      "notion": "https://www.notion.so/419276432ef081938c9ee2e8804fd7ec",
       "quiz": {
-        "frage": "Gegen welchen Wert konvergiert die Folge aₙ = 1/n?",
-        "optionen": ["0", "1", "Sie divergiert"],
-        "richtig": 0,
-        "erklaerung": "Je größer n wird, desto kleiner wird 1/n. Die Folge kommt der 0 beliebig nahe, der Grenzwert ist also 0."
+        "frage": "Wie lautet die Ableitung von f(x) = √(a − x)?",
+        "optionen": [
+          "1 / (2√(a − x))",
+          "−1 / (2√(a − x))",
+          "−2√(a − x)",
+          "1 / √(a − x)"
+        ],
+        "richtig": 1,
+        "erklaerung": "Kettenregel: äußere Ableitung 1 / (2√(a − x)), mal innere Ableitung −1. Genau diese Rechnung brauchst du auch bei der Preiselastizität mit Wurzel-PAF."
       }
     },
     {
       "datum": "2026-12-06",
       "fach": "BWL",
-      "thema": "Produktionsfaktoren nach Gutenberg",
-      "aufgabe": "Übersicht der Produktionsfaktoren als Mindmap in Notion anlegen",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-produktionsfaktoren",
+      "thema": "Kapitel 5 – Grenzkosten & Faktorpreisänderungen",
+      "aufgabe": "Kapitel-Quiz 5 in Notion machen (ab 4/5 bestanden)",
+      "notion": "https://www.notion.so/414276432ef081abb565f3035ee58356",
       "quiz": {
-        "frage": "Welcher ist nach Gutenberg ein dispositiver Faktor?",
-        "optionen": ["Werkstoffe", "Geschäfts- und Betriebsleitung", "Betriebsmittel"],
+        "frage": "Der Lohn (Preis des Faktors Arbeit) sinkt, der Output bleibt konstant. Was passiert mit der Minimalkostenkombination?",
+        "optionen": [
+          "Der Arbeitseinsatz sinkt.",
+          "Der Arbeitseinsatz steigt, weil Arbeit relativ billiger wird.",
+          "Nichts, die Isoquante bleibt gleich.",
+          "Die Kostenfunktion verschiebt sich nach oben."
+        ],
         "richtig": 1,
-        "erklaerung": "Der dispositive Faktor plant, organisiert und kontrolliert. Werkstoffe, Betriebsmittel und ausführende Arbeit sind Elementarfaktoren."
+        "erklaerung": "Die Kostengeraden werden flacher, die MKK wandert zu mehr Arbeit (Preiseffekt). Die Produktion insgesamt wird billiger (Einkommenseffekt), die Kostenfunktion verschiebt sich nach unten. Bei konstanten Gesamtkosten statt konstantem Output hängt die Wirkung von der Mengenvariation ab."
       }
     },
     {
       "datum": "2026-12-07",
       "fach": "BWL",
-      "thema": "Rechtsformen: GmbH und AG",
-      "aufgabe": "Tabelle GmbH vs. AG erstellen (Kapital, Haftung, Organe)",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-rechtsformen",
+      "thema": "Kapitel 6 – Asymmetrische Information (Akerlof, Spence, Stiglitz)",
+      "aufgabe": "Notizen lesen + Tutorium Aufgabe 10 „Zitronen vom Marktstand“ rechnen",
+      "notion": "https://www.notion.so/414276432ef0814aa4e6d56f085fdfa6",
       "quiz": {
-        "frage": "Wie hoch ist das Mindeststammkapital einer GmbH?",
-        "optionen": ["1 €", "25.000 €", "50.000 €"],
-        "richtig": 1,
-        "erklaerung": "Eine GmbH braucht 25.000 € Stammkapital. 50.000 € ist das Grundkapital einer AG, 1 € reicht bei der UG (haftungsbeschränkt)."
+        "frage": "Gebrauchtwagen der Qualitätsklassen 1–4 mit Werten 12.000 / 10.000 / 8.000 / 6.000. Was passiert bei asymmetrischer Information (nur die Verkäufer kennen die Qualität)?",
+        "optionen": [
+          "Alle Wagen werden zum Durchschnittswert 9.000 gehandelt.",
+          "Alle Klassen werden zu ihrem jeweiligen Wert gehandelt.",
+          "Am Ende werden nur Wagen der Klasse 4 zum Preis 6.000 gehandelt.",
+          "Es werden nur Wagen der Klasse 1 gehandelt."
+        ],
+        "richtig": 2,
+        "erklaerung": "Zum Durchschnittspreis ziehen sich die Verkäufer guter Wagen zurück, der Durchschnitt sinkt weiter, bis nur noch „Lemons“ übrig sind. Preis, Qualität und Marktvolumen sind niedriger. b) gilt bei symmetrischer Information."
       }
     },
     {
       "datum": "2026-12-08",
-      "fach": "Analysis + Lineare Algebra",
-      "thema": "Matrizenmultiplikation",
-      "aufgabe": "5 Matrizenprodukte von Hand rechnen und mit Rechner prüfen",
-      "notion": "https://www.notion.so/PLATZHALTER-mathe-matrizen",
+      "fach": "BWL",
+      "thema": "Kapitel 6 – Motivation (Maslow, Herzberg)",
+      "aufgabe": "Menschenbilder wiederholen, dann Kapitel-Quiz 6",
+      "notion": "https://www.notion.so/414276432ef081c6a720e2e84d9fe522",
       "quiz": {
-        "frage": "Eine 2×3-Matrix wird mit einer 3×4-Matrix multipliziert. Welches Format hat das Ergebnis?",
-        "optionen": ["3×3", "2×4", "Das Produkt ist nicht definiert"],
-        "richtig": 1,
-        "erklaerung": "Die inneren Zahlen (3 und 3) müssen gleich sein, die äußeren (2 und 4) ergeben das Format: 2×4."
+        "frage": "Was ist nach Herzberg ein Hygienefaktor?",
+        "optionen": [
+          "Anerkennung",
+          "Verantwortung",
+          "Lohn/Gehalt",
+          "Arbeitsinhalte"
+        ],
+        "richtig": 2,
+        "erklaerung": "Hygienefaktoren (Fehlen → Unzufriedenheit): Lohn, Arbeitsbedingungen, Unternehmenspolitik, Beziehung zu Vorgesetzten und Kollegen, Status, Sicherheit. Motivatoren (→ Zufriedenheit): Leistung, Anerkennung, Arbeitsinhalte, Verantwortung, Beförderung, Wachstum."
       }
     },
     {
       "datum": "2026-12-09",
       "fach": "BWL",
-      "thema": "Marketing-Mix (4P)",
-      "aufgabe": "Die 4P an einem Lieblingsprodukt durchspielen",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-marketing-mix",
+      "thema": "Kapitel 7 – Organisation",
+      "aufgabe": "Kongruenzprinzip, Stellenarten, Leitungsspanne rechnen, dann Kapitel-Quiz 7",
+      "notion": "https://www.notion.so/414276432ef08176afd4e954b0fb5df5",
       "quiz": {
-        "frage": "Zu welchem „P“ des Marketing-Mix gehört Werbung?",
-        "optionen": ["Product", "Place", "Promotion"],
-        "richtig": 2,
-        "erklaerung": "Promotion ist die Kommunikationspolitik: Werbung, Verkaufsförderung, PR. Place meint den Vertrieb."
+        "frage": "Leitungsspanne 3, Leitungstiefe 4. Wie viele Stellen gibt es insgesamt und wie hoch ist die Leitungsintensität?",
+        "optionen": [
+          "40 Stellen, Leitungsintensität ≈ 0,48",
+          "27 Stellen, Leitungsintensität ≈ 0,33",
+          "81 Stellen, Leitungsintensität ≈ 0,48",
+          "40 Stellen, Leitungsintensität ≈ 2,08"
+        ],
+        "richtig": 0,
+        "erklaerung": "Ebenen 1 + 3 + 9 + 27 = 40 = (3⁴ − 1)/(3 − 1). Leitungsstellen 13, Ausführungsstellen 27. Leitungsintensität = Leitungsstellen / Ausführungsstellen = 13/27 ≈ 0,48. d) wäre der Kehrwert."
       }
     },
     {
       "datum": "2026-12-10",
-      "fach": "Investition und Finanzierung",
-      "thema": "Kapitalwertmethode",
-      "aufgabe": "Kapitalwert für 2 Investitionen berechnen und vergleichen",
-      "notion": "https://www.notion.so/PLATZHALTER-invfin-kapitalwert",
+      "fach": "BWL",
+      "thema": "Kapitel 8 – Unternehmenstypen & Finanzierung",
+      "aufgabe": "Notizen + Tutorium Aufgabe 11 (Ausfallrisiko), dann Kapitel-Quiz 8",
+      "notion": "https://www.notion.so/414276432ef081db996cf665bf1af896",
       "quiz": {
-        "frage": "Wann ist eine Investition nach der Kapitalwertmethode vorteilhaft?",
-        "optionen": ["Wenn der Kapitalwert größer als 0 ist", "Wenn die Auszahlungen sinken", "Wenn der Zinssatz größer als 0 ist"],
-        "richtig": 0,
-        "erklaerung": "Ein positiver Kapitalwert heißt: Die Investition bringt mehr als die Anlage zum Kalkulationszins. Dann lohnt sie sich."
+        "frage": "Risikoloser Zins 4 %, Totalausfallwahrscheinlichkeit 10 % (sonst volle Rückzahlung). Welchen Zins verlangt ein risikoneutraler Kreditgeber?",
+        "optionen": [
+          "14 %",
+          "4,4 %",
+          "15,56 %",
+          "10 %"
+        ],
+        "richtig": 2,
+        "erklaerung": "1,04 = 0,1 · 0 + 0,9 · (1 + x) → 1 + x = 1,1556 → x = 15,56 % = 4 % + 11,56 % Risikoaufschlag. „4 % + 10 %“ reicht nicht, weil der Aufschlag nur in 90 % der Fälle gezahlt wird."
       }
     },
     {
       "datum": "2026-12-11",
       "fach": "BWL",
-      "thema": "Bilanz: Aktiva und Passiva",
-      "aufgabe": "Eine Beispielbilanz aufstellen und erklären",
-      "notion": "https://www.notion.so/PLATZHALTER-bwl-bilanz",
+      "thema": "Kapitel 9 – Rechnungswesen",
+      "aufgabe": "Begriffstreppen + Tutorium Aufgabe 12 und 13, dann Kapitel-Quiz 9 (heute auch Tutorium LOP)",
+      "notion": "https://www.notion.so/41b276432ef0811f86ecf9474abda939",
       "quiz": {
-        "frage": "Auf welcher Seite der Bilanz steht das Eigenkapital?",
-        "optionen": ["Aktivseite", "Passivseite", "In der Gewinn- und Verlustrechnung"],
+        "frage": "Ein Unternehmen tilgt einen Bankkredit und überweist dafür 10.000 €. Wie ist das einzuordnen?",
+        "optionen": [
+          "Auszahlung und Ausgabe",
+          "Auszahlung, aber keine Ausgabe",
+          "Ausgabe, aber keine Auszahlung",
+          "Aufwand, aber keine Ausgabe"
+        ],
         "richtig": 1,
-        "erklaerung": "Die Passivseite zeigt, woher das Kapital kommt: Eigenkapital und Fremdkapital. Die Aktivseite zeigt, wofür es verwendet wird."
+        "erklaerung": "Die Kasse sinkt um 10.000 € (Auszahlung), aber die Verbindlichkeiten sinken um denselben Betrag. Das Geldvermögen (Zahlungsmittel + Forderungen − Verbindlichkeiten) bleibt gleich, also keine Ausgabe. Kategorie 1 auf Folie 14."
       }
+    },
+    {
+      "datum": "2026-12-12",
+      "fach": "BWL",
+      "thema": "Kapitel 10 – Steuern",
+      "aufgabe": "Steuerarten, Grenz- vs. Durchschnittssteuersatz, Tax Shield, dann Kapitel-Quiz 10",
+      "notion": "https://www.notion.so/41b276432ef081cfb608fc10597083eb",
+      "quiz": {
+        "frage": "EBIT 1.000, Steuersatz 21 %. Firma L zahlt 300 Zinsen, Firma U ist schuldenfrei. Wie viel bekommen die Kapitalgeber von L zusammen mehr als die von U?",
+        "optionen": [
+          "63",
+          "300",
+          "147",
+          "0, weil Zinsen nur zwischen Kapitalgebern umverteilen"
+        ],
+        "richtig": 0,
+        "erklaerung": "U: 790 an Aktionäre. L: 300 Zinsen + 553 Gewinn = 853. Differenz 63 = 21 % · 300. Das ist der Tax Shield: Zinsen mindern die Steuerschuld des Unternehmens, Dividenden nicht."
+      }
+    },
+    {
+      "datum": "2026-12-13",
+      "fach": "BWL",
+      "thema": "Wiederholung Kapitel 1–3",
+      "aufgabe": "Ökonomisches Prinzip, Kapitalwert, Gefangenendilemma, Fehler 1./2. Art: alle Quiz-Fragen nochmal",
+      "notion": "https://www.notion.so/414276432ef081d5a7a8decd5c20970d",
+      "quiz": {
+        "frage": "Investition kostet heute 1.000 €, bringt in einem Jahr 1.100 €. Zins 5 %. C₀ und Entscheidung?",
+        "optionen": [
+          "C₀ = 100 €, investieren",
+          "C₀ ≈ 47,62 €, investieren",
+          "C₀ ≈ −47,62 €, nicht investieren",
+          "C₀ = 45 €, nicht investieren, weil unter 5 %"
+        ],
+        "richtig": 1,
+        "erklaerung": "C₀ = −1.000 + 1.100 / 1,05 = 47,62 €. Regel: investieren, wenn C₀ > 0."
+      }
+    },
+    {
+      "datum": "2026-12-14",
+      "fach": "BWL",
+      "thema": "Wiederholung Rechenaufgaben Kapitel 4–5",
+      "aufgabe": "Elastizität, Konsumentenrente, Kostenfunktion ohne Hilfe rechnen",
+      "notion": "https://www.notion.so/428276432ef0815eb5c5db94afa492bb",
+      "quiz": {
+        "frage": "Preis-Absatz-Funktion p = 10 − ½x, Marktpreis 5. Wie hoch ist die Konsumentenrente?",
+        "optionen": [
+          "50",
+          "25",
+          "12,5",
+          "4"
+        ],
+        "richtig": 1,
+        "erklaerung": "Bei p = 5 werden x = 10 Stück verkauft. KR = ½ · 10 · (10 − 5) = 25. Offiziell als Integral: ∫₀¹⁰ (5 − ½x) dx = [5x − ¼x²]₀¹⁰ = 50 − 25 = 25. 50 wäre der Umsatz."
+      }
+    },
+    {
+      "datum": "2026-12-15",
+      "fach": "BWL",
+      "thema": "Probeklausur unter Zeitdruck",
+      "aufgabe": "Tutoriumsaufgaben 1–13 wie eine Klausur rechnen, Zeit stoppen",
+      "notion": "https://www.notion.so/414276432ef08157a443ca4667904b04",
+      "quiz": {
+        "frage": "Marginaler Tannenbaum: Beschaffungspreis 30 €, Preisschild 45 €, Entsorgung kostet 5 €, der Interessent ist der letzte Kunde. Preisuntergrenze?",
+        "optionen": [
+          "45 €",
+          "30 €",
+          "−5 €",
+          "35 €"
+        ],
+        "richtig": 2,
+        "erklaerung": "Die 30 € sind versunken und für die Entscheidung irrelevant. Durch den Verkauf spart der Händler nur die 5 € Entsorgung. Er würde sogar bis zu 5 € draufzahlen, um den Baum loszuwerden. Welche Größe relevant ist, hängt von der Entscheidungssituation ab."
+      }
+    },
+    {
+      "datum": "2026-12-16",
+      "fach": "BWL",
+      "thema": "Fehler aus der Probeklausur nacharbeiten",
+      "aufgabe": "Jeden Fehler einmal sauber neu rechnen, Merksätze ins Klausur-Glossar",
+      "notion": "https://www.notion.so/428276432ef081d5982deb01e570438e",
+      "quiz": {
+        "frage": "Ledig, zu versteuerndes Einkommen B = 52.159 €, Einkommensteuer T(B) = 11.465 €. Welche Aussage stimmt?",
+        "optionen": [
+          "Durchschnittssteuersatz 36,23 %, Grenzsteuersatz 21,98 %",
+          "Durchschnitts- und Grenzsteuersatz sind beide 21,98 %",
+          "Durchschnittssteuersatz 22 %, Grenzsteuersatz 42 %",
+          "Durchschnittssteuersatz 21,98 %, Grenzsteuersatz 36,23 %"
+        ],
+        "richtig": 3,
+        "erklaerung": "Durchschnitt = T(B) / B = 11.465 / 52.159 = 21,98 %. Grenzsteuersatz = T'(B), also die Belastung des letzten Euros = 36,23 %. Bei progressivem Tarif liegt der Durchschnitt unter dem Grenzsteuersatz. 42 % gelten erst ab 68.481 €."
+      }
+    },
+    {
+      "datum": "2026-12-17",
+      "fach": "BWL",
+      "thema": "Letzte Runde: Stichworte zur Klausur",
+      "aufgabe": "Stichworte aller Kapitel + Anki, früh schlafen gehen",
+      "notion": "https://www.notion.so/428276432ef081d5982deb01e570438e",
+      "quiz": {
+        "frage": "Hohe Produktivität: Lohn 150, Studienaufwand 40. Niedrige Produktivität: Lohn 100 ohne Abschluss, Studienaufwand 60. Unternehmen zahlen Absolventen 150. Was passiert?",
+        "optionen": [
+          "Alle studieren, weil 150 > 100.",
+          "Niemand studiert.",
+          "Nur die Produktiven studieren (110 > 100, aber 90 < 100) → trennendes Gleichgewicht.",
+          "Nur die weniger Produktiven studieren."
+        ],
+        "richtig": 2,
+        "erklaerung": "150 − 40 = 110 > 100 lohnt sich, 150 − 60 = 90 < 100 nicht. Der Abschluss trennt die Typen, auch wenn das Studium die Produktivität gar nicht erhöht."
+      }
+    },
+    {
+      "datum": "2026-12-18",
+      "fach": "BWL",
+      "thema": "Klausurtag – BWL um 16:30",
+      "aufgabe": "Ausschlafen, nur das Glossar überfliegen, Taschenrechner und Ausweis einpacken",
+      "notion": "https://www.notion.so/428276432ef081d5982deb01e570438e"
     }
   ]
 }

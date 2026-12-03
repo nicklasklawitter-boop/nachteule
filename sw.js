@@ -1,6 +1,6 @@
 /* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
    Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
-const CACHE = 'nachteule-v1';
+const CACHE = 'nachteule-v2';
 
 const DATEIEN = [
   './',
