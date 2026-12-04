@@ -12,8 +12,9 @@ function klausurStand(fach) {
   const k = fach.klausur && typeof klausurFuer === 'function' ? klausurFuer(fach.klausur) : null;
   const tage = k ? tageZwischen(heute(), k.datum) : null;
   const fortschritt = lesen('nachteule.quiz', {});
-  const n = d.kapitel.length;
-  const offen = d.kapitel.filter((x) => !fortschritt[fach.id + '-' + x.nr]);
+  const stufen = stufenVon(fach.id, fortschritt); // alle Level (3 pro Kapitel)
+  const n = stufen.length;
+  const offen = stufen.filter((x) => !x.f);
   const fertig = n - offen.length;
   const sicher = staerkeVon(fragenVon(fach.id));
 
@@ -49,17 +50,26 @@ function ampelKurz(fach) {
 // Empfehlung: Was soll ich heute in diesem Fach tun?
 function heuteDran(fach, s) {
   const kurz = kurzKap(fach.id);
+  const name = (x) => kurz + ' ' + x.kap + ' Level ' + x.level;
   const faellig = faelligeFragen(fach.id).length;
   if (faellig) return { text: 'Erst ' + faellig + (faellig === 1 ? ' fällige Frage' : ' fällige Fragen') + ' wiederholen', aktion: 'wiederholen' };
   if (s.offen.length) {
     const restTage = s.tage !== null && s.tage > 0 ? Math.max(1, s.tage - 2) : 1; // 2 Tage Puffer zum Wiederholen
     const proTag = Math.ceil(s.offen.length / restTage);
-    if (s.heuteGemacht >= proTag) return { text: 'Für heute erledigt ✅ Morgen: ' + kurz + ' ' + s.offen[0].nr, aktion: 'lektion', nr: s.offen[0].nr, fertig: true };
-    const welche = s.offen.slice(0, Math.min(proTag - s.heuteGemacht, 3)).map((x) => x.nr);
-    return { text: 'Mach heute ' + kurz + ' ' + welche.join(' und ') + (welche.length < proTag - s.heuteGemacht ? ' …' : ''), aktion: 'lektion', nr: welche[0] };
+    const frei = s.offen.filter((x) => x.frei);
+    if (s.heuteGemacht >= proTag) return { text: 'Für heute erledigt ✅ Morgen: ' + name(frei[0]), aktion: 'lektion', nr: frei[0].kap, level: frei[0].level, fertig: true };
+    // Reihenfolge im Pfad: Level eines Kapitels nacheinander
+    const welche = s.offen.slice(0, Math.min(proTag - s.heuteGemacht, 3));
+    const gruppen = [];
+    welche.forEach((x) => {
+      const g = gruppen.find((y) => y.kap === x.kap);
+      if (g) g.level.push(x.level); else gruppen.push({ kap: x.kap, level: [x.level] });
+    });
+    const text = gruppen.map((g) => kurz + ' ' + g.kap + ' Level ' + g.level.join(' + ')).join(', ');
+    return { text: 'Mach heute ' + text + (welche.length < proTag - s.heuteGemacht ? ' …' : ''), aktion: 'lektion', nr: welche[0].kap, level: welche[0].level };
   }
   const schwach = s.d.kapitel.slice().sort((a, b) => staerke(a) - staerke(b))[0];
-  if (staerke(schwach) < 80) return { text: 'Festige ' + kurz + ' ' + schwach.nr + ' (erst ' + staerke(schwach) + ' % sicher)', aktion: 'lektion', nr: schwach.nr };
+  if (staerke(schwach) < 80) return { text: 'Festige ' + kurz + ' ' + schwach.nr + ' (erst ' + staerke(schwach) + ' % sicher)', aktion: 'lektion', nr: schwach.nr, level: 3 };
   return { text: 'Alles sitzt! Zeit für eine Probeklausur ⏱️', aktion: 'pruefung' };
 }
 
@@ -75,10 +85,10 @@ function klausurCheckHtml(fach) {
     erklaerung = 'Die Klausur ist vorbei. Bereitschaft am Ende: ' + s.jetzt + ' %.';
   } else {
     const proWoche = Math.round(s.tempo * 7);
-    const tempoText = proWoche ? 'Dein Tempo: ' + proWoche + (proWoche === 1 ? ' Lektion' : ' Lektionen') + ' pro Woche. ' : 'Diese Woche noch keine Lektion. ';
-    const durch = !s.offen.length ? 'Alle ' + s.n + ' Lektionen sind durch, jetzt heißt es festigen.'
+    const tempoText = proWoche ? 'Dein Tempo: ' + proWoche + ' Level pro Woche. ' : 'Diese Woche noch kein Level. ';
+    const durch = !s.offen.length ? 'Alle ' + s.n + ' Level sind durch, jetzt heißt es festigen.'
       : s.durchAm && s.durchAm <= s.k.datum ? 'So bist du am ' + kurzDatum(s.durchAm) + ' durch, ' + tageZwischen(s.durchAm, s.k.datum) + ' Tage vor der Klausur.'
-        : 'So schaffst du nicht alle ' + s.offen.length + ' offenen Lektionen bis zur Klausur.';
+        : 'So schaffst du nicht alle ' + s.offen.length + ' offenen Level bis zur Klausur.';
     erklaerung = tempoText + durch;
   }
   const titel = s.tage === null || s.tage < 0 ? 'Bereitschaft' : 'Prognose zur Klausur' + (s.tage === 0 ? ' (heute!)' : ' in ' + s.tage + (s.tage === 1 ? ' Tag' : ' Tagen'));
@@ -89,7 +99,7 @@ function klausurCheckHtml(fach) {
     '<b class="check-wert ' + s.farbe + '">' + wert + ' %</b>' +
     '<span class="klein leise">jetzt ' + s.jetzt + ' % · ' + s.fertig + '/' + s.n + ' durch · ' + s.sicher + ' % sicher</span></div></div>' +
     '<p class="klein">' + erklaerung + '</p>' +
-    '<button type="button" class="heute-dran' + (dran.fertig ? ' fertig' : '') + '" data-aktion="' + dran.aktion + '"' + (dran.nr ? ' data-nr="' + dran.nr + '"' : '') + '>' +
+    '<button type="button" class="heute-dran' + (dran.fertig ? ' fertig' : '') + '" data-aktion="' + dran.aktion + '"' + (dran.nr ? ' data-nr="' + dran.nr + '" data-level="' + (dran.level || 1) + '"' : '') + '>' +
     '<span class="kachel-titel">🦉 Heute dran</span><b>' + dran.text + '</b><span class="pfeil" aria-hidden="true">›</span></button>';
 }
 
@@ -183,7 +193,7 @@ function beispielVerlauf() {
     if (!k || !offenesFach) return;
     if (k.dataset.aktion === 'wiederholen') wiederholungStarten(offenesFach);
     else if (k.dataset.aktion === 'pruefung') $('#pruefungKnopf').click();
-    else lektionStarten(offenesFach, Number(k.dataset.nr));
+    else lektionStarten(offenesFach, Number(k.dataset.nr), Number(k.dataset.level));
   });
   const kal = $('#kalender');
   if (kal) kal.addEventListener('click', (e) => {

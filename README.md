@@ -70,6 +70,18 @@ Neues Fach füllen: Fragen-Datei in `werkzeuge/` anlegen, in `werkzeuge/quiz_bau
 
 Die Finance-Fragen stehen in `werkzeuge/finance_quiz.json` (von Claude aus den Lernzetteln geschrieben, bitte gegenlesen).
 
+## 3 Level pro Kapitel
+
+Jedes Kapitel hat drei Level (BWL: 30 Level / 90 Sterne, Finance: 27 Level / 81 Sterne):
+
+| Level | Fragen | Mix |
+|---|---|---|
+| 🌱 1 · Grundlagen | 6 | 3 Auswahl, 2 Wahr/Falsch, 1 Lücke |
+| 🌿 2 · Anwenden | 8 | 4 Auswahl, 2 Wahr/Falsch, 1 Lücke, 1 Freitext |
+| 🌳 3 · Meistern | 10 | 5 Auswahl, 2 Wahr/Falsch, 1 Lücke, 2 Freitext |
+
+Level 2 und 3 werden erst frei, wenn das Level davor geschafft ist (🔒). Kapitel sind frei wählbar. Neue und schwache Fragen kommen zuerst. Alter Fortschritt (ein Level pro Kapitel) zählt als Level 1. Nach einem Level führt „▶ Weiter zu Level …“ direkt zum nächsten.
+
 ## Klausur-Ampel, Probeklausur, Lern-Kalender (`fortschritt.js`)
 
 - **Klausur-Ampel 🟢🟡🔴:** Auf jeder Fach-Karte und oben auf der Fach-Seite. Bereitschaft = halb „wie viel Stoff durch“, halb „wie sicher“ (Gedächtnis-Kästchen). Die **Prognose** rechnet dein Tempo der letzten 7 Tage bis zum Klausurtag hoch (Annahme: durchgearbeiteter Stoff erreicht mit Wiederholungen etwa 70 % Sicherheit). Ab 75 % grün, ab 50 % gelb.

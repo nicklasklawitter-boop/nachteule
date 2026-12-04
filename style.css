@@ -563,3 +563,18 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .kalender-fuss { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 .kalender-legende { font-size: 11px; color: var(--text-2); display: flex; align-items: center; gap: 3px; }
 .kalender-legende i { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+/* ===== 3 Level pro Kapitel ===== */
+.knopf-gruen {
+  display: block; width: 100%; text-align: center; border-radius: 999px; padding: 14px 18px; font: inherit; font-weight: 800; font-size: 17px;
+  background: var(--gruen); color: #0b2a1c; border: 0; box-shadow: 0 4px 0 #23955a; margin-bottom: 12px; cursor: pointer;
+}
+.knopf-gruen:active { transform: translateY(3px); box-shadow: 0 1px 0 #23955a; }
+.pfad-kapitel {
+  align-self: stretch; display: flex; flex-direction: column; gap: 2px; margin: 16px 0 4px; padding: 8px 12px;
+  background: var(--nacht-2); border: 1px solid var(--linie); border-left: 5px solid var(--fach, var(--gelb)); border-radius: 12px;
+}
+.pfad-kapitel:first-child { margin-top: 0; }
+.pk-titel { font-size: 14px; }
+.pk-werte { font-size: 12px; color: var(--text-2); }
+.pfad-knopf.gesperrt { background: #1a2550; color: var(--text-2); box-shadow: 0 6px 0 #0f1838; font-size: 20px; opacity: .7; }

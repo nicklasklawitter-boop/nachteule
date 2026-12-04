@@ -108,3 +108,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > mache 2 und 3 und prüfungsmodus sowie eulen reaktion rangliste aber nicht
 
 **Ergebnis:** Klausur-Ampel mit Prognose und „Heute dran“-Empfehlung, Lern-Kalender als Wärmebild (mit Beispiel-Verlauf für die Präsi), Probeklausur (20 Fragen, 15 Minuten, Note, Auswertung pro Kapitel), Eule reagiert in Lektionen (Freude, Salto bei Serie, traurig, Jubel). Keine Rangliste. App-Version 11.
+
+## Prompt 12 – 3 Level pro Kapitel
+
+> der lernpfad ist ja relativ schnell gechafft sollen wir pro kapitel in bwl vllt 3 level machen ? also insgesamt 30 level und 90 sterne zum verdienen ?
+
+**Ergebnis:** Pro Kapitel Level 1 Grundlagen (6 Fragen), Level 2 Anwenden (8), Level 3 Meistern (10). Schloss bis zum Level davor, Kapitel-Überschriften im Pfad, „Weiter zu Level …“-Knopf, Ampel und „Heute dran“ rechnen in Leveln. Gilt auch für Finance. App-Version 12.

@@ -10,7 +10,7 @@
    zeigeWoche, leserOeffnen und notizMitId aus app.js. Alles bleibt im localStorage auf dem Gerät. */
 
 const QUIZ_SPEICHER = {
-  fortschritt: 'nachteule.quiz',        // { 'bwl-5': { sterne, beste } }
+  fortschritt: 'nachteule.quiz',        // { 'bwl-5-2': { sterne, beste } } = Fach-Kapitel-Level
   xp: 'nachteule.xp',                   // XP insgesamt
   xpTage: 'nachteule.xpTage',           // { 'JJJJ-MM-TT': XP an dem Tag }
   ziel: 'nachteule.tagesziel',          // XP pro Tag
@@ -20,7 +20,39 @@ const QUIZ_SPEICHER = {
 };
 const PRUEFUNG = { fragen: 20, minuten: 15 };
 const TROST = ['Kein Ding, das kommt nochmal 💪', 'Fast! Merk dir die Lösung 🦉', 'Fehler gehören dazu, gleich sitzt es!', 'Hm, knapp daneben. Weiter geht’s!'];
-const LEKTION_MIX = { auswahl: 4, wahrfalsch: 2, luecke: 1, freitext: 1 };
+// Drei Level pro Kapitel: steigende Länge und Schwierigkeit
+const LEVEL = [
+  { nr: 1, name: 'Grundlagen', zeichen: '🌱', mix: { auswahl: 3, wahrfalsch: 2, luecke: 1 } },
+  { nr: 2, name: 'Anwenden', zeichen: '🌿', mix: { auswahl: 4, wahrfalsch: 2, luecke: 1, freitext: 1 } },
+  { nr: 3, name: 'Meistern', zeichen: '🌳', mix: { auswahl: 5, wahrfalsch: 2, luecke: 1, freitext: 2 } }
+];
+function levelId(fachId, kap, lvl) { return fachId + '-' + kap + '-' + lvl; }
+// Alle Level eines Fachs in Pfad-Reihenfolge, mit Stand und ob freigeschaltet
+function stufenVon(fachId, fortschritt) {
+  const fs = fortschritt || lesen(QUIZ_SPEICHER.fortschritt, {});
+  const liste = [];
+  (daten[fachId] ? daten[fachId].kapitel : []).forEach((k) => {
+    LEVEL.forEach((L) => {
+      const f = fs[levelId(fachId, k.nr, L.nr)];
+      const offen = L.nr === 1 || !!fs[levelId(fachId, k.nr, L.nr - 1)]; // erst Level davor schaffen
+      liste.push({ kap: k.nr, kapitel: k, level: L.nr, L, f, frei: offen });
+    });
+  });
+  return liste;
+}
+// Alter Stand (ein Level pro Kapitel, Schlüssel 'bwl-5') zählt als Level 1
+function fortschrittUmziehen() {
+  const fs = lesen(QUIZ_SPEICHER.fortschritt, {});
+  let geaendert = false;
+  Object.keys(fs).forEach((k) => {
+    if (/^[a-z]+-\d+$/.test(k)) {
+      if (!fs[k + '-1']) fs[k + '-1'] = fs[k];
+      delete fs[k];
+      geaendert = true;
+    }
+  });
+  if (geaendert) schreiben(QUIZ_SPEICHER.fortschritt, fs);
+}
 const WIEDERHOLUNG_ANZAHL = 8;
 const ABSTAND = [0, 1, 2, 4, 7, 14]; // Tage bis zur nächsten Wiederholung je Kästchen
 const ZIELE = [10, 20, 30, 50];
@@ -228,17 +260,18 @@ function zeigeQuizBereich() {
         '<b class="fach-name">' + esc(fach.name) + '</b>' +
         '<span class="fach-bald">Bald verfügbar</span>' + countdown + '</button>';
     }
-    const sterne = d.kapitel.reduce((s, k) => s + (fortschritt[fach.id + '-' + k.nr] ? fortschritt[fach.id + '-' + k.nr].sterne : 0), 0);
+    const stufen = stufenVon(fach.id, fortschritt);
+    const sterne = stufen.reduce((s, x) => s + (x.f ? x.f.sterne : 0), 0);
     const st = staerkeVon(fragenVon(fach.id));
     const faellig = faelligeFragen(fach.id).length;
-    const fertig = d.kapitel.filter((k) => fortschritt[fach.id + '-' + k.nr]).length;
+    const fertig = stufen.filter((x) => x.f).length;
     return '<button type="button" class="fach-karte ' + fachFarbe(fach) + '" data-fach="' + fach.id + '" ' +
-      'aria-label="' + esc(fach.name) + ': ' + fertig + ' von ' + d.kapitel.length + ' Lektionen, ' + sterne + ' Sterne, ' + st + ' Prozent sicher' +
+      'aria-label="' + esc(fach.name) + ': ' + fertig + ' von ' + stufen.length + ' Level, ' + sterne + ' Sterne, ' + st + ' Prozent sicher' +
       (faellig ? ', ' + faellig + ' Fragen fällig' : '') + '">' +
       (faellig ? '<span class="zahl-blase fach-faellig" aria-hidden="true">' + faellig + '</span>' : '') +
       '<span class="fach-emoji" aria-hidden="true">' + fach.emoji + '</span>' +
       '<b class="fach-name">' + esc(fach.name) + '</b>' +
-      '<span class="fach-werte" aria-hidden="true"><span class="gelb">★ ' + sterne + '/' + d.kapitel.length * 3 + '</span> · ' + fertig + '/' + d.kapitel.length + ' Lektionen</span>' +
+      '<span class="fach-werte" aria-hidden="true"><span class="gelb">★ ' + sterne + '/' + stufen.length * 3 + '</span> · ' + fertig + '/' + stufen.length + ' Level</span>' +
       '<span class="staerke" aria-hidden="true"><span style="width:' + st + '%"></span></span>' +
       '<span class="staerke-zahl" aria-hidden="true">' + st + ' % sicher</span>' +
       (typeof ampelKurz === 'function' ? ampelKurz(fach) : '') + countdown + '</button>';
@@ -277,12 +310,13 @@ function zeigeFachSeite() {
   const kurz = kurzKap(fach.id);
   $('#fachSeite').className = 'fach-seite ' + fachFarbe(fach);
   $('#fachTitel').textContent = fach.emoji + ' ' + fach.name;
-  const fertig = d.kapitel.filter((k) => fortschritt[fach.id + '-' + k.nr]).length;
-  const sterne = d.kapitel.reduce((s, k) => s + (fortschritt[fach.id + '-' + k.nr] ? fortschritt[fach.id + '-' + k.nr].sterne : 0), 0);
+  const stufen = stufenVon(fach.id, fortschritt);
+  const fertig = stufen.filter((x) => x.f).length;
+  const sterne = stufen.reduce((s, x) => s + (x.f ? x.f.sterne : 0), 0);
   const st = staerkeVon(fragenVon(fach.id));
   $('#fachZahlen').innerHTML =
-    '<div><b>' + fertig + '/' + d.kapitel.length + '</b><span>Lektionen</span></div>' +
-    '<div><b class="gelb">★ ' + sterne + '</b><span>von ' + d.kapitel.length * 3 + ' Sternen</span></div>' +
+    '<div><b>' + fertig + '/' + stufen.length + '</b><span>Level</span></div>' +
+    '<div><b class="gelb">★ ' + sterne + '</b><span>von ' + stufen.length * 3 + ' Sternen</span></div>' +
     '<div><b>' + st + ' %</b><span>sicher</span></div>';
   zeigeWiederholen($('#fachWiederholen'), $('#fachWiederholenText'), fach.id);
   if (typeof klausurCheckHtml === 'function') $('#klausurCheck').innerHTML = klausurCheckHtml(fach);
@@ -295,24 +329,29 @@ function zeigeFachSeite() {
   $('#pfad').hidden = fachReiter !== 'pfad';
   $('#fachZettel').hidden = fachReiter !== 'zettel';
 
-  // Lernpfad
-  const naechstes = d.kapitel.find((k) => !fortschritt[fach.id + '-' + k.nr]);
-  $('#pfad').innerHTML = d.kapitel.map((k, i) => {
-    const f = fortschritt[fach.id + '-' + k.nr];
-    const sterneK = f ? f.sterne : 0;
-    const stK = staerke(k);
-    const istNaechstes = naechstes && naechstes.nr === k.nr;
+  // Lernpfad: pro Kapitel eine Überschrift und 3 Level
+  const naechstes = stufen.find((x) => !x.f && x.frei);
+  let html = '';
+  stufen.forEach((x, i) => {
+    if (x.level === 1) {
+      const stK = staerke(x.kapitel);
+      const kSterne = stufen.filter((y) => y.kap === x.kap).reduce((s2, y) => s2 + (y.f ? y.f.sterne : 0), 0);
+      html += '<li class="pfad-kapitel"><span class="pk-titel"><b>' + kurz + ' ' + x.kap + '</b> · ' + esc(x.kapitel.titel) + '</span>' +
+        '<span class="pk-werte"><span class="gelb">★ ' + kSterne + '/9</span>' + (stK > 0 ? ' · ' + stK + ' % sicher' : '') + '</span></li>';
+    }
+    const sterneL = x.f ? x.f.sterne : 0;
+    const istNaechstes = naechstes && naechstes === x;
     const versatz = [0, 1, 2, 1, 0, -1, -2, -1][i % 8];
-    return '<li class="pfad-punkt" style="--versatz:' + versatz + '">' +
+    const klasse = 'pfad-knopf' + (x.f ? ' fertig' : '') + (istNaechstes ? ' naechstes' : '') + (!x.frei ? ' gesperrt' : '');
+    html += '<li class="pfad-punkt" style="--versatz:' + versatz + '">' +
       (istNaechstes ? '<span class="pfad-start">START</span>' : '') +
-      '<button type="button" class="pfad-knopf' + (f ? ' fertig' : '') + (istNaechstes ? ' naechstes' : '') + '" data-nr="' + k.nr + '" ' +
-      'aria-label="' + kurz + ' ' + k.nr + ': ' + esc(k.titel) + (f ? ', ' + sterneK + ' von 3 Sternen' : '') + ', Stärke ' + stK + ' Prozent">' +
-      (f ? (sterneK === 3 ? '👑' : '✓') : k.nr) + '</button>' +
-      '<span class="pfad-sterne" aria-hidden="true">' + '★'.repeat(sterneK) + '<span class="leer">' + '★'.repeat(3 - sterneK) + '</span></span>' +
-      '<span class="pfad-titel">' + kurz + ' ' + k.nr + ' · ' + esc(k.titel) + '</span>' +
-      (stK > 0 ? '<span class="staerke" aria-hidden="true"><span style="width:' + stK + '%"></span></span><span class="staerke-zahl">' + stK + ' % sicher</span>' : '') +
-      '</li>';
-  }).join('');
+      '<button type="button" class="' + klasse + '" data-nr="' + x.kap + '" data-level="' + x.level + '" ' +
+      'aria-label="' + kurz + ' ' + x.kap + ', Level ' + x.level + ' ' + x.L.name + (x.f ? ', ' + sterneL + ' von 3 Sternen' : '') + (!x.frei ? ', gesperrt' : '') + '">' +
+      (x.f ? (sterneL === 3 ? '👑' : '✓') : x.frei ? x.L.zeichen : '🔒') + '</button>' +
+      '<span class="pfad-sterne" aria-hidden="true">' + '★'.repeat(sterneL) + '<span class="leer">' + '★'.repeat(3 - sterneL) + '</span></span>' +
+      '<span class="pfad-titel">Level ' + x.level + ' · ' + x.L.name + '</span></li>';
+  });
+  $('#pfad').innerHTML = html;
 
   // Lernzettel (aus app.js: notizen)
   const zettel = (typeof notizen !== 'undefined' ? notizen : []).filter((n) => n.id.startsWith(fach.id + '-'));
@@ -323,18 +362,21 @@ function zeigeFachSeite() {
 }
 
 /* ---------- Lektion zusammenstellen ---------- */
-function lektionStarten(fachId, nr) {
+function lektionStarten(fachId, nr, lvl) {
   const kapitel = daten[fachId] && daten[fachId].kapitel.find((k) => k.nr === nr);
   if (!kapitel) return;
+  const L = LEVEL.find((x) => x.nr === (lvl || 1)) || LEVEL[0];
+  const stufe = stufenVon(fachId).find((x) => x.kap === nr && x.level === L.nr);
+  if (stufe && !stufe.frei) { toast('🔒 Schaff erst Level ' + (L.nr - 1) + ' in diesem Kapitel'); return; }
   const g = gedaechtnis();
   const kasten = (f) => (g[f.id] ? g[f.id].kasten : -1); // neue Fragen zuerst, dann die schwachen
   const auswahl = [];
-  Object.entries(LEKTION_MIX).forEach(([typ, anzahl]) => {
+  Object.entries(L.mix).forEach(([typ, anzahl]) => {
     const passend = mischen(kapitel.fragen.filter((f) => f.typ === typ)).sort((a, b) => kasten(a) - kasten(b));
     auswahl.push(...passend.slice(0, anzahl));
   });
   const liste = mischen(auswahl.filter((f) => f.typ !== 'freitext')).concat(auswahl.filter((f) => f.typ === 'freitext'));
-  lektionOeffnen({ art: 'kapitel', fach: fachId, kapitel, liste });
+  lektionOeffnen({ art: 'kapitel', fach: fachId, kapitel, level: L.nr, liste });
 }
 function wiederholungStarten(fachId) {
   const faellig = faelligeFragen(fachId).slice(0, WIEDERHOLUNG_ANZAHL);
@@ -577,13 +619,15 @@ function lektionFertig() {
   const zielGeschafft = xpGutschreiben(lektion.xp);
   const istKapitel = lektion.art === 'kapitel';
   if (istKapitel) {
-    const id = lektion.fach + '-' + lektion.kapitel.nr;
+    const id = levelId(lektion.fach, lektion.kapitel.nr, lektion.level);
     const fortschritt = lesen(QUIZ_SPEICHER.fortschritt, {});
     const alt = fortschritt[id];
     fortschritt[id] = { sterne: Math.max(sterne, alt ? alt.sterne : 0), beste: Math.max(quote, alt ? alt.beste : 0) };
     schreiben(QUIZ_SPEICHER.fortschritt, fortschritt);
   }
-  verlaufMerken({ fach: istKapitel ? lektion.fach : null, kap: istKapitel ? lektion.kapitel.nr : null, art: lektion.art });
+  verlaufMerken({ fach: istKapitel ? lektion.fach : null, kap: istKapitel ? lektion.kapitel.nr : null, level: istKapitel ? lektion.level : null, art: lektion.art });
+  const L = istKapitel ? LEVEL.find((x) => x.nr === lektion.level) : null;
+  const naechstesLevel = istKapitel && lektion.level < LEVEL.length ? lektion.level + 1 : null;
   const ziel = tagesziel();
   const xpTag = xpHeute();
 
@@ -596,7 +640,7 @@ function lektionFertig() {
     '<div class="lektion-ende">' +
     euleHtml(sterne === 3 ? 'jubel' : sterne === 2 ? 'freude' : 'mutig', true) +
     '<h2>' + (istKapitel ? (sterne === 3 ? 'Perfekt! Lektion geschafft!' : sterne === 2 ? 'Lektion geschafft!' : 'Geschafft! Kopf hoch 💪') : 'Wiederholung geschafft!') + '</h2>' +
-    '<p class="leise">' + (istKapitel ? esc(fachInfo(lektion.fach).name) + ' · ' + kurzKap(lektion.fach) + ' ' + lektion.kapitel.nr + ' · ' + esc(lektion.kapitel.titel) : 'Fragen aus mehreren Kapiteln und Fächern') + '</p>' +
+    '<p class="leise">' + (istKapitel ? esc(fachInfo(lektion.fach).name) + ' · ' + kurzKap(lektion.fach) + ' ' + lektion.kapitel.nr + ' · ' + esc(lektion.kapitel.titel) + '<br>' + L.zeichen + ' Level ' + L.nr + ' · ' + L.name : 'Fragen aus mehreren Kapiteln und Fächern') + '</p>' +
     (istKapitel ? '<div class="ende-sterne" aria-label="' + sterne + ' von 3 Sternen">' + '★'.repeat(sterne) + '<span class="leer">' + '★'.repeat(3 - sterne) + '</span></div>' : '') +
     '<div class="ende-zahlen">' +
     '<div><b>+' + lektion.xp + '</b><span>XP</span></div>' +
@@ -607,10 +651,13 @@ function lektionFertig() {
     '<p>' + (zielGeschafft ? '🎉 Tagesziel geschafft! Deine Serie wächst 🔥'
       : xpTag >= ziel ? '✅ Tagesziel schon erreicht. Extra-Runde!'
         : 'Tagesziel: ' + xpTag + ' / ' + ziel + ' XP. Noch ' + (ziel - xpTag) + ' XP!') + '</p></div>' +
+    (naechstesLevel ? '<button type="button" class="knopf-gruen" id="weiterLevelKnopf">▶ Weiter zu Level ' + naechstesLevel + ' · ' + LEVEL[naechstesLevel - 1].name + '</button>' : '') +
     (istKapitel ? '<button type="button" class="knopf-umriss" id="nochmalKnopf">🔁 Nochmal üben</button>' : '') +
     '</div>';
   const nk = $('#nochmalKnopf');
-  if (nk) nk.addEventListener('click', () => lektionStarten(lektion.fach, lektion.kapitel.nr));
+  if (nk) nk.addEventListener('click', () => lektionStarten(lektion.fach, lektion.kapitel.nr, lektion.level));
+  const wl = $('#weiterLevelKnopf');
+  if (wl) wl.addEventListener('click', () => lektionStarten(lektion.fach, lektion.kapitel.nr, naechstesLevel));
   lektion.vorbei = true;
   if (typeof eulenFreude === 'function') eulenFreude();
 }
@@ -699,6 +746,7 @@ async function quizStart() {
       console.warn('Quiz nicht geladen: ' + fach.id, e);
     }
   }));
+  fortschrittUmziehen();
   alleFragen = [];
   FAECHER.forEach((fach) => {
     if (!daten[fach.id]) return;
@@ -734,7 +782,7 @@ async function quizStart() {
   });
   $('#pfad').addEventListener('click', (e) => {
     const k = e.target.closest('.pfad-knopf');
-    if (k) lektionStarten(offenesFach, Number(k.dataset.nr));
+    if (k) lektionStarten(offenesFach, Number(k.dataset.nr), Number(k.dataset.level));
   });
   $('#wiederholenKnopf').addEventListener('click', () => wiederholungStarten(null));
   $('#zielKnopf').addEventListener('click', () => {
