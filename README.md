@@ -85,6 +85,10 @@ Der Lernpfad ist eine kleine Karte bei Nacht. Der Weg führt pro Kapitel durch e
 
 Nach jeder Antwort steht die Erklärung als „💡 Warum?“. Auch in der Auswertung der Probeklausur steht sie bei falschen Antworten. Mit „🚩 Frage melden“ wählt man einen Grund (Antwort stimmt nicht, unklar, Tippfehler, anderes) und schreibt optional einen Kommentar. Die gemeldeten Fragen stehen unter „Lernen“ und lassen sich als Text teilen. So kann Claude sie gezielt korrigieren.
 
+## Präsentations-Modus mit Arthurs Tutorial (`praesentation.js`)
+
+Im Demo-Menü: **🎬 Präsentations-Modus starten**. Die App sichert den echten Stand (alle `nachteule.*`-Einträge), stellt das Datum auf den 11.12.2026 und lädt einen Beispiel-Stand: BWL Kapitel 1–7 geschafft, Serie 9 🔥, Probeklausur 2,3, Schrank halb aufgeräumt. Dann erklärt Arthur die App in 14 Schritten. Ein Lichtkegel zeigt auf den jeweiligen Bereich, und die Fachseite mit Waldkarte öffnet sich von selbst. Das Tutorial läuft automatisch (Lesezeit nach Textlänge), lässt sich pausieren, vor- und zurückspulen und auch mit Pfeiltasten bzw. Presenter steuern. **⏹ Präsentation beenden** stellt den echten Stand wieder her.
+
 ## Fragen-Runde 2
 
 `werkzeuge/fragen_runde2.py` hat pro BWL-Kapitel 9 und pro Finance-Lecture 11 Fragen ergänzt (BWL 241, Finance 198 Fragen). `quiz_bauen.py` mischt die Antwortreihenfolge fest pro Frage.

@@ -127,3 +127,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > 2. schonmal und einen trophäen schrank der gerade noch voll mit spinnennetzen ist und verstaubt wenn mehr pokale rein kommen, wird er immer aufgeräumter
 
 **Ergebnis:** Erklärungen deutlicher („💡 Warum?“, auch in der Probeklausur), „🚩 Frage melden“ mit teilbarer Liste, Trophäenschrank mit 12 Pokalen, der vom verstaubten Spinnennetz-Schrank zum glänzenden Schrank wird. App-Version 15.
+
+## Prompt 15 – Präsentations-Modus mit Arthur-Tutorial
+
+> finde einen begrüßungsbildschirm eigentlich ne gute idee vllt integriert in den knopf präsentationsmodus wenn man ihn drückt, dann zeigt arthur ein tutorial wie die app zu bedienen ist dieses tutorial könnte ich dann abspielen um die app sich selbst erklären zu lassen und dann zeig ich die demo wenn der stand leicht fortgeschritten ist
+
+**Ergebnis:** Knopf „Präsentations-Modus“: echten Stand sichern, Beispiel-Stand laden, Arthur erklärt die App in 14 Schritten mit Lichtkegel (automatisch abspielbar, Presenter-Steuerung), danach Live-Demo. „Präsentation beenden“ holt den echten Stand zurück. App-Version 16.

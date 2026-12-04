@@ -41,10 +41,16 @@
       <input type="date" id="simDatum">
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
+    <div class="praes-knoepfe">
+      <button type="button" id="praesStart" class="knopf-gelb">🎬 Präsentations-Modus starten</button>
+      <button type="button" id="praesNochmal" class="knopf-gelb" hidden>▶ Arthurs Tutorial abspielen</button>
+      <button type="button" id="praesEnde" class="knopf-umriss" hidden>⏹ Präsentation beenden (echten Stand zurück)</button>
+      <p class="leise klein">Sichert deinen Stand, lädt einen Beispiel-Stand und Arthur erklärt die App. Steuerung auch mit Pfeiltasten/Presenter.</p>
+    </div>
     <button type="button" id="beispielVerlauf" class="text-knopf">📅 Beispiel-Lernverlauf einfüllen (für die Präsi)</button>
     <button type="button" id="schrankVorschau" class="text-knopf">🏆 Trophäenschrank durchschalten (Vorschau)</button>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 15 · Trophäenschrank & Frage melden</p>
+    <p class="leise klein">App-Version 16 · Präsentations-Modus mit Arthur</p>
   </section>
 
   <main id="inhalt">
@@ -266,5 +272,6 @@
   <script src="fortschritt.js"></script>
   <script src="wald.js"></script>
   <script src="schrank.js"></script>
+  <script src="praesentation.js"></script>
 </body>
 </html>
