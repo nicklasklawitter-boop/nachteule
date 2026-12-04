@@ -77,6 +77,14 @@ Der Lernpfad ist eine kleine Karte bei Nacht. Der Weg führt pro Kapitel durch e
 - **Arthur** (die Eule) steht neben dem nächsten offenen Level und sagt etwas. Nach einer Lektion läuft er auf dem Weg weiter. Antippen: Arthur hüpft und sagt einen Spruch.
 - **Schatzkiste** am Ende: zu (🔒, „noch X Level“), mit allen Leveln öffnet sie sich, und ein Pokal steigt heraus. Im Demo-Modus (Datum-Simulation an) zeigt ein Tippen auf die Kiste die Öffnung als Vorschau.
 
+## Trophäenschrank (`schrank.js`)
+
+12 Pokale auf 3 Regalen: erste Schritte (erste Lektion, 100 XP, Serien, Tagesziel), Können (Kapitel gemeistert, 3 Sterne, sichere Fragen) und große Pokale (Probeklausuren, Schatz pro Fach). Am Anfang ist der Schrank grau, staubig und voller Spinnweben. Mit jedem Pokal wird er sauberer, die Netze verschwinden und die Spinne zieht aus. Mit allen Pokalen glänzt er. Gewonnene Pokale bleiben gespeichert (`nachteule.trophaeen`). Im Demo-Menü kann man den Schrank in 5 Stufen durchschalten.
+
+## Frage melden & Erklärungen
+
+Nach jeder Antwort steht die Erklärung als „💡 Warum?“. Auch in der Auswertung der Probeklausur steht sie bei falschen Antworten. Mit „🚩 Frage melden“ wählt man einen Grund (Antwort stimmt nicht, unklar, Tippfehler, anderes) und schreibt optional einen Kommentar. Die gemeldeten Fragen stehen unter „Lernen“ und lassen sich als Text teilen. So kann Claude sie gezielt korrigieren.
+
 ## Fragen-Runde 2
 
 `werkzeuge/fragen_runde2.py` hat pro BWL-Kapitel 9 und pro Finance-Lecture 11 Fragen ergänzt (BWL 241, Finance 198 Fragen). `quiz_bauen.py` mischt die Antwortreihenfolge fest pro Frage.

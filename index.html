@@ -42,8 +42,9 @@
       <button type="button" id="simVor" class="rund" aria-label="Einen Tag vor">›</button>
     </div>
     <button type="button" id="beispielVerlauf" class="text-knopf">📅 Beispiel-Lernverlauf einfüllen (für die Präsi)</button>
+    <button type="button" id="schrankVorschau" class="text-knopf">🏆 Trophäenschrank durchschalten (Vorschau)</button>
     <button type="button" id="zuruecksetzen" class="text-knopf">Fortschritt zurücksetzen</button>
-    <p class="leise klein">App-Version 14 · Waldkarte mit Arthur</p>
+    <p class="leise klein">App-Version 15 · Trophäenschrank & Frage melden</p>
   </section>
 
   <main id="inhalt">
@@ -131,6 +132,26 @@
 
       <h3 class="unter-titel">Deine Fächer</h3>
       <div class="faecher" id="faecher"></div>
+
+      <div class="karte meldungen" id="meldungen" hidden>
+        <span class="klein" id="meldungenText"></span>
+        <div class="meldungen-knoepfe">
+          <button type="button" class="knopf-umriss klein-knopf" id="meldungenTeilen">Teilen</button>
+          <button type="button" class="text-knopf" id="meldungenLeeren">Leeren</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trophäenschrank: verstaubt, wird mit jedem Pokal sauberer -->
+    <section class="schrank-bereich" id="schrankBereich" hidden>
+      <h2 class="abschnitt">🏆 Dein Trophäenschrank</h2>
+      <div class="karte schrank-karte">
+        <div class="schrank" id="schrank"></div>
+        <div class="schrank-fuss">
+          <span class="klein" id="schrankText"></span>
+          <span class="schrank-leiste"><span id="schrankBalken"></span></span>
+        </div>
+      </div>
     </section>
 
     <!-- Lern-Kalender: Wärmebild der letzten 12 Wochen -->
@@ -244,5 +265,6 @@
   <script src="quiz.js"></script>
   <script src="fortschritt.js"></script>
   <script src="wald.js"></script>
+  <script src="schrank.js"></script>
 </body>
 </html>

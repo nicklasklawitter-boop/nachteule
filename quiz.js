@@ -16,7 +16,8 @@ const QUIZ_SPEICHER = {
   ziel: 'nachteule.tagesziel',          // XP pro Tag
   gedaechtnis: 'nachteule.gedaechtnis', // { frageId: { kasten, faellig, richtig, falsch } }
   verlauf: 'nachteule.verlauf',         // [{ datum, fach, kap, art }] – fürs Lern-Tempo (Klausur-Ampel)
-  pruefungen: 'nachteule.pruefungen'    // { fachId: { note, prozent, datum } } – beste Probeklausur
+  pruefungen: 'nachteule.pruefungen',   // { fachId: { note, prozent, datum } } – beste Probeklausur
+  meldungen: 'nachteule.meldungen'      // [{ id, fach, kap, frage, grund, text, datum }] – gemeldete Fragen
 };
 const PRUEFUNG = { fragen: 20, minuten: 15 };
 const TROST = ['Kein Ding, das kommt nochmal 💪', 'Fast! Merk dir die Lösung 🦉', 'Fehler gehören dazu, gleich sitzt es!', 'Hm, knapp daneben. Weiter geht’s!'];
@@ -279,6 +280,8 @@ function zeigeQuizBereich() {
 
   if (offenesFach) zeigeFachSeite();
   if (typeof zeigeKalender === 'function') zeigeKalender();
+  if (typeof zeigeSchrank === 'function') zeigeSchrank();
+  zeigeMeldungen();
 }
 
 /* ---------- Fach-Seite: Lernpfad + Lernzettel ---------- */
@@ -527,7 +530,7 @@ function pruefen() {
     if (f.typ === 'wahrfalsch') loesung = 'Die Aussage ist <b>' + (f.richtig ? 'wahr' : 'falsch') + '</b>.<br>';
     if (f.typ === 'luecke') loesung = 'Richtig ist: <b>' + esc(f.antworten[0]) + '</b><br>';
   }
-  ergebnisZeigen(richtig, loesung + esc(f.erklaerung || ''));
+  ergebnisZeigen(richtig, loesung + (f.erklaerung ? '<span class="warum"><b>💡 Warum?</b> ' + esc(f.erklaerung) + '</span>' : ''));
 }
 
 function freitextAuswerten(f) {
@@ -579,7 +582,9 @@ function ergebnisZeigen(richtig, text, freitext) {
     '<div class="rm-kopf">' + euleHtml(stimmung) + '<p class="rm-titel">' + titel + '</p></div>' +
     (freitext && richtig ? '' : '<p class="rm-text">' + text + '</p>') + wann +
     (!richtig && typeof leserOeffnen === 'function' && typeof notizMitId === 'function' && notizMitId(notiz)
-      ? '<button type="button" class="text-knopf" id="nachlesen">📖 In den Notizen nachlesen</button>' : '');
+      ? '<button type="button" class="text-knopf" id="nachlesen">📖 In den Notizen nachlesen</button>' : '') +
+    '<div class="melden" id="melden"><button type="button" class="text-knopf melden-knopf" id="meldenKnopf">🚩 Frage melden</button></div>';
+  meldenVerbinden(f);
   const nl = $('#nachlesen');
   if (nl) nl.addEventListener('click', () => leserOeffnen([notiz]));
   $('#lektionPruefen').textContent = 'Weiter';
@@ -591,6 +596,64 @@ function weiter() {
   lektion.pos++;
   if (lektion.pos < lektion.liste.length) zeigeFrage();
   else lektionFertig();
+}
+
+/* ---------- Frage melden ---------- */
+const MELDE_GRUENDE = ['Antwort stimmt nicht', 'Frage ist unklar', 'Tippfehler', 'Etwas anderes'];
+function meldenVerbinden(f) {
+  const knopf = $('#meldenKnopf');
+  if (!knopf) return;
+  if (lesen(QUIZ_SPEICHER.meldungen, []).some((m) => m.id === f.id)) {
+    $('#melden').innerHTML = '<span class="klein leise">🚩 Schon gemeldet</span>';
+    return;
+  }
+  knopf.addEventListener('click', () => {
+    let grund = null;
+    $('#melden').innerHTML =
+      '<div class="melden-form"><p class="klein"><b>Was stimmt nicht?</b></p><div class="melden-gruende">' +
+      MELDE_GRUENDE.map((g) => '<button type="button" class="chip" data-grund="' + esc(g) + '">' + esc(g) + '</button>').join('') + '</div>' +
+      '<textarea id="meldenText" rows="2" placeholder="Optional: was genau? (z. B. die richtige Antwort)"></textarea>' +
+      '<div class="selbst-reihe"><button type="button" class="knopf-umriss" id="meldenAbbruch">Abbrechen</button>' +
+      '<button type="button" class="knopf-gelb" id="meldenSenden" disabled>Melden</button></div></div>';
+    $('#melden').querySelectorAll('[data-grund]').forEach((c) => c.addEventListener('click', () => {
+      $('#melden').querySelectorAll('[data-grund]').forEach((x) => x.classList.remove('an'));
+      c.classList.add('an');
+      grund = c.dataset.grund;
+      $('#meldenSenden').disabled = false;
+    }));
+    $('#meldenAbbruch').addEventListener('click', () => {
+      $('#melden').innerHTML = '<button type="button" class="text-knopf melden-knopf" id="meldenKnopf">🚩 Frage melden</button>';
+      meldenVerbinden(f);
+    });
+    $('#meldenSenden').addEventListener('click', () => {
+      const liste = lesen(QUIZ_SPEICHER.meldungen, []);
+      liste.push({ id: f.id, fach: f.fach, kap: f.kap, frage: f.frage || f.aussage || f.satz, grund, text: $('#meldenText').value.trim(), datum: heute() });
+      schreiben(QUIZ_SPEICHER.meldungen, liste);
+      $('#melden').innerHTML = '<span class="klein">🚩 Danke, gemeldet! Die Liste findest du unter „Lernen“.</span>';
+    });
+    $('#lektionRueckmeldung').scrollTop = 9999;
+  });
+}
+function meldungenText() {
+  const liste = lesen(QUIZ_SPEICHER.meldungen, []);
+  return 'Nachteule – gemeldete Fragen (' + liste.length + ')\n\n' + liste.map((m, i) =>
+    (i + 1) + '. [' + m.id + '] ' + fachKurzName(fachInfo(m.fach)) + ' · ' + kurzKap(m.fach) + ' ' + m.kap + '\n' +
+    '   Frage: ' + m.frage + '\n   Problem: ' + m.grund + (m.text ? ' – ' + m.text : '')).join('\n\n');
+}
+function zeigeMeldungen() {
+  const box = $('#meldungen');
+  if (!box) return;
+  const n = lesen(QUIZ_SPEICHER.meldungen, []).length;
+  box.hidden = n === 0;
+  $('#meldungenText').textContent = n === 1 ? '🚩 1 gemeldete Frage' : '🚩 ' + n + ' gemeldete Fragen';
+}
+async function meldungenTeilen() {
+  const text = meldungenText();
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Gemeldete Fragen', text }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('📋 Liste kopiert. Schick sie Claude zum Korrigieren.'); }
+  catch (e) { prompt('Liste kopieren:', text); }
 }
 
 /* ---------- Ende der Lektion ---------- */
@@ -707,7 +770,8 @@ function pruefungFertig(zeitUm) {
     '<ul class="kap-auswertung" id="kapAuswertung">' + kapitelZeilen + '</ul>' +
     (falsch.length ? '<details class="falsch-liste"><summary>❌ ' + falsch.length + ' falsche Antworten ansehen</summary>' +
       falsch.map((a) => '<div class="falsch-eintrag"><p>' + esc(a.f.frage || a.f.aussage || a.f.satz.replace('___', '…')) + '</p>' +
-        '<p class="klein"><span class="rot">Du: ' + esc(antwortText(a.f, a.antwort)) + '</span> · <span class="gruen">Richtig: ' + esc(loesungText(a.f)) + '</span></p></div>').join('') +
+        '<p class="klein"><span class="rot">Du: ' + esc(antwortText(a.f, a.antwort)) + '</span> · <span class="gruen">Richtig: ' + esc(loesungText(a.f)) + '</span></p>' +
+        (a.f.erklaerung ? '<p class="klein leise">💡 ' + esc(a.f.erklaerung) + '</p>' : '') + '</div>').join('') +
       '</details>' : '') +
     '<p class="leise klein">' + (zielGeschafft ? '🎉 Tagesziel geschafft! ' : '') + 'Falsche Fragen kommen in deine Wiederholung.</p>' +
     '</div>';
@@ -775,6 +839,12 @@ async function quizStart() {
     toast('Neues Tagesziel: ' + neu + ' XP');
   });
   $('#lektionZu').addEventListener('click', lektionSchliessen);
+  $('#meldungenTeilen').addEventListener('click', meldungenTeilen);
+  $('#meldungenLeeren').addEventListener('click', () => {
+    if (!confirm('Liste der gemeldeten Fragen leeren? (Erst, wenn Claude sie korrigiert hat.)')) return;
+    schreiben(QUIZ_SPEICHER.meldungen, []);
+    zeigeMeldungen();
+  });
   $('#lektionPruefen').addEventListener('click', () => {
     if (lektion && lektion.vorbei) { lektionSchliessen(); toast('Gesamt: ' + lesen(QUIZ_SPEICHER.xp, 0) + ' XP 🦉'); return; }
     pruefen();

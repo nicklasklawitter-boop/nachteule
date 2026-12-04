@@ -121,3 +121,9 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > baue den pfad wie einen kleinen wald mit burgen seen flüssen bäumen dörfer berge etc also etwas spielersich aber minimalistisch und die nachteule läuft auf dem weg vllt nenne wir sie arthur oder so und am ende des pfades ist ein schatz oder sowas oder ne trophäe oder ne kiste die sich öffnet mit der trophäe drin
 
 **Ergebnis:** Lernpfad als Waldkarte bei Nacht mit einer Landschaft pro Kapitel, Eule Arthur läuft auf dem Weg mit, Schatzkiste mit Pokal am Ende. Dazu 187 neue Fragen (BWL 241, Finance 198), Antworten gemischt. App-Version 13.
+
+## Prompt 14 – Frage melden + Trophäenschrank
+
+> 2. schonmal und einen trophäen schrank der gerade noch voll mit spinnennetzen ist und verstaubt wenn mehr pokale rein kommen, wird er immer aufgeräumter
+
+**Ergebnis:** Erklärungen deutlicher („💡 Warum?“, auch in der Probeklausur), „🚩 Frage melden“ mit teilbarer Liste, Trophäenschrank mit 12 Pokalen, der vom verstaubten Spinnennetz-Schrank zum glänzenden Schrank wird. App-Version 15.
