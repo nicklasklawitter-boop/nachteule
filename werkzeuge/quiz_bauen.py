@@ -10,6 +10,7 @@ Danach Versionsnummer in sw.js und app.js hochzählen und hochladen.
 import hashlib
 import json
 import os
+import random
 import sys
 
 HIER = os.path.dirname(os.path.abspath(__file__))
@@ -41,6 +42,14 @@ def pruefen_und_ids(fragen, praefix):
         # Feste ID aus dem Fragetext: bleibt gleich, auch wenn sich die Reihenfolge ändert
         text = f.get("frage") or f.get("aussage") or f.get("satz")
         f["id"] = praefix + "-" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:8]
+    # Antwortreihenfolge mischen (fest pro Frage, damit die richtige Antwort nicht immer an derselben Stelle steht)
+    for f in fragen:
+        if f["typ"] == "auswahl":
+            reihen = list(range(len(f["optionen"])))
+            random.Random(f["id"]).shuffle(reihen)
+            richtig_text = f["optionen"][f["richtig"]]
+            f["optionen"] = [f["optionen"][i] for i in reihen]
+            f["richtig"] = f["optionen"].index(richtig_text)
     ids = [f["id"] for f in fragen]
     assert len(ids) == len(set(ids)), f"Doppelte Frage bei {praefix}"
     for typ, mindestens in {"auswahl": 4, "wahrfalsch": 2, "luecke": 1, "freitext": 1}.items():

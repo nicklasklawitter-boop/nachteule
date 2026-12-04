@@ -114,3 +114,10 @@ Werkzeug: Claude Code (Claude Desktop-App), Modell Claude Opus 5.5, Dezember 202
 > der lernpfad ist ja relativ schnell gechafft sollen wir pro kapitel in bwl vllt 3 level machen ? also insgesamt 30 level und 90 sterne zum verdienen ?
 
 **Ergebnis:** Pro Kapitel Level 1 Grundlagen (6 Fragen), Level 2 Anwenden (8), Level 3 Meistern (10). Schloss bis zum Level davor, Kapitel-Überschriften im Pfad, „Weiter zu Level …“-Knopf, Ampel und „Heute dran“ rechnen in Leveln. Gilt auch für Finance. App-Version 12.
+
+## Prompt 13 – Mehr Fragen + Waldkarte mit Arthur
+
+> Ja, mehr Fragen
+> baue den pfad wie einen kleinen wald mit burgen seen flüssen bäumen dörfer berge etc also etwas spielersich aber minimalistisch und die nachteule läuft auf dem weg vllt nenne wir sie arthur oder so und am ende des pfades ist ein schatz oder sowas oder ne trophäe oder ne kiste die sich öffnet mit der trophäe drin
+
+**Ergebnis:** Lernpfad als Waldkarte bei Nacht mit einer Landschaft pro Kapitel, Eule Arthur läuft auf dem Weg mit, Schatzkiste mit Pokal am Ende. Dazu 187 neue Fragen (BWL 241, Finance 198), Antworten gemischt. App-Version 13.

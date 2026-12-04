@@ -1,122 +1,2491 @@
 {
-  "_hinweis": "Finance-Fragen pro Lecture, geschrieben nach den Vorlesungsnotizen im Vault. Typen wie in bwl_quiz_extra.json, plus auswahl (optionen + richtig = Index ab 0). Nach Änderungen: python3 werkzeuge/quiz_bauen.py",
-  "1": [
-    {"typ": "auswahl", "frage": "Wie hoch ist das Mindestkapital einer Aktiengesellschaft (AG)?", "optionen": ["25.000 €", "50.000 €", "120.000 €", "Es gibt kein Mindestkapital"], "richtig": 1, "erklaerung": "AG 50.000 €, GmbH 25.000 €, SE 120.000 €. Einzelkaufmann, OHG und KG haben kein Mindestkapital."},
-    {"typ": "auswahl", "frage": "Wer ernennt und entlässt in der AG den Vorstand?", "optionen": ["Die Hauptversammlung", "Der Aufsichtsrat", "Der CEO", "Die Hausbank"], "richtig": 1, "erklaerung": "Die Hauptversammlung wählt den Aufsichtsrat. Der Aufsichtsrat ernennt, kontrolliert und entlässt den Vorstand und legt dessen Vergütung fest."},
-    {"typ": "auswahl", "frage": "Was passiert am Primärmarkt?", "optionen": ["Investoren handeln bestehende Aktien untereinander", "Neu ausgegebene Aktien werden verkauft (z. B. beim IPO)", "Nur Anleihen werden gehandelt", "Market Maker stellen Bid- und Ask-Kurse"], "richtig": 1, "erklaerung": "Primärmarkt = neue Aktien (IPO, SPO), meist über Investmentbanken. Der Sekundärmarkt (Börse) macht den Großteil aller Trades aus."},
-    {"typ": "auswahl", "frage": "Was misst der Bid-Ask-Spread?", "optionen": ["Die Dividendenrendite", "Die Illiquidität einer Aktie", "Den Börsenwert eines Unternehmens", "Das Ausfallrisiko einer Anleihe"], "richtig": 1, "erklaerung": "Je illiquider ein Asset, desto größer die Spanne zwischen An- und Verkaufskurs. Market Maker verdienen am Spread."},
-    {"typ": "auswahl", "frage": "Welcher Index ist preisgewichtet?", "optionen": ["DAX 40", "S&P 500", "Dow Jones Industrial Average", "MSCI World"], "richtig": 2, "erklaerung": "Der Dow Jones gewichtet nach Aktienkursen. DAX und S&P 500 sind kapitalisierungsgewichtet (nach Börsenwert)."},
-    {"typ": "auswahl", "frage": "Wodurch entsteht das Agency-Problem?", "optionen": ["Durch zu hohe Zinsen", "Durch die Trennung von Eigentum und Kontrolle (Informationsasymmetrie)", "Durch zu viele Aktionäre auf der Hauptversammlung", "Durch Arbitrage"], "richtig": 1, "erklaerung": "Manager können eigene Ziele verfolgen (hohes Gehalt, Empire Building, Perks) statt den Aktionärswert zu maximieren."},
-    {"typ": "wahrfalsch", "aussage": "Fremdkapitalgeber haben normalerweise Stimmrechte im Unternehmen.", "richtig": false, "erklaerung": "Nein, nur Eigenkapitalgeber (Ausnahme: Insolvenz). Fremdkapitalgeber bekommen dafür feste Zinsen und werden im Insolvenzfall vorrangig bedient."},
-    {"typ": "wahrfalsch", "aussage": "Ein Total-Return-Index (Performanceindex) berücksichtigt auch Dividenden.", "richtig": true, "erklaerung": "Dividenden werden rechnerisch reinvestiert. Ein Preisindex schaut nur auf die Kurse."},
-    {"typ": "wahrfalsch", "aussage": "Der Großteil aller Aktiengeschäfte läuft über den Primärmarkt.", "richtig": false, "erklaerung": "Umgekehrt: Der Primärmarkt ist nur ein winziger Bruchteil, fast alles läuft am Sekundärmarkt."},
-    {"typ": "luecke", "satz": "Bei Xetra-Auktionen wird der Preis so bestimmt, dass das höchste ___ umgesetzt wird.", "antworten": ["volumen", "handelsvolumen", "volume"], "erklaerung": "Principle of Highest Volume Transacted: Der Preis wird so gewählt, dass möglichst viel gehandelt wird."},
-    {"typ": "freitext", "frage": "Nenne die drei Hauptaufgaben eines Financial Managers.", "musterantwort": "1. Cash Management / Working Capital: kurzfristige Liquidität sichern. 2. Investitionsentscheidungen: Kosten und Nutzen von Projekten abwägen, Wert für die Aktionäre schaffen. 3. Finanzierungsentscheidungen: Geld über Eigenkapital (Aktien) oder Fremdkapital (Kredite, Anleihen) beschaffen.", "stichworte": [["liquidität", "cash", "working capital", "zahlungsfähig"], ["investition", "investment", "projekt"], ["finanzierung", "financing", "kapital beschaffen", "kredit", "aktie"]], "stichwort_namen": ["Liquidität / Cash", "Investitionen", "Finanzierung"]},
-    {"typ": "freitext", "frage": "Was ist das Agency-Problem und wie kann man es lösen?", "musterantwort": "Eigentümer (Aktionäre) und Manager sind getrennt, die Manager wissen mehr und verfolgen evtl. eigene Ziele (Gehalt, Empire Building). Lösungen: Anreizvergütung, die an den Aktionärswert gekoppelt ist, und Disziplinierung durch den Markt (Absetzung, feindliche Übernahme bei fallendem Kurs).", "stichworte": [["eigentümer", "aktionär", "shareholder"], ["manager", "management", "vorstand"], ["anreiz", "incentive", "vergütung", "bonus"], ["übernahme", "takeover", "absetz", "entlass"]], "stichwort_namen": ["Eigentümer", "Manager", "Anreize", "Übernahme / Absetzung"]}
-  ],
-  "2": [
-    {"typ": "auswahl", "frage": "Was ist Arbitrage?", "optionen": ["Eine riskante Spekulation auf steigende Kurse", "Preisunterschiede für dasselbe Gut ausnutzen, um ohne Risiko und ohne eigenes Kapital Gewinn zu machen", "Ein Kredit mit variablem Zins", "Die Abzinsung zukünftiger Zahlungen"], "richtig": 1, "erklaerung": "In funktionierenden Märkten gleichen Arbitrageure solche Preisunterschiede sofort aus."},
-    {"typ": "auswahl", "frage": "Der risikofreie Zins ist 5 %. Was ist eine sichere Zahlung von 105 € in einem Jahr heute wert?", "optionen": ["100,00 €", "105,00 €", "99,75 €", "110,25 €"], "richtig": 0, "erklaerung": "Barwert = 105 / 1,05 = 100 €."},
-    {"typ": "auswahl", "frage": "Welche Projekte nimmt man nach der NPV-Regel an?", "optionen": ["Alle mit NPV > 0", "Alle mit NPV < 0", "Nur das mit der kürzesten Laufzeit", "Alle mit positiven Einzahlungen"], "richtig": 0, "erklaerung": "NPV > 0 erhöht den Unternehmenswert und das Vermögen der Aktionäre direkt."},
-    {"typ": "auswahl", "frage": "Was folgt aus der No-Arbitrage-Bedingung für den Preis eines Pakets aus A und B?", "optionen": ["Preis(A + B) > Preis(A) + Preis(B)", "Preis(A + B) = Preis(A) + Preis(B)", "Preis(A + B) < Preis(A) + Preis(B)", "Der Preis ist zufällig"], "richtig": 1, "erklaerung": "Additivität: Sonst könnte man das Paket zerlegen oder zusammenbauen und risikofrei verdienen."},
-    {"typ": "auswahl", "frage": "Mit welchem Zins zinst man unsichere zukünftige Cashflows ab?", "optionen": ["Mit dem risikofreien Zins", "Mit dem risikofreien Zins plus Risikoprämie", "Mit 0 %", "Mit der Inflationsrate"], "richtig": 1, "erklaerung": "Investoren sind risikoavers und wollen für Unsicherheit entschädigt werden."},
-    {"typ": "wahrfalsch", "aussage": "Investoren sind im Regelfall risikoavers.", "richtig": true, "erklaerung": "Sie ziehen eine sichere Zahlung einer unsicheren mit gleichem Erwartungswert vor."},
-    {"typ": "wahrfalsch", "aussage": "Unsichere Cashflows darf man einfach mit dem risikofreien Zins abzinsen.", "richtig": false, "erklaerung": "Nein, man braucht einen höheren Zins: risikofrei + Risikoprämie."},
-    {"typ": "wahrfalsch", "aussage": "Nach dem Law of One Price haben gleichwertige Güter auf kompetitiven Märkten denselben Preis.", "richtig": true, "erklaerung": "Sonst gäbe es Arbitrage, die die Preise sofort angleicht."},
-    {"typ": "luecke", "satz": "Ein Euro heute ist mehr wert als ein Euro morgen, weil man ihn zum ___ Zins anlegen kann.", "antworten": ["risikofreien", "risikolosen", "risikofrei", "risikolos"], "erklaerung": "Zeitwert des Geldes: Heute angelegt, bringt der Euro Zinsen (r_f)."},
-    {"typ": "freitext", "frage": "Erkläre Arbitrage und das Law of One Price.", "musterantwort": "Arbitrage heißt, Preisunterschiede für dasselbe (oder ein gleichwertiges) Gut auszunutzen: billig kaufen, teuer verkaufen, ohne Risiko und ohne eigenes Kapital. Weil das in funktionierenden Märkten sofort passiert, verschwinden die Unterschiede. Daraus folgt das Law of One Price: Gleichwertige Güter haben auf kompetitiven Märkten denselben Preis.", "stichworte": [["preisunterschied", "unterschiedliche preise", "billig", "preisdifferenz"], ["risikofrei", "risikolos", "ohne risiko"], ["gleichen preis", "denselben preis", "selben preis", "einheitlich"]], "stichwort_namen": ["Preisunterschiede", "ohne Risiko", "derselbe Preis"]},
-    {"typ": "freitext", "frage": "Warum zinst man riskante Cashflows mit einem höheren Zins ab als sichere?", "musterantwort": "Investoren sind risikoavers. Für eine unsichere Zahlung zahlen sie heute weniger als für eine sichere mit gleichem Erwartungswert. Sie verlangen also eine Entschädigung für das Risiko, die Risikoprämie. Deshalb: Diskontsatz = risikofreier Zins + Risikoprämie.", "stichworte": [["risikoavers", "risikoscheu", "risiko"], ["prämie", "aufschlag"], ["entschädig", "kompens", "ausgleich", "weniger zahlen"]], "stichwort_namen": ["risikoavers", "Risikoprämie", "Entschädigung"]}
-  ],
-  "3": [
-    {"typ": "auswahl", "frage": "Was ist eine ewige Rente (Perpetuity) von 100 € pro Jahr bei r = 5 % heute wert?", "optionen": ["500 €", "1.000 €", "2.000 €", "105 €"], "richtig": 2, "erklaerung": "PV = C / r = 100 / 0,05 = 2.000 €."},
-    {"typ": "auswahl", "frage": "3 Jahre lang je 100 € am Jahresende, r = 10 %. Barwert?", "optionen": ["300,00 €", "248,69 €", "272,73 €", "331,00 €"], "richtig": 1, "erklaerung": "Annuität: 100 · (1/0,1) · (1 − 1/1,1³) ≈ 248,69 €. Oder einzeln: 90,91 + 82,64 + 75,13."},
-    {"typ": "auswahl", "frage": "1.000 € werden 2 Jahre zu 10 % angelegt (mit Zinseszins). Endwert?", "optionen": ["1.200 €", "1.210 €", "1.100 €", "1.020 €"], "richtig": 1, "erklaerung": "1.000 · 1,1² = 1.210 €. Die 10 € mehr als bei einfachem Zins sind der Zinseszins."},
-    {"typ": "auswahl", "frage": "Was ist der interne Zinsfuß (IRR)?", "optionen": ["Der Zins, zu dem die Bank Kredite vergibt", "Der Diskontsatz, bei dem der NPV genau 0 ist", "Die Inflationsrate", "Der höchste mögliche NPV"], "richtig": 1, "erklaerung": "0 = CF₀ + Σ CFₜ / (1 + IRR)ᵗ. Die IRR ist die durchschnittliche jährliche Rendite des Projekts."},
-    {"typ": "auswahl", "frage": "Was besagt Regel 1 der „Zeitreise“?", "optionen": ["Geld immer aufzinsen", "Beträge nur vergleichen oder addieren, wenn sie zum selben Zeitpunkt gehören", "Immer mit 10 % rechnen", "Auszahlungen ignorieren"], "richtig": 1, "erklaerung": "Regel 2: aufzinsen mit (1 + r)ⁿ. Regel 3: abzinsen durch (1 + r)ⁿ."},
-    {"typ": "wahrfalsch", "aussage": "Geldbeträge zu unterschiedlichen Zeitpunkten darf man direkt addieren.", "richtig": false, "erklaerung": "Erst alle auf denselben Zeitpunkt bringen (meist t = 0), dann addieren."},
-    {"typ": "wahrfalsch", "aussage": "Liegt die IRR über den Kapitalkosten, ist ein normales Projekt (erst zahlen, dann kassieren) vorteilhaft.", "richtig": true, "erklaerung": "Dann ist auch der NPV bei den Kapitalkosten positiv."},
-    {"typ": "wahrfalsch", "aussage": "Der Barwert einer ewigen Rente ist C · r.", "richtig": false, "erklaerung": "Er ist C / r. Bei Wachstum g: C₁ / (r − g)."},
-    {"typ": "luecke", "satz": "Einen zukünftigen Betrag durch (1 + r)ⁿ teilen, um seinen heutigen Wert zu bekommen, nennt man ___.", "antworten": ["abzinsung", "abzinsen", "diskontierung", "diskontieren", "discounting"], "erklaerung": "Abzinsen (Discounting) = Regel 3. Das Gegenteil ist Aufzinsen (Compounding)."},
-    {"typ": "freitext", "frage": "Erkläre die drei Regeln der „Zeitreise“ mit Geld.", "musterantwort": "1. Nur Beträge vergleichen oder addieren, die zum selben Zeitpunkt gehören. 2. In die Zukunft bringen = aufzinsen: mal (1 + r)ⁿ. 3. In die Gegenwart bringen = abzinsen: durch (1 + r)ⁿ teilen.", "stichworte": [["gleichen zeitpunkt", "selben zeitpunkt", "denselben zeitpunkt", "gleicher zeitpunkt", "gleiche zeit"], ["aufzins", "compound", "multiplizier", "mal (1"], ["abzins", "diskont", "dividier", "teilen", "geteilt"]], "stichwort_namen": ["gleicher Zeitpunkt", "aufzinsen", "abzinsen"]},
-    {"typ": "freitext", "frage": "Was ist der Unterschied zwischen einer Perpetuity und einer Annuity? Nenne die Barwert-Formeln.", "musterantwort": "Perpetuity (ewige Rente): gleiche Zahlung C ohne Ende, Barwert C / r (wachsend: C₁ / (r − g)). Annuity: gleiche Zahlung C nur über n Perioden, Barwert C · (1/r) · (1 − 1/(1 + r)ⁿ).", "stichworte": [["ewig", "ohne ende", "unendlich", "für immer"], ["c / r", "c/r"], ["n perioden", "endlich", "begrenzt", "n jahre", "bestimmte zeit"]], "stichwort_namen": ["ewig", "C / r", "endlich (n Perioden)"]}
-  ],
-  "4": [
-    {"typ": "auswahl", "frage": "APR 12 %, monatliche Verzinsung. Wie hoch ist der effektive Jahreszins (EAR)?", "optionen": ["12,00 %", "≈ 12,68 %", "≈ 12,36 %", "1,00 %"], "richtig": 1, "erklaerung": "1 + EAR = (1 + 0,12/12)¹² = 1,01¹² ≈ 1,1268 → EAR ≈ 12,68 %."},
-    {"typ": "auswahl", "frage": "Nominalzins 5 %, Inflation 2 %. Wie hoch ist der Realzins ungefähr?", "optionen": ["7 %", "≈ 3 % (genau 2,94 %)", "2,5 %", "10 %"], "richtig": 1, "erklaerung": "Fisher: 1 + real = 1,05 / 1,02 ≈ 1,0294. Näherung: 5 % − 2 % = 3 %."},
-    {"typ": "auswahl", "frage": "Was ist der Credit Spread?", "optionen": ["Die Differenz zwischen Bid und Ask", "Der Renditeaufschlag einer Unternehmensanleihe gegenüber einer risikofreien Staatsanleihe gleicher Laufzeit", "Die Inflationsrate", "Der Unterschied zwischen APR und EAR"], "richtig": 1, "erklaerung": "Er entschädigt für das Ausfallrisiko des Unternehmens."},
-    {"typ": "auswahl", "frage": "Wie berechnet man den EAR bei stetiger Verzinsung?", "optionen": ["EAR = APR / 12", "EAR = e^APR − 1", "EAR = APR²", "EAR = 1 / APR"], "richtig": 1, "erklaerung": "Unendlich häufige Verzinsung → Grenzwert e^APR − 1."},
-    {"typ": "auswahl", "frage": "Was bedeutet „Investment Grade“?", "optionen": ["Hohe Bonität, geringes Ausfallrisiko", "Sehr hohes Ausfallrisiko", "Eine Aktie mit hoher Dividende", "Eine Anleihe ohne Kupon"], "richtig": 0, "erklaerung": "Das Gegenteil ist Speculative Grade (Junk): höheres Risiko, höhere Rendite."},
-    {"typ": "wahrfalsch", "aussage": "Der APR enthält schon den Zinseszins innerhalb eines Jahres.", "richtig": false, "erklaerung": "Der APR ist der einfache Nominalzins. Den Zinseszins zeigt erst der EAR."},
-    {"typ": "wahrfalsch", "aussage": "Der Realzins kann negativ sein.", "richtig": true, "erklaerung": "Wenn die Inflation höher ist als der Nominalzins, verliert das Geld trotz Zinsen Kaufkraft."},
-    {"typ": "wahrfalsch", "aussage": "Bei gleichem APR gilt: Je häufiger verzinst wird, desto höher der EAR.", "richtig": true, "erklaerung": "Mehr Zinsperioden → mehr Zinseszins. Obergrenze: stetige Verzinsung."},
-    {"typ": "luecke", "satz": "Die Renditedifferenz zwischen Unternehmensanleihe und risikofreier Staatsanleihe heißt Credit ___.", "antworten": ["spread"], "erklaerung": "Credit Spread = Kreditrisikoaufschlag."},
-    {"typ": "freitext", "frage": "Erkläre den Unterschied zwischen APR und EAR und wie man umrechnet.", "musterantwort": "Der APR ist der angegebene Nominalzins pro Jahr, ohne Zinseszins innerhalb des Jahres. Der EAR ist der tatsächliche Jahreszins mit Zinseszins. Bei k Zinsperioden: 1 + EAR = (1 + APR/k)^k. Beispiel: 12 % monatlich → 12,68 %.", "stichworte": [["nominal", "einfach", "ohne zinseszins", "angegeben"], ["effektiv", "tatsächlich", "mit zinseszins", "zinseszins"], ["apr/k", "apr / k", "^k", "hoch k", "(1 +"]], "stichwort_namen": ["APR = nominal", "EAR = effektiv", "Formel (1 + APR/k)^k"]},
-    {"typ": "freitext", "frage": "Wie hängen Nominalzins, Realzins und Inflation zusammen?", "musterantwort": "Der Nominalzins ist der Zins in Euro. Der Realzins misst den Zuwachs an Kaufkraft. Fisher-Gleichung: 1 + Realzins = (1 + Nominalzins) / (1 + Inflation), ungefähr Realzins ≈ Nominalzins − Inflation. Ist die Inflation höher als der Nominalzins, ist der Realzins negativ.", "stichworte": [["inflation"], ["kaufkraft", "real"], ["minus", "−", "-", "abzüglich", "geteilt", "(1 +"]], "stichwort_namen": ["Inflation", "Kaufkraft / real", "Formel"]}
-  ],
-  "5": [
-    {"typ": "auswahl", "frage": "Der Kupon einer Anleihe ist kleiner als ihre Rendite (y). Wie notiert sie?", "optionen": ["Über pari (Premium)", "Zu pari (Par)", "Unter pari (Discount)", "Das lässt sich nicht sagen"], "richtig": 2, "erklaerung": "Kupon < y → Discount, Kupon = y → Par, Kupon > y → Premium."},
-    {"typ": "auswahl", "frage": "Die Marktzinsen steigen. Was passiert mit dem Preis bestehender Anleihen?", "optionen": ["Er steigt", "Er fällt", "Er bleibt gleich", "Er verdoppelt sich"], "richtig": 1, "erklaerung": "Preise und Zinsen laufen entgegengesetzt: Die festen Zahlungen werden mit höherem Zins abgezinst."},
-    {"typ": "auswahl", "frage": "Nullkuponanleihe, Nennwert 1.000 €, Laufzeit 2 Jahre, Rendite 5 %. Preis?", "optionen": ["≈ 907,03 €", "≈ 952,38 €", "900,00 €", "1.102,50 €"], "richtig": 0, "erklaerung": "P = 1.000 / 1,05² = 1.000 / 1,1025 ≈ 907,03 €."},
-    {"typ": "auswahl", "frage": "Welche Anleihe reagiert am stärksten auf Zinsänderungen?", "optionen": ["Eine mit 1 Jahr Laufzeit", "Eine mit 30 Jahren Laufzeit", "Alle gleich", "Die mit dem höchsten Kupon"], "richtig": 1, "erklaerung": "Längere Laufzeit → höheres Zinsänderungsrisiko (Duration)."},
-    {"typ": "auswahl", "frage": "Wofür dienen Staatsanleihen (z. B. Bundesanleihen) am Finanzmarkt?", "optionen": ["Als risikofreie Benchmark für r_f", "Als Beispiel für Junk Bonds", "Als Ersatz für Aktien", "Für Arbitrage zwischen Ländern"], "richtig": 0, "erklaerung": "In der eigenen Währung gelten sie meist als risikofrei. Ihre Rendite ist die Basis für den risikofreien Zins."},
-    {"typ": "wahrfalsch", "aussage": "Ist der Kupon gleich der Rendite, notiert die Anleihe zum Nennwert (pari).", "richtig": true, "erklaerung": "Kupon = y → Par."},
-    {"typ": "wahrfalsch", "aussage": "Kurz laufende Anleihen reagieren stärker auf Zinsänderungen als lang laufende.", "richtig": false, "erklaerung": "Umgekehrt: Lange Laufzeiten sind empfindlicher."},
-    {"typ": "wahrfalsch", "aussage": "Junk Bonds bieten eine höhere Verzinsung als Investment-Grade-Anleihen.", "richtig": true, "erklaerung": "Höheres Ausfallrisiko → höherer Credit Spread."},
-    {"typ": "luecke", "satz": "Der einheitliche Diskontsatz, der den Preis einer Anleihe mit ihren Zahlungen gleichsetzt, heißt Yield to ___.", "antworten": ["maturity"], "erklaerung": "YTM = Rendite bis zur Fälligkeit."},
-    {"typ": "freitext", "frage": "Warum fallen Anleihepreise, wenn die Zinsen steigen?", "musterantwort": "Der Preis einer Anleihe ist der Barwert ihrer festen Zahlungen (Kupons und Nennwert). Steigt der Zins, werden diese Zahlungen stärker abgezinst, der Barwert sinkt. Anders gesagt: Neue Anleihen bringen jetzt mehr Zinsen, also will niemand mehr den alten, niedrigen Kupon zum alten Preis kaufen.", "stichworte": [["barwert", "abzins", "diskont"], ["fest", "kupon"], ["neue anleihe", "höhere rendite", "mehr zinsen", "weniger attraktiv", "unattraktiv"]], "stichwort_namen": ["Barwert / abzinsen", "feste Kupons", "neue Anleihen besser"]},
-    {"typ": "freitext", "frage": "Erkläre Discount, Par und Premium bei Anleihen.", "musterantwort": "Discount: Kupon kleiner als die Rendite y, die Anleihe kostet weniger als den Nennwert (unter pari). Par: Kupon gleich y, Preis = Nennwert. Premium: Kupon größer als y, die Anleihe kostet mehr als den Nennwert (über pari).", "stichworte": [["unter", "discount", "diskont"], ["pari", "nennwert", "par"], ["über", "premium", "prämie"]], "stichwort_namen": ["unter pari", "zum Nennwert", "über pari"]}
-  ],
-  "6": [
-    {"typ": "auswahl", "frage": "Warum ist die Investment Opportunity Curve F(I) konkav?", "optionen": ["Weil die Zinsen steigen", "Weil die besten Projekte zuerst kommen und jeder weitere Euro weniger bringt", "Weil Projekte nicht teilbar sind", "Weil Steuern anfallen"], "richtig": 1, "erklaerung": "Projekte werden nach Rendite sortiert → abnehmender Grenzertrag."},
-    {"typ": "auswahl", "frage": "Windpark: I₁ = 150/100/50, I₂ = 200/120/−50, I₃ = 85/80/90 (stark/normal/schwach). Wer gewinnt nach Maximin?", "optionen": ["I₁", "I₂", "I₃", "Alle gleich"], "richtig": 2, "erklaerung": "Schlechteste Ergebnisse: 50, −50, 80. Das beste davon ist 80 → I₃ (Pessimist)."},
-    {"typ": "auswahl", "frage": "Gleiches Beispiel, Wahrscheinlichkeiten 10 % / 50 % / 40 %. Erwartungswert von I₁?", "optionen": ["85", "100", "84,5", "60"], "richtig": 0, "erklaerung": "0,1 · 150 + 0,5 · 100 + 0,4 · 50 = 15 + 50 + 20 = 85. Damit gewinnt I₁ nach Erwartungswert."},
-    {"typ": "auswahl", "frage": "Mehrere Projekte, die man kombinieren kann. Welche Entscheidung ist das?", "optionen": ["Durchführungsentscheidung", "Auswahlentscheidung", "Programmentscheidung", "Finanzierungsentscheidung"], "richtig": 2, "erklaerung": "Ein Projekt: ja/nein (Durchführung). Echte Alternativen: Auswahl. Kombinierbar: Programm."},
-    {"typ": "auswahl", "frage": "Was unterscheidet „Risiko“ von „Ambiguität“?", "optionen": ["Bei Risiko kennt man die Wahrscheinlichkeiten, bei Ambiguität nicht", "Bei Risiko weiß man, was eintritt", "Ambiguität gibt es nur bei Aktien", "Kein Unterschied"], "richtig": 0, "erklaerung": "Sicherheit: Zustand bekannt. Risiko: Wahrscheinlichkeiten bekannt. Ambiguität: Wahrscheinlichkeiten unbekannt."},
-    {"typ": "auswahl", "frage": "Was zeigt das St.-Petersburg-Paradox?", "optionen": ["Dass Arbitrage unmöglich ist", "Dass Menschen trotz unendlichem Erwartungswert nur wenig zahlen, deshalb braucht man den Erwartungsnutzen", "Dass Zinsen negativ sein können", "Dass Maximax immer gewinnt"], "richtig": 1, "erklaerung": "Bernoulli: Der Erwartungsnutzen berücksichtigt Risikoscheu."},
-    {"typ": "wahrfalsch", "aussage": "Bei nicht teilbaren Projekten ist das Sortieren nach Rendite immer optimal.", "richtig": false, "erklaerung": "Nein, im Wasserkraft-Beispiel bringt ein anderes Paket mehr (43,5 statt 43). Man muss alle Kombinationen im Budget vergleichen."},
-    {"typ": "wahrfalsch", "aussage": "Maximax ist die Regel des Optimisten.", "richtig": true, "erklaerung": "Er schaut nur auf die besten Ergebnisse (im Beispiel gewinnt I₂ mit 200)."},
-    {"typ": "wahrfalsch", "aussage": "Im perfekten Kapitalmarkt kann man zum selben Zins anlegen und leihen, ohne Mengengrenze.", "richtig": true, "erklaerung": "Dazu: rationale Akteure, niemand beeinflusst den Zins, keine Steuern und Transaktionskosten, gleiche Informationen."},
-    {"typ": "luecke", "satz": "Die Entscheidungsregel des Pessimisten heißt ___.", "antworten": ["maximin", "maximin-regel"], "erklaerung": "Maximin: das beste der schlechtesten Ergebnisse."},
-    {"typ": "freitext", "frage": "Warum ist Geld heute mehr wert als Geld morgen? Nenne Gründe.", "musterantwort": "1. Konsum jetzt ist schöner als später. 2. Man kann das Geld zwischendurch anlegen und Zinsen bekommen. 3. Aufbewahren kostet meist nichts. 4. Man könnte vor der Auszahlung sterben. Deshalb werden zukünftige Zahlungen abgezinst.", "stichworte": [["konsum", "jetzt", "schöner", "sofort"], ["anlegen", "zins", "investier"], ["sterben", "tod", "unsicher"]], "stichwort_namen": ["Konsum jetzt", "anlegen / Zinsen", "Unsicherheit"]},
-    {"typ": "freitext", "frage": "Erkläre die Regeln Maximin, Maximax und Erwartungswert.", "musterantwort": "Maximin (Pessimist): Für jedes Projekt das schlechteste Ergebnis nehmen, dann das beste davon wählen. Maximax (Optimist): das beste der besten Ergebnisse. Erwartungswert: Wahrscheinlichkeit mal Ergebnis aufsummieren und das höchste wählen. Nur der Erwartungswert braucht Wahrscheinlichkeiten.", "stichworte": [["schlechteste", "pessimist"], ["beste", "optimist"], ["wahrscheinlichkeit"]], "stichwort_namen": ["Maximin = schlechteste", "Maximax = beste", "Wahrscheinlichkeiten"]}
-  ],
-  "7": [
-    {"typ": "auswahl", "frage": "Was besagt die Fisher-Separation?", "optionen": ["Investitions- und Konsumentscheidung lassen sich trennen", "Man muss Kredite und Anleihen trennen", "Nominal- und Realzins sind gleich", "Eigentümer wollen alle etwas anderes"], "richtig": 0, "erklaerung": "Erst investieren wie für alle optimal, dann jeder individuell über die Bank sparen oder leihen."},
-    {"typ": "auswahl", "frage": "Bis zu welchem Punkt investiert man mit Kapitalmarkt (Zins i) ins Projekt?", "optionen": ["Bis F(I) = I", "Bis F′(I*) = 1 + i", "Bis das ganze Vermögen investiert ist", "Bis F′(I) = 0"], "richtig": 1, "erklaerung": "Der letzte Euro im Projekt soll genauso viel bringen wie bei der Bank (1 + i)."},
-    {"typ": "auswahl", "frage": "Ein sehr ungeduldiger Eigentümer (will viel heute konsumieren). Was macht er bei perfektem Kapitalmarkt?", "optionen": ["Er investiert weniger ins Projekt", "Er investiert gleich viel wie alle und leiht zusätzlich Geld", "Er investiert gar nicht", "Er spart bei der Bank"], "richtig": 1, "erklaerung": "Die Projektinvestition ist für alle gleich. Ungeduldige leihen, Geduldige legen an."},
-    {"typ": "auswahl", "frage": "Der Zins steigt. Was passiert mit der optimalen Projektinvestition?", "optionen": ["Sie steigt", "Sie sinkt", "Sie bleibt gleich", "Sie wird negativ"], "richtig": 1, "erklaerung": "Die Bank wird attraktiver, also lohnen sich weniger Projekt-Euros (bei i = 0: I = 4, bei i = 10 %: I ≈ 3,31)."},
-    {"typ": "auswahl", "frage": "Herr L.: W₀ = 12, F(I) = 4·√I, U = C₀ · C₁, ohne Bank. Was ist optimal?", "optionen": ["C₀ = 6, I = 6", "C₀ = 8, I = 4", "C₀ = 10, I = 2", "C₀ = 12, I = 0"], "richtig": 1, "erklaerung": "U = C₀ · 4√(12 − C₀) ableiten und 0 setzen → C₀ = 8, I = 4, C₁ = 8, Nutzen 64."},
-    {"typ": "wahrfalsch", "aussage": "Indifferenzkurven können sich schneiden.", "richtig": false, "erklaerung": "Nein, das würde der Transitivität widersprechen."},
-    {"typ": "wahrfalsch", "aussage": "Nach der Fisher-Separation wollen alle Eigentümer dieselbe Investition.", "richtig": true, "erklaerung": "Deshalb kann das Management einfach den Firmenwert maximieren."},
-    {"typ": "wahrfalsch", "aussage": "Bei i = 0 % investiert Herr L. weniger ins Projekt als bei i = 10 %.", "richtig": false, "erklaerung": "Umgekehrt: i = 0 → I = 4, i = 10 % → I ≈ 3,31."},
-    {"typ": "luecke", "satz": "Im Optimum ohne Kapitalmarkt berührt die höchste ___ die Konsummöglichkeitskurve.", "antworten": ["indifferenzkurve", "indifferenzkurven", "nutzenkurve"], "erklaerung": "Tangentialpunkt: Weiter oben rechts geht nicht, weil die Möglichkeiten das begrenzen."},
-    {"typ": "freitext", "frage": "Was besagt die Fisher-Separation und warum ist sie praktisch?", "musterantwort": "Mit perfektem Kapitalmarkt kann man die Investitionsentscheidung von der Konsumentscheidung trennen. Schritt 1: ins Projekt investieren, bis der letzte Euro nur noch 1 + i bringt (F′(I) = 1 + i), das ist für alle gleich. Schritt 2: Jeder verschiebt seinen Konsum über die Bank (leihen oder anlegen). Praktisch: Alle Eigentümer wollen dieselbe Investition, das Management maximiert einfach den Firmenwert.", "stichworte": [["getrennt", "trennen", "unabhängig", "separat"], ["1 + i", "f′", "f'", "grenz", "letzte euro"], ["leihen", "anlegen", "sparen", "bank"]], "stichwort_namen": ["getrennt", "F′(I) = 1 + i", "über die Bank"]},
-    {"typ": "freitext", "frage": "Warum investiert man genau bis F′(I) = 1 + i?", "musterantwort": "Solange ein weiterer Euro im Projekt mehr bringt als 1 + i bei der Bank, lohnt er sich im Projekt. Sobald der letzte Euro im Projekt weniger bringt als die Bank, wäre er bei der Bank besser angelegt. Das Optimum liegt genau dort, wo beides gleich viel bringt.", "stichworte": [["letzte euro", "letzter euro", "weiterer euro", "grenz", "zusätzlich"], ["bank", "zins"], ["gleich", "mehr", "lohnt", "besser"]], "stichwort_namen": ["letzter Euro", "Bank / Zins", "Vergleich"]}
-  ],
-  "8": [
-    {"typ": "auswahl", "frage": "Was kennzeichnet den Hirshleifer-Fall?", "optionen": ["Sollzins und Habenzins sind gleich", "Sollzins (Leihen) ist höher als Habenzins (Sparen)", "Das Kreditvolumen ist begrenzt", "Es gibt keine Zinsen"], "richtig": 1, "erklaerung": "Segmentierter Kapitalmarkt: zwei Kapitalmarktgeraden, die Fisher-Separation gilt nicht mehr."},
-    {"typ": "auswahl", "frage": "Wie wird das Programm im Dean-Modell bestimmt?", "optionen": ["Größtes Projekt zuerst", "Schnittpunkt von Kapitalnachfrage (fallende Rendite) und Kapitalangebot (steigender Zins)", "Nur über den Erwartungswert", "Per Losverfahren"], "richtig": 1, "erklaerung": "Investitionen nach fallender Rendite, Kredite nach steigendem Zins sortieren, Schnittpunkt suchen. Investition und Finanzierung werden simultan geplant."},
-    {"typ": "auswahl", "frage": "Im Dean-Beispiel ist I₄ (Rendite 10 %) das Grenzprojekt. Wie hoch ist der endogene Kalkulationszins?", "optionen": ["8 %", "9 %", "10 %", "11 %"], "richtig": 2, "erklaerung": "Der Kalkulationszins ergibt sich aus dem Schnittpunkt: Rendite des Grenzprojekts = 10 %."},
-    {"typ": "auswahl", "frage": "Hirshleifer: Wer eine starke Gegenwartspräferenz hat, …", "optionen": ["… investiert wie im Punkt A (Sollzins) und leiht zusätzlich", "… investiert wie im Punkt Z und spart", "… investiert gar nicht", "… macht kein Bankgeschäft"], "richtig": 0, "erklaerung": "Starke Zukunftspräferenz → wie Z investieren und sparen. Ausgeglichen → Optimum auf der Kurve zwischen A und Z, ohne Bank."},
-    {"typ": "auswahl", "frage": "Was ist strenge Kapitalrationierung?", "optionen": ["Der Kreditzins steigt mit dem Volumen", "Das Kreditvolumen ist begrenzt", "Soll- und Habenzins sind ungleich", "Es gibt nur Eigenkapital"], "richtig": 1, "erklaerung": "Schwach: Zins steigt mit Volumen (Dean). Streng: harte Obergrenze, z. B. mit linearer Programmierung lösen."},
-    {"typ": "wahrfalsch", "aussage": "Im Hirshleifer-Fall gilt die Fisher-Separation weiterhin.", "richtig": false, "erklaerung": "Nein, die Investition hängt jetzt von der Zeitpräferenz ab (Klienteleffekt)."},
-    {"typ": "wahrfalsch", "aussage": "Im Dean-Modell werden Investition und Finanzierung gleichzeitig optimiert.", "richtig": true, "erklaerung": "Simultan über Kapitalnachfrage- und Kapitalangebotskurve, der Konsum kommt danach."},
-    {"typ": "wahrfalsch", "aussage": "Bei schwacher Kapitalrationierung steigt der Kreditzins mit dem Kreditvolumen.", "richtig": true, "erklaerung": "Genau das bildet das Dean-Modell ab."},
-    {"typ": "luecke", "satz": "Dass Anleger mit unterschiedlicher Zeitpräferenz unterschiedlich investieren, heißt ___effekt.", "antworten": ["klientel", "klienteleffekt", "clientele", "kliententel"], "erklaerung": "Klienteleffekt (Clientele Effect) im Hirshleifer-Fall."},
-    {"typ": "freitext", "frage": "Erkläre das Vorgehen im Dean-Modell.", "musterantwort": "1. Kapitalnachfragekurve: Investitionsprojekte nach fallender Rendite sortieren und kumulieren. 2. Kapitalangebotskurve: Kredite nach steigendem Zins sortieren. 3. Der Schnittpunkt bestimmt das optimale Programm, das Grenzprojekt liefert den endogenen Kalkulationszins. Investition und Finanzierung werden gleichzeitig entschieden.", "stichworte": [["nachfrage", "rendite"], ["angebot", "kredit", "zins"], ["schnittpunkt", "schneid"]], "stichwort_namen": ["Nachfrage nach Rendite", "Angebot nach Zins", "Schnittpunkt"]},
-    {"typ": "freitext", "frage": "Was ist der Hirshleifer-Fall und was ist der Klienteleffekt?", "musterantwort": "Im Hirshleifer-Fall ist der Sollzins (Leihen) höher als der Habenzins (Sparen), der Kapitalmarkt ist segmentiert. Dann gilt die Fisher-Separation nicht mehr. Klienteleffekt: Wer ungeduldig ist (Gegenwartspräferenz), investiert weniger und leiht; wer geduldig ist (Zukunftspräferenz), investiert mehr und spart; dazwischen ohne Bankgeschäft.", "stichworte": [["sollzins", "habenzins", "ungleich", "unterschiedlich", "höher"], ["gegenwart", "ungeduldig", "leih"], ["zukunft", "geduldig", "spar"]], "stichwort_namen": ["Soll ≠ Haben", "Ungeduldig: leihen", "Geduldig: sparen"]}
-  ],
-  "9": [
-    {"typ": "auswahl", "frage": "Düngerfabrik: kostet 250 Mio. $, bringt ewig 35 Mio. $ pro Jahr, r = 10 %. NPV?", "optionen": ["+100 Mio. $", "−215 Mio. $", "+35 Mio. $", "+350 Mio. $"], "richtig": 0, "erklaerung": "NPV = −250 + 35 / 0,10 = −250 + 350 = +100 Mio. $ → bauen."},
-    {"typ": "auswahl", "frage": "Gleiche Düngerfabrik: Wie hoch ist die IRR?", "optionen": ["10 %", "14 %", "35 %", "25 %"], "richtig": 1, "erklaerung": "−250 + 35 / IRR = 0 → IRR = 35 / 250 = 14 %. Bis 4 Prozentpunkte Fehler bei r bleibt die Entscheidung gleich."},
-    {"typ": "auswahl", "frage": "Wann funktioniert die IRR-Regel garantiert?", "optionen": ["Immer", "Wenn alle negativen Cashflows vor den positiven liegen", "Wenn der NPV negativ ist", "Nur bei ewigen Renten"], "richtig": 1, "erklaerung": "Erst zahlen, dann kassieren. Sonst drohen die drei Fallen."},
-    {"typ": "auswahl", "frage": "Cashflows: +550.000, −500.000, −500.000, −500.000, +1.000.000. Was gilt?", "optionen": ["Es gibt genau eine IRR", "Es gibt zwei IRRs (7,16 % und 33,67 %), die IRR-Regel versagt", "Es gibt keine IRR", "Der NPV ist immer positiv"], "richtig": 1, "erklaerung": "Das Vorzeichen wechselt zweimal → zwei IRRs. NPV(10 %) ≈ −10.413 € → nicht unterschreiben."},
-    {"typ": "auswahl", "frage": "NPV-Regel und IRR-Regel widersprechen sich. Was tust du?", "optionen": ["Der IRR folgen", "Der NPV-Regel folgen", "Münze werfen", "Das Projekt immer ablehnen"], "richtig": 1, "erklaerung": "Die NPV-Regel funktioniert immer. Die IRR ist eine gute Zusatzinfo zur Empfindlichkeit."},
-    {"typ": "wahrfalsch", "aussage": "Die NPV-Regel liefert immer die richtige Entscheidung.", "richtig": true, "erklaerung": "Sie misst direkt den Wertzuwachs heute."},
-    {"typ": "wahrfalsch", "aussage": "Bei „erst kassieren, dann zahlen“ bedeutet eine hohe IRR eine gute Rendite.", "richtig": false, "erklaerung": "Das ist wie ein Kredit: Eine hohe IRR heißt hier teurer Kredit. Regel umdrehen oder NPV nutzen."},
-    {"typ": "wahrfalsch", "aussage": "Mehrere Vorzeichenwechsel können zu mehreren oder gar keiner IRR führen.", "richtig": true, "erklaerung": "Dann nur die NPV-Regel benutzen."},
-    {"typ": "luecke", "satz": "Eine Kurve, die den NPV in Abhängigkeit vom Zins r zeigt, heißt NPV-___.", "antworten": ["profil", "profile"], "erklaerung": "Wo das NPV-Profil die Null schneidet, liegt die IRR."},
-    {"typ": "freitext", "frage": "Nenne die drei Fallen der IRR-Regel.", "musterantwort": "1. Verzögerte Investition (erst Geld bekommen, dann zahlen): wie ein Kredit, hohe IRR heißt teuer. 2. Mehrere IRRs, wenn das Vorzeichen mehrmals wechselt: Man weiß nicht, welche gilt. 3. Keine IRR: Das NPV-Profil schneidet die Null nie. In allen Fällen hilft die NPV-Regel.", "stichworte": [["verzögert", "delayed", "kredit", "erst kassieren", "erst geld"], ["mehrere", "multiple", "zwei"], ["keine", "nonexistent", "nicht existent", "existiert nicht"]], "stichwort_namen": ["verzögerte Investition", "mehrere IRRs", "keine IRR"]},
-    {"typ": "freitext", "frage": "Wann darf man die IRR-Regel benutzen und was tut man, wenn sie der NPV-Regel widerspricht?", "musterantwort": "Die IRR-Regel (annehmen, wenn IRR > Kapitalkosten) ist nur sicher bei Stand-alone-Projekten, bei denen alle negativen Cashflows vor den positiven kommen. Widersprechen sich die Regeln, gilt immer die NPV-Regel.", "stichworte": [["negativ", "kosten", "zahlen"], ["vor", "zuerst", "erst", "dann"], ["npv"]], "stichwort_namen": ["negative Cashflows", "zuerst", "NPV gilt"]}
-  ]
+ "_hinweis": "Finance-Fragen pro Lecture, geschrieben nach den Vorlesungsnotizen im Vault. Typen wie in bwl_quiz_extra.json, plus auswahl (optionen + richtig = Index ab 0). Nach Änderungen: python3 werkzeuge/quiz_bauen.py",
+ "1": [
+  {
+   "typ": "auswahl",
+   "frage": "Wie hoch ist das Mindestkapital einer Aktiengesellschaft (AG)?",
+   "optionen": [
+    "25.000 €",
+    "50.000 €",
+    "120.000 €",
+    "Es gibt kein Mindestkapital"
+   ],
+   "richtig": 1,
+   "erklaerung": "AG 50.000 €, GmbH 25.000 €, SE 120.000 €. Einzelkaufmann, OHG und KG haben kein Mindestkapital."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wer ernennt und entlässt in der AG den Vorstand?",
+   "optionen": [
+    "Die Hauptversammlung",
+    "Der Aufsichtsrat",
+    "Der CEO",
+    "Die Hausbank"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Hauptversammlung wählt den Aufsichtsrat. Der Aufsichtsrat ernennt, kontrolliert und entlässt den Vorstand und legt dessen Vergütung fest."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was passiert am Primärmarkt?",
+   "optionen": [
+    "Investoren handeln bestehende Aktien untereinander",
+    "Neu ausgegebene Aktien werden verkauft (z. B. beim IPO)",
+    "Nur Anleihen werden gehandelt",
+    "Market Maker stellen Bid- und Ask-Kurse"
+   ],
+   "richtig": 1,
+   "erklaerung": "Primärmarkt = neue Aktien (IPO, SPO), meist über Investmentbanken. Der Sekundärmarkt (Börse) macht den Großteil aller Trades aus."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was misst der Bid-Ask-Spread?",
+   "optionen": [
+    "Die Dividendenrendite",
+    "Die Illiquidität einer Aktie",
+    "Den Börsenwert eines Unternehmens",
+    "Das Ausfallrisiko einer Anleihe"
+   ],
+   "richtig": 1,
+   "erklaerung": "Je illiquider ein Asset, desto größer die Spanne zwischen An- und Verkaufskurs. Market Maker verdienen am Spread."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welcher Index ist preisgewichtet?",
+   "optionen": [
+    "DAX 40",
+    "S&P 500",
+    "Dow Jones Industrial Average",
+    "MSCI World"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der Dow Jones gewichtet nach Aktienkursen. DAX und S&P 500 sind kapitalisierungsgewichtet (nach Börsenwert)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wodurch entsteht das Agency-Problem?",
+   "optionen": [
+    "Durch zu hohe Zinsen",
+    "Durch die Trennung von Eigentum und Kontrolle (Informationsasymmetrie)",
+    "Durch zu viele Aktionäre auf der Hauptversammlung",
+    "Durch Arbitrage"
+   ],
+   "richtig": 1,
+   "erklaerung": "Manager können eigene Ziele verfolgen (hohes Gehalt, Empire Building, Perks) statt den Aktionärswert zu maximieren."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Fremdkapitalgeber haben normalerweise Stimmrechte im Unternehmen.",
+   "richtig": false,
+   "erklaerung": "Nein, nur Eigenkapitalgeber (Ausnahme: Insolvenz). Fremdkapitalgeber bekommen dafür feste Zinsen und werden im Insolvenzfall vorrangig bedient."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Ein Total-Return-Index (Performanceindex) berücksichtigt auch Dividenden.",
+   "richtig": true,
+   "erklaerung": "Dividenden werden rechnerisch reinvestiert. Ein Preisindex schaut nur auf die Kurse."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der Großteil aller Aktiengeschäfte läuft über den Primärmarkt.",
+   "richtig": false,
+   "erklaerung": "Umgekehrt: Der Primärmarkt ist nur ein winziger Bruchteil, fast alles läuft am Sekundärmarkt."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Bei Xetra-Auktionen wird der Preis so bestimmt, dass das höchste ___ umgesetzt wird.",
+   "antworten": [
+    "volumen",
+    "handelsvolumen",
+    "volume"
+   ],
+   "erklaerung": "Principle of Highest Volume Transacted: Der Preis wird so gewählt, dass möglichst viel gehandelt wird."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Nenne die drei Hauptaufgaben eines Financial Managers.",
+   "musterantwort": "1. Cash Management / Working Capital: kurzfristige Liquidität sichern. 2. Investitionsentscheidungen: Kosten und Nutzen von Projekten abwägen, Wert für die Aktionäre schaffen. 3. Finanzierungsentscheidungen: Geld über Eigenkapital (Aktien) oder Fremdkapital (Kredite, Anleihen) beschaffen.",
+   "stichworte": [
+    [
+     "liquidität",
+     "cash",
+     "working capital",
+     "zahlungsfähig"
+    ],
+    [
+     "investition",
+     "investment",
+     "projekt"
+    ],
+    [
+     "finanzierung",
+     "financing",
+     "kapital beschaffen",
+     "kredit",
+     "aktie"
+    ]
+   ],
+   "stichwort_namen": [
+    "Liquidität / Cash",
+    "Investitionen",
+    "Finanzierung"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Was ist das Agency-Problem und wie kann man es lösen?",
+   "musterantwort": "Eigentümer (Aktionäre) und Manager sind getrennt, die Manager wissen mehr und verfolgen evtl. eigene Ziele (Gehalt, Empire Building). Lösungen: Anreizvergütung, die an den Aktionärswert gekoppelt ist, und Disziplinierung durch den Markt (Absetzung, feindliche Übernahme bei fallendem Kurs).",
+   "stichworte": [
+    [
+     "eigentümer",
+     "aktionär",
+     "shareholder"
+    ],
+    [
+     "manager",
+     "management",
+     "vorstand"
+    ],
+    [
+     "anreiz",
+     "incentive",
+     "vergütung",
+     "bonus"
+    ],
+    [
+     "übernahme",
+     "takeover",
+     "absetz",
+     "entlass"
+    ]
+   ],
+   "stichwort_namen": [
+    "Eigentümer",
+    "Manager",
+    "Anreize",
+    "Übernahme / Absetzung"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Unternehmensform bietet beschränkte Haftung UND frei handelbare Anteile?",
+   "optionen": [
+    "Corporation (Aktiengesellschaft)",
+    "Sole Proprietorship",
+    "General Partnership",
+    "Einzelunternehmen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Corporation ist eine eigene juristische Person, Aktien können an der Börse gehandelt werden."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist „Double Taxation“ bei einer Corporation?",
+   "optionen": [
+    "Gewinne werden im Unternehmen besteuert und Dividenden nochmal beim Aktionär",
+    "Die Umsatzsteuer wird doppelt erhoben",
+    "Steuern in zwei Ländern",
+    "Löhne werden doppelt besteuert"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst Körperschaftsteuer, dann Steuer auf die Ausschüttung."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wer kontrolliert im deutschen Two-Tier-System den Vorstand?",
+   "optionen": [
+    "Der Aufsichtsrat",
+    "Der CFO",
+    "Die Hausbank",
+    "Die Börse"
+   ],
+   "richtig": 0,
+   "erklaerung": "Vorstand führt, Aufsichtsrat überwacht und bestellt den Vorstand."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche drei Hauptaufgaben hat der Financial Manager?",
+   "optionen": [
+    "Investitionsentscheidungen, Finanzierungsentscheidungen, Cash-Management",
+    "Marketing, Vertrieb, Personal",
+    "Buchhaltung, Steuern, Recht",
+    "Einkauf, Produktion, Logistik"
+   ],
+   "richtig": 0,
+   "erklaerung": "In welche Projekte investieren? Wie finanzieren? Genug Liquidität für den Alltag?"
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist ein Agency-Problem?",
+   "optionen": [
+    "Manager (Agent) verfolgen eigene Interessen statt die der Eigentümer (Prinzipal)",
+    "Ein Problem einer Werbeagentur",
+    "Ein Streit zwischen Kunden",
+    "Ein reines Steuerproblem"
+   ],
+   "richtig": 0,
+   "erklaerung": "Lösungen: Anreize wie Aktienoptionen, Kontrolle durch den Aufsichtsrat, Übernahmedrohung."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Am Primärmarkt verkauft das Unternehmen neue Aktien direkt an Investoren (z. B. beim IPO).",
+   "richtig": true,
+   "erklaerung": "Danach werden die Aktien am Sekundärmarkt zwischen Investoren gehandelt."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei einer Sole Proprietorship haftet der Eigentümer nur mit seiner Einlage.",
+   "richtig": false,
+   "erklaerung": "Der Einzelunternehmer haftet unbeschränkt, auch mit dem Privatvermögen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Die Trennung von Eigentum und Kontrolle erleichtert den Handel mit Anteilen, kann aber Agency-Konflikte erzeugen.",
+   "richtig": true,
+   "erklaerung": "Eigentümer wechseln, ohne dass sich die Führung ändert, aber Manager haben eigene Ziele."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den ersten Börsengang eines Unternehmens nennt man ___.",
+   "antworten": [
+    "IPO",
+    "Initial Public Offering",
+    "Börsengang"
+   ],
+   "erklaerung": "Danach gibt es Folgeemissionen (SEO)."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Bereits ausgegebene Aktien werden zwischen Investoren am ___ gehandelt.",
+   "antworten": [
+    "Sekundärmarkt",
+    "Sekundaermarkt",
+    "Secondary Market",
+    "Sekundärmarkt (Börse)"
+   ],
+   "erklaerung": "Der weitaus größte Teil des Handels."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum soll das Management den Wert für die Aktionäre maximieren, und welche Kritik gibt es daran?",
+   "musterantwort": "Aktionäre sind die Eigentümer mit Residualanspruch. Steigt der Marktwert, profitieren alle Eigentümer, egal welche persönlichen Vorlieben sie haben. Kritik: Andere Stakeholder (Mitarbeiter, Umwelt, Gesellschaft) können zu kurz kommen, Kurzfristdenken, und Manager verfolgen evtl. eigene Interessen (Agency).",
+   "stichworte": [
+    [
+     "eigentümer",
+     "aktionär",
+     "residual"
+    ],
+    [
+     "marktwert",
+     "aktienkurs",
+     "wert"
+    ],
+    [
+     "stakeholder",
+     "mitarbeiter",
+     "umwelt",
+     "gesellschaft",
+     "kurzfrist"
+    ]
+   ],
+   "stichwort_namen": [
+    "Eigentümer/Residual",
+    "Marktwert steigern",
+    "Kritik: Stakeholder"
+   ]
+  }
+ ],
+ "2": [
+  {
+   "typ": "auswahl",
+   "frage": "Was ist Arbitrage?",
+   "optionen": [
+    "Eine riskante Spekulation auf steigende Kurse",
+    "Preisunterschiede für dasselbe Gut ausnutzen, um ohne Risiko und ohne eigenes Kapital Gewinn zu machen",
+    "Ein Kredit mit variablem Zins",
+    "Die Abzinsung zukünftiger Zahlungen"
+   ],
+   "richtig": 1,
+   "erklaerung": "In funktionierenden Märkten gleichen Arbitrageure solche Preisunterschiede sofort aus."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Der risikofreie Zins ist 5 %. Was ist eine sichere Zahlung von 105 € in einem Jahr heute wert?",
+   "optionen": [
+    "100,00 €",
+    "105,00 €",
+    "99,75 €",
+    "110,25 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "Barwert = 105 / 1,05 = 100 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Projekte nimmt man nach der NPV-Regel an?",
+   "optionen": [
+    "Alle mit NPV > 0",
+    "Alle mit NPV < 0",
+    "Nur das mit der kürzesten Laufzeit",
+    "Alle mit positiven Einzahlungen"
+   ],
+   "richtig": 0,
+   "erklaerung": "NPV > 0 erhöht den Unternehmenswert und das Vermögen der Aktionäre direkt."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was folgt aus der No-Arbitrage-Bedingung für den Preis eines Pakets aus A und B?",
+   "optionen": [
+    "Preis(A + B) > Preis(A) + Preis(B)",
+    "Preis(A + B) = Preis(A) + Preis(B)",
+    "Preis(A + B) < Preis(A) + Preis(B)",
+    "Der Preis ist zufällig"
+   ],
+   "richtig": 1,
+   "erklaerung": "Additivität: Sonst könnte man das Paket zerlegen oder zusammenbauen und risikofrei verdienen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Mit welchem Zins zinst man unsichere zukünftige Cashflows ab?",
+   "optionen": [
+    "Mit dem risikofreien Zins",
+    "Mit dem risikofreien Zins plus Risikoprämie",
+    "Mit 0 %",
+    "Mit der Inflationsrate"
+   ],
+   "richtig": 1,
+   "erklaerung": "Investoren sind risikoavers und wollen für Unsicherheit entschädigt werden."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Investoren sind im Regelfall risikoavers.",
+   "richtig": true,
+   "erklaerung": "Sie ziehen eine sichere Zahlung einer unsicheren mit gleichem Erwartungswert vor."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Unsichere Cashflows darf man einfach mit dem risikofreien Zins abzinsen.",
+   "richtig": false,
+   "erklaerung": "Nein, man braucht einen höheren Zins: risikofrei + Risikoprämie."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Nach dem Law of One Price haben gleichwertige Güter auf kompetitiven Märkten denselben Preis.",
+   "richtig": true,
+   "erklaerung": "Sonst gäbe es Arbitrage, die die Preise sofort angleicht."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Ein Euro heute ist mehr wert als ein Euro morgen, weil man ihn zum ___ Zins anlegen kann.",
+   "antworten": [
+    "risikofreien",
+    "risikolosen",
+    "risikofrei",
+    "risikolos"
+   ],
+   "erklaerung": "Zeitwert des Geldes: Heute angelegt, bringt der Euro Zinsen (r_f)."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre Arbitrage und das Law of One Price.",
+   "musterantwort": "Arbitrage heißt, Preisunterschiede für dasselbe (oder ein gleichwertiges) Gut auszunutzen: billig kaufen, teuer verkaufen, ohne Risiko und ohne eigenes Kapital. Weil das in funktionierenden Märkten sofort passiert, verschwinden die Unterschiede. Daraus folgt das Law of One Price: Gleichwertige Güter haben auf kompetitiven Märkten denselben Preis.",
+   "stichworte": [
+    [
+     "preisunterschied",
+     "unterschiedliche preise",
+     "billig",
+     "preisdifferenz"
+    ],
+    [
+     "risikofrei",
+     "risikolos",
+     "ohne risiko"
+    ],
+    [
+     "gleichen preis",
+     "denselben preis",
+     "selben preis",
+     "einheitlich"
+    ]
+   ],
+   "stichwort_namen": [
+    "Preisunterschiede",
+    "ohne Risiko",
+    "derselbe Preis"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum zinst man riskante Cashflows mit einem höheren Zins ab als sichere?",
+   "musterantwort": "Investoren sind risikoavers. Für eine unsichere Zahlung zahlen sie heute weniger als für eine sichere mit gleichem Erwartungswert. Sie verlangen also eine Entschädigung für das Risiko, die Risikoprämie. Deshalb: Diskontsatz = risikofreier Zins + Risikoprämie.",
+   "stichworte": [
+    [
+     "risikoavers",
+     "risikoscheu",
+     "risiko"
+    ],
+    [
+     "prämie",
+     "aufschlag"
+    ],
+    [
+     "entschädig",
+     "kompens",
+     "ausgleich",
+     "weniger zahlen"
+    ]
+   ],
+   "stichwort_namen": [
+    "risikoavers",
+    "Risikoprämie",
+    "Entschädigung"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Projekt: kostet heute 1.000 €, bringt in einem Jahr 1.100 €, r = 5 %. NPV?",
+   "optionen": [
+    "≈ 47,62 €",
+    "100,00 €",
+    "≈ 52,38 €",
+    "≈ −47,62 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "PV = 1.100 / 1,05 = 1.047,62 € → NPV = 1.047,62 − 1.000 = 47,62 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Ein Wertpapier zahlt in einem Jahr sicher 1.000 €, risikoloser Zins 4 %. No-Arbitrage-Preis heute?",
+   "optionen": [
+    "961,54 €",
+    "1.040,00 €",
+    "960,00 €",
+    "1.000,00 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "Preis = PV = 1.000 / 1,04 = 961,54 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Warum ist ein riskanter Cashflow weniger wert als ein sicherer mit gleichem Erwartungswert?",
+   "optionen": [
+    "Investoren sind risikoavers und verlangen eine Risikoprämie",
+    "Riskante Cashflows sind verboten",
+    "Wegen der Inflation",
+    "Wegen der Umsatzsteuer"
+   ],
+   "richtig": 0,
+   "erklaerung": "Riskante Cashflows werden mit einem höheren Zins (r = rf + Risikoprämie) abgezinst."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie lautet die NPV-Entscheidungsregel?",
+   "optionen": [
+    "Projekte mit positivem NPV durchführen, bei Alternativen das mit dem höchsten NPV wählen",
+    "Immer das Projekt mit der größten Einzahlung",
+    "Immer das Projekt mit der kürzesten Laufzeit",
+    "Immer das billigste Projekt"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der NPV misst den Wertzuwachs heute in Euro."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Nach dem Law of One Price haben gleichwertige Investitionen in allen Wettbewerbsmärkten denselben Preis.",
+   "richtig": true,
+   "erklaerung": "Sonst gäbe es Arbitrage."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Ein positiver NPV bedeutet, dass das Projekt den Wert des Unternehmens heute erhöht.",
+   "richtig": true,
+   "erklaerung": "NPV = Barwert der Vorteile minus Barwert der Kosten."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "In einem normalen Markt mit Wettbewerb bleiben Arbitragechancen dauerhaft bestehen.",
+   "richtig": false,
+   "erklaerung": "Händler nutzen sie sofort, dadurch verschwinden die Preisunterschiede."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Ein Markt ohne Arbitragemöglichkeiten heißt ___ Markt.",
+   "antworten": [
+    "normaler",
+    "normal",
+    "arbitragefreier",
+    "arbitragefrei"
+   ],
+   "erklaerung": "Berk/DeMarzo: „normal market“."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den heutigen Wert eines zukünftigen Cashflows nennt man ___.",
+   "antworten": [
+    "Barwert",
+    "Present Value",
+    "PV",
+    "Gegenwartswert"
+   ],
+   "erklaerung": "PV = C / (1 + r)ⁿ."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre das Law of One Price und warum Arbitrage dafür sorgt, dass es gilt.",
+   "musterantwort": "Gleichwertige Güter oder Wertpapiere müssen auf allen Märkten denselben Preis haben. Gibt es einen Preisunterschied, kauft man billig und verkauft gleichzeitig teuer und macht einen risikolosen Gewinn. Diese Käufe und Verkäufe verändern Angebot und Nachfrage, bis die Preise angeglichen sind und die Arbitrage verschwindet.",
+   "stichworte": [
+    [
+     "gleich",
+     "denselben",
+     "selben"
+    ],
+    [
+     "kauf",
+     "verkauf"
+    ],
+    [
+     "risikolos",
+     "ohne risiko",
+     "sicher"
+    ],
+    [
+     "angleich",
+     "verschwind",
+     "ausgleich",
+     "angepasst"
+    ]
+   ],
+   "stichwort_namen": [
+    "gleicher Preis",
+    "billig kaufen, teuer verkaufen",
+    "risikolos",
+    "Preise gleichen sich an"
+   ]
+  }
+ ],
+ "3": [
+  {
+   "typ": "auswahl",
+   "frage": "Was ist eine ewige Rente (Perpetuity) von 100 € pro Jahr bei r = 5 % heute wert?",
+   "optionen": [
+    "500 €",
+    "1.000 €",
+    "2.000 €",
+    "105 €"
+   ],
+   "richtig": 2,
+   "erklaerung": "PV = C / r = 100 / 0,05 = 2.000 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "3 Jahre lang je 100 € am Jahresende, r = 10 %. Barwert?",
+   "optionen": [
+    "300,00 €",
+    "248,69 €",
+    "272,73 €",
+    "331,00 €"
+   ],
+   "richtig": 1,
+   "erklaerung": "Annuität: 100 · (1/0,1) · (1 − 1/1,1³) ≈ 248,69 €. Oder einzeln: 90,91 + 82,64 + 75,13."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "1.000 € werden 2 Jahre zu 10 % angelegt (mit Zinseszins). Endwert?",
+   "optionen": [
+    "1.200 €",
+    "1.210 €",
+    "1.100 €",
+    "1.020 €"
+   ],
+   "richtig": 1,
+   "erklaerung": "1.000 · 1,1² = 1.210 €. Die 10 € mehr als bei einfachem Zins sind der Zinseszins."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist der interne Zinsfuß (IRR)?",
+   "optionen": [
+    "Der Zins, zu dem die Bank Kredite vergibt",
+    "Der Diskontsatz, bei dem der NPV genau 0 ist",
+    "Die Inflationsrate",
+    "Der höchste mögliche NPV"
+   ],
+   "richtig": 1,
+   "erklaerung": "0 = CF₀ + Σ CFₜ / (1 + IRR)ᵗ. Die IRR ist die durchschnittliche jährliche Rendite des Projekts."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was besagt Regel 1 der „Zeitreise“?",
+   "optionen": [
+    "Geld immer aufzinsen",
+    "Beträge nur vergleichen oder addieren, wenn sie zum selben Zeitpunkt gehören",
+    "Immer mit 10 % rechnen",
+    "Auszahlungen ignorieren"
+   ],
+   "richtig": 1,
+   "erklaerung": "Regel 2: aufzinsen mit (1 + r)ⁿ. Regel 3: abzinsen durch (1 + r)ⁿ."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Geldbeträge zu unterschiedlichen Zeitpunkten darf man direkt addieren.",
+   "richtig": false,
+   "erklaerung": "Erst alle auf denselben Zeitpunkt bringen (meist t = 0), dann addieren."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Liegt die IRR über den Kapitalkosten, ist ein normales Projekt (erst zahlen, dann kassieren) vorteilhaft.",
+   "richtig": true,
+   "erklaerung": "Dann ist auch der NPV bei den Kapitalkosten positiv."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der Barwert einer ewigen Rente ist C · r.",
+   "richtig": false,
+   "erklaerung": "Er ist C / r. Bei Wachstum g: C₁ / (r − g)."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Einen zukünftigen Betrag durch (1 + r)ⁿ teilen, um seinen heutigen Wert zu bekommen, nennt man ___.",
+   "antworten": [
+    "abzinsung",
+    "abzinsen",
+    "diskontierung",
+    "diskontieren",
+    "discounting"
+   ],
+   "erklaerung": "Abzinsen (Discounting) = Regel 3. Das Gegenteil ist Aufzinsen (Compounding)."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre die drei Regeln der „Zeitreise“ mit Geld.",
+   "musterantwort": "1. Nur Beträge vergleichen oder addieren, die zum selben Zeitpunkt gehören. 2. In die Zukunft bringen = aufzinsen: mal (1 + r)ⁿ. 3. In die Gegenwart bringen = abzinsen: durch (1 + r)ⁿ teilen.",
+   "stichworte": [
+    [
+     "gleichen zeitpunkt",
+     "selben zeitpunkt",
+     "denselben zeitpunkt",
+     "gleicher zeitpunkt",
+     "gleiche zeit"
+    ],
+    [
+     "aufzins",
+     "compound",
+     "multiplizier",
+     "mal (1"
+    ],
+    [
+     "abzins",
+     "diskont",
+     "dividier",
+     "teilen",
+     "geteilt"
+    ]
+   ],
+   "stichwort_namen": [
+    "gleicher Zeitpunkt",
+    "aufzinsen",
+    "abzinsen"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Was ist der Unterschied zwischen einer Perpetuity und einer Annuity? Nenne die Barwert-Formeln.",
+   "musterantwort": "Perpetuity (ewige Rente): gleiche Zahlung C ohne Ende, Barwert C / r (wachsend: C₁ / (r − g)). Annuity: gleiche Zahlung C nur über n Perioden, Barwert C · (1/r) · (1 − 1/(1 + r)ⁿ).",
+   "stichworte": [
+    [
+     "ewig",
+     "ohne ende",
+     "unendlich",
+     "für immer"
+    ],
+    [
+     "c / r",
+     "c/r"
+    ],
+    [
+     "n perioden",
+     "endlich",
+     "begrenzt",
+     "n jahre",
+     "bestimmte zeit"
+    ]
+   ],
+   "stichwort_namen": [
+    "ewig",
+    "C / r",
+    "endlich (n Perioden)"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Regel 1 des „Time Travel“: Cashflows darf man nur vergleichen oder addieren, wenn …",
+   "optionen": [
+    "sie zum selben Zeitpunkt anfallen",
+    "sie gleich groß sind",
+    "sie positiv sind",
+    "der Zins 0 ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst alles auf einen Zeitpunkt bringen (auf- oder abzinsen), dann addieren."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie viel sind 1.000 € heute in 3 Jahren wert, r = 5 %?",
+   "optionen": [
+    "1.157,63 €",
+    "1.150,00 €",
+    "863,84 €",
+    "1.050,00 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "FV = 1.000 · 1,05³ = 1.157,63 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wachsende ewige Rente: C₁ = 100 €, g = 2 %, r = 7 %. Barwert?",
+   "optionen": [
+    "2.000 €",
+    "1.428,57 €",
+    "1.111,11 €",
+    "5.000 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "PV = C / (r − g) = 100 / 0,05 = 2.000 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Der IRR ist der Zinssatz, bei dem …",
+   "optionen": [
+    "der NPV genau 0 ist",
+    "der NPV maximal ist",
+    "sich die Cashflows verdoppeln",
+    "die Inflation 0 ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "IRR = Zins, der den Barwert der Rückflüsse genau gleich der Investition macht."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Formel gibt den Barwert einer Annuität (N Zahlungen C, Zins r)?",
+   "optionen": [
+    "C/r · (1 − 1/(1+r)ᴺ)",
+    "C · (1+r)ᴺ",
+    "C / (r − g)",
+    "C · N / (1+r)"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ewige Rente ab t=1 minus ewige Rente ab t=N+1."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Um einen Cashflow in die Zukunft zu bringen, multipliziert man mit (1 + r)ⁿ.",
+   "richtig": true,
+   "erklaerung": "Regel 2: Aufzinsen (Compounding)."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Die Formel C / (r − g) gilt auch, wenn g größer als r ist.",
+   "richtig": false,
+   "erklaerung": "Dann wäre der Wert unendlich bzw. negativ. Die Formel braucht g < r."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Eine Annuität kann man als Differenz zweier ewiger Renten verstehen.",
+   "richtig": true,
+   "erklaerung": "Daraus folgt genau die Annuitätenformel."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Einen zukünftigen Cashflow auf heute zurückzurechnen nennt man ___.",
+   "antworten": [
+    "abzinsen",
+    "Abzinsen",
+    "diskontieren",
+    "Diskontieren",
+    "Abzinsung",
+    "Diskontierung"
+   ],
+   "erklaerung": "Regel 3: durch (1 + r)ⁿ teilen."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Eine gleichbleibende Zahlung über eine feste Anzahl von Perioden heißt ___.",
+   "antworten": [
+    "Annuität",
+    "Annuitaet",
+    "Annuity"
+   ],
+   "erklaerung": "Ohne Ende wäre es eine ewige Rente (Perpetuity)."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre die drei Regeln des „Time Travel“ für Cashflows.",
+   "musterantwort": "1) Nur Werte zum gleichen Zeitpunkt vergleichen oder addieren. 2) In die Zukunft bringen: aufzinsen, also mit (1 + r)ⁿ multiplizieren (Compounding). 3) In die Gegenwart bringen: abzinsen, also durch (1 + r)ⁿ teilen (Discounting).",
+   "stichworte": [
+    [
+     "gleichen zeitpunkt",
+     "selben zeitpunkt",
+     "gleicher zeitpunkt",
+     "vergleich"
+    ],
+    [
+     "aufzins",
+     "compound",
+     "multipli",
+     "zukunft"
+    ],
+    [
+     "abzins",
+     "diskont",
+     "teilen",
+     "dividier"
+    ]
+   ],
+   "stichwort_namen": [
+    "gleicher Zeitpunkt",
+    "aufzinsen",
+    "abzinsen"
+   ]
+  }
+ ],
+ "4": [
+  {
+   "typ": "auswahl",
+   "frage": "APR 12 %, monatliche Verzinsung. Wie hoch ist der effektive Jahreszins (EAR)?",
+   "optionen": [
+    "12,00 %",
+    "≈ 12,68 %",
+    "≈ 12,36 %",
+    "1,00 %"
+   ],
+   "richtig": 1,
+   "erklaerung": "1 + EAR = (1 + 0,12/12)¹² = 1,01¹² ≈ 1,1268 → EAR ≈ 12,68 %."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Nominalzins 5 %, Inflation 2 %. Wie hoch ist der Realzins ungefähr?",
+   "optionen": [
+    "7 %",
+    "≈ 3 % (genau 2,94 %)",
+    "2,5 %",
+    "10 %"
+   ],
+   "richtig": 1,
+   "erklaerung": "Fisher: 1 + real = 1,05 / 1,02 ≈ 1,0294. Näherung: 5 % − 2 % = 3 %."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist der Credit Spread?",
+   "optionen": [
+    "Die Differenz zwischen Bid und Ask",
+    "Der Renditeaufschlag einer Unternehmensanleihe gegenüber einer risikofreien Staatsanleihe gleicher Laufzeit",
+    "Die Inflationsrate",
+    "Der Unterschied zwischen APR und EAR"
+   ],
+   "richtig": 1,
+   "erklaerung": "Er entschädigt für das Ausfallrisiko des Unternehmens."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie berechnet man den EAR bei stetiger Verzinsung?",
+   "optionen": [
+    "EAR = APR / 12",
+    "EAR = e^APR − 1",
+    "EAR = APR²",
+    "EAR = 1 / APR"
+   ],
+   "richtig": 1,
+   "erklaerung": "Unendlich häufige Verzinsung → Grenzwert e^APR − 1."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was bedeutet „Investment Grade“?",
+   "optionen": [
+    "Hohe Bonität, geringes Ausfallrisiko",
+    "Sehr hohes Ausfallrisiko",
+    "Eine Aktie mit hoher Dividende",
+    "Eine Anleihe ohne Kupon"
+   ],
+   "richtig": 0,
+   "erklaerung": "Das Gegenteil ist Speculative Grade (Junk): höheres Risiko, höhere Rendite."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der APR enthält schon den Zinseszins innerhalb eines Jahres.",
+   "richtig": false,
+   "erklaerung": "Der APR ist der einfache Nominalzins. Den Zinseszins zeigt erst der EAR."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der Realzins kann negativ sein.",
+   "richtig": true,
+   "erklaerung": "Wenn die Inflation höher ist als der Nominalzins, verliert das Geld trotz Zinsen Kaufkraft."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei gleichem APR gilt: Je häufiger verzinst wird, desto höher der EAR.",
+   "richtig": true,
+   "erklaerung": "Mehr Zinsperioden → mehr Zinseszins. Obergrenze: stetige Verzinsung."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Die Renditedifferenz zwischen Unternehmensanleihe und risikofreier Staatsanleihe heißt Credit ___.",
+   "antworten": [
+    "spread"
+   ],
+   "erklaerung": "Credit Spread = Kreditrisikoaufschlag."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre den Unterschied zwischen APR und EAR und wie man umrechnet.",
+   "musterantwort": "Der APR ist der angegebene Nominalzins pro Jahr, ohne Zinseszins innerhalb des Jahres. Der EAR ist der tatsächliche Jahreszins mit Zinseszins. Bei k Zinsperioden: 1 + EAR = (1 + APR/k)^k. Beispiel: 12 % monatlich → 12,68 %.",
+   "stichworte": [
+    [
+     "nominal",
+     "einfach",
+     "ohne zinseszins",
+     "angegeben"
+    ],
+    [
+     "effektiv",
+     "tatsächlich",
+     "mit zinseszins",
+     "zinseszins"
+    ],
+    [
+     "apr/k",
+     "apr / k",
+     "^k",
+     "hoch k",
+     "(1 +"
+    ]
+   ],
+   "stichwort_namen": [
+    "APR = nominal",
+    "EAR = effektiv",
+    "Formel (1 + APR/k)^k"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Wie hängen Nominalzins, Realzins und Inflation zusammen?",
+   "musterantwort": "Der Nominalzins ist der Zins in Euro. Der Realzins misst den Zuwachs an Kaufkraft. Fisher-Gleichung: 1 + Realzins = (1 + Nominalzins) / (1 + Inflation), ungefähr Realzins ≈ Nominalzins − Inflation. Ist die Inflation höher als der Nominalzins, ist der Realzins negativ.",
+   "stichworte": [
+    [
+     "inflation"
+    ],
+    [
+     "kaufkraft",
+     "real"
+    ],
+    [
+     "minus",
+     "−",
+     "-",
+     "abzüglich",
+     "geteilt",
+     "(1 +"
+    ]
+   ],
+   "stichwort_namen": [
+    "Inflation",
+    "Kaufkraft / real",
+    "Formel"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "APR 12 % mit monatlicher Verzinsung. Wie hoch ist der Effektivzins (EAR)?",
+   "optionen": [
+    "≈ 12,68 %",
+    "12,00 %",
+    "1,00 %",
+    "≈ 11,39 %"
+   ],
+   "richtig": 0,
+   "erklaerung": "EAR = (1 + 0,12/12)¹² − 1 = 1,01¹² − 1 ≈ 12,68 %."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Nominalzins 6 %, Inflation 2 %. Realzins (genau)?",
+   "optionen": [
+    "≈ 3,92 %",
+    "8 %",
+    "3 %",
+    "6 %"
+   ],
+   "richtig": 0,
+   "erklaerung": "1 + r_real = 1,06 / 1,02 → r_real ≈ 3,92 % (Näherung: 6 − 2 = 4 %)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Eine steil steigende Zinsstrukturkurve deutet häufig darauf hin, dass der Markt …",
+   "optionen": [
+    "steigende Zinsen und Wachstum erwartet",
+    "sicher eine Rezession erwartet",
+    "keinerlei Inflation erwartet",
+    "Anleihen verbietet"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine inverse Kurve gilt dagegen als Rezessionssignal."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Mit welchem Zins zinst man die Cashflows eines Projekts ab?",
+   "optionen": [
+    "Mit den Opportunitätskosten des Kapitals (Rendite einer Anlage mit gleichem Risiko und gleicher Laufzeit)",
+    "Immer mit 0 %",
+    "Mit dem Leitzins der EZB",
+    "Mit dem Zins des Girokontos"
+   ],
+   "richtig": 0,
+   "erklaerung": "Was hätte man mit dem Geld anderswo bei gleichem Risiko verdient?"
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Bei einem Annuitätendarlehen ist die Rate …",
+   "optionen": [
+    "konstant, der Zinsanteil sinkt und der Tilgungsanteil steigt",
+    "jeden Monat höher",
+    "nur Zins, keine Tilgung",
+    "komplett am Ende fällig"
+   ],
+   "richtig": 0,
+   "erklaerung": "Mit sinkender Restschuld fallen weniger Zinsen an, der Rest der Rate tilgt."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der APR berücksichtigt bereits den Zinseszins innerhalb des Jahres.",
+   "richtig": false,
+   "erklaerung": "Der APR ist ein einfacher Zins. Den Zinseszins zeigt erst der EAR."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Je höher das Ausfallrisiko eines Schuldners, desto höher der Zins, den Investoren verlangen.",
+   "richtig": true,
+   "erklaerung": "Risikoaufschlag (Credit Spread)."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Eine inverse Zinsstrukturkurve (kurze Zinsen höher als lange) gilt als Warnsignal für eine Rezession.",
+   "richtig": true,
+   "erklaerung": "Der Markt erwartet sinkende Zinsen, oft wegen schwächerer Konjunktur."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den tatsächlichen Jahreszins inklusive Zinseszins nennt man ___.",
+   "antworten": [
+    "EAR",
+    "Effektivzins",
+    "Effective Annual Rate",
+    "effektiver Jahreszins"
+   ],
+   "erklaerung": "EAR = (1 + APR/k)ᵏ − 1."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den um die Inflation bereinigten Zins nennt man ___.",
+   "antworten": [
+    "Realzins",
+    "realen Zins",
+    "Real Interest Rate"
+   ],
+   "erklaerung": "Fisher-Gleichung: (1 + i) = (1 + r)(1 + π)."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre den Unterschied zwischen APR und EAR mit einem kurzen Beispiel.",
+   "musterantwort": "Der APR ist ein einfacher Jahreszins ohne Zinseszins (Zins pro Periode × Anzahl Perioden). Der EAR ist der effektive Jahreszins inklusive Zinseszins: (1 + APR/k)ᵏ − 1. Beispiel: 12 % APR mit monatlicher Verzinsung = 1 % pro Monat → EAR = 1,01¹² − 1 ≈ 12,68 %.",
+   "stichworte": [
+    [
+     "zinseszins",
+     "compound"
+    ],
+    [
+     "ohne",
+     "einfach",
+     "nominal"
+    ],
+    [
+     "12 68",
+     "pro monat",
+     "monatlich",
+     "beispiel"
+    ]
+   ],
+   "stichwort_namen": [
+    "Zinseszins",
+    "APR = einfach/ohne",
+    "Beispiel"
+   ]
+  }
+ ],
+ "5": [
+  {
+   "typ": "auswahl",
+   "frage": "Der Kupon einer Anleihe ist kleiner als ihre Rendite (y). Wie notiert sie?",
+   "optionen": [
+    "Über pari (Premium)",
+    "Zu pari (Par)",
+    "Unter pari (Discount)",
+    "Das lässt sich nicht sagen"
+   ],
+   "richtig": 2,
+   "erklaerung": "Kupon < y → Discount, Kupon = y → Par, Kupon > y → Premium."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Die Marktzinsen steigen. Was passiert mit dem Preis bestehender Anleihen?",
+   "optionen": [
+    "Er steigt",
+    "Er fällt",
+    "Er bleibt gleich",
+    "Er verdoppelt sich"
+   ],
+   "richtig": 1,
+   "erklaerung": "Preise und Zinsen laufen entgegengesetzt: Die festen Zahlungen werden mit höherem Zins abgezinst."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Nullkuponanleihe, Nennwert 1.000 €, Laufzeit 2 Jahre, Rendite 5 %. Preis?",
+   "optionen": [
+    "≈ 907,03 €",
+    "≈ 952,38 €",
+    "900,00 €",
+    "1.102,50 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "P = 1.000 / 1,05² = 1.000 / 1,1025 ≈ 907,03 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Anleihe reagiert am stärksten auf Zinsänderungen?",
+   "optionen": [
+    "Eine mit 1 Jahr Laufzeit",
+    "Eine mit 30 Jahren Laufzeit",
+    "Alle gleich",
+    "Die mit dem höchsten Kupon"
+   ],
+   "richtig": 1,
+   "erklaerung": "Längere Laufzeit → höheres Zinsänderungsrisiko (Duration)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wofür dienen Staatsanleihen (z. B. Bundesanleihen) am Finanzmarkt?",
+   "optionen": [
+    "Als risikofreie Benchmark für r_f",
+    "Als Beispiel für Junk Bonds",
+    "Als Ersatz für Aktien",
+    "Für Arbitrage zwischen Ländern"
+   ],
+   "richtig": 0,
+   "erklaerung": "In der eigenen Währung gelten sie meist als risikofrei. Ihre Rendite ist die Basis für den risikofreien Zins."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Ist der Kupon gleich der Rendite, notiert die Anleihe zum Nennwert (pari).",
+   "richtig": true,
+   "erklaerung": "Kupon = y → Par."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Kurz laufende Anleihen reagieren stärker auf Zinsänderungen als lang laufende.",
+   "richtig": false,
+   "erklaerung": "Umgekehrt: Lange Laufzeiten sind empfindlicher."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Junk Bonds bieten eine höhere Verzinsung als Investment-Grade-Anleihen.",
+   "richtig": true,
+   "erklaerung": "Höheres Ausfallrisiko → höherer Credit Spread."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Der einheitliche Diskontsatz, der den Preis einer Anleihe mit ihren Zahlungen gleichsetzt, heißt Yield to ___.",
+   "antworten": [
+    "maturity"
+   ],
+   "erklaerung": "YTM = Rendite bis zur Fälligkeit."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum fallen Anleihepreise, wenn die Zinsen steigen?",
+   "musterantwort": "Der Preis einer Anleihe ist der Barwert ihrer festen Zahlungen (Kupons und Nennwert). Steigt der Zins, werden diese Zahlungen stärker abgezinst, der Barwert sinkt. Anders gesagt: Neue Anleihen bringen jetzt mehr Zinsen, also will niemand mehr den alten, niedrigen Kupon zum alten Preis kaufen.",
+   "stichworte": [
+    [
+     "barwert",
+     "abzins",
+     "diskont"
+    ],
+    [
+     "fest",
+     "kupon"
+    ],
+    [
+     "neue anleihe",
+     "höhere rendite",
+     "mehr zinsen",
+     "weniger attraktiv",
+     "unattraktiv"
+    ]
+   ],
+   "stichwort_namen": [
+    "Barwert / abzinsen",
+    "feste Kupons",
+    "neue Anleihen besser"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre Discount, Par und Premium bei Anleihen.",
+   "musterantwort": "Discount: Kupon kleiner als die Rendite y, die Anleihe kostet weniger als den Nennwert (unter pari). Par: Kupon gleich y, Preis = Nennwert. Premium: Kupon größer als y, die Anleihe kostet mehr als den Nennwert (über pari).",
+   "stichworte": [
+    [
+     "unter",
+     "discount",
+     "diskont"
+    ],
+    [
+     "pari",
+     "nennwert",
+     "par"
+    ],
+    [
+     "über",
+     "premium",
+     "prämie"
+    ]
+   ],
+   "stichwort_namen": [
+    "unter pari",
+    "zum Nennwert",
+    "über pari"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Zero-Coupon-Bond, Nennwert 1.000 €, 2 Jahre Laufzeit, YTM 5 %. Preis?",
+   "optionen": [
+    "907,03 €",
+    "952,38 €",
+    "900,00 €",
+    "1.102,50 €"
+   ],
+   "richtig": 0,
+   "erklaerung": "P = 1.000 / 1,05² = 907,03 €."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Kupon 5 %, Marktrendite (YTM) 7 %. Wie notiert die Anleihe?",
+   "optionen": [
+    "Unter pari (Discount)",
+    "Über pari (Premium)",
+    "Genau zu pari",
+    "Gar nicht"
+   ],
+   "richtig": 0,
+   "erklaerung": "Kupon < YTM → Preis unter Nennwert, damit die Rendite stimmt."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Steigen die Marktzinsen, dann …",
+   "optionen": [
+    "sinken die Preise bestehender Anleihen",
+    "steigen die Preise bestehender Anleihen",
+    "bleiben die Preise gleich",
+    "steigen die Kupons bestehender Anleihen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Höherer Abzinsungssatz → niedrigerer Barwert der festen Zahlungen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Anleihen reagieren am stärksten auf Zinsänderungen?",
+   "optionen": [
+    "Lange Laufzeit, niedriger Kupon (z. B. lange Zero-Bonds)",
+    "Kurze Laufzeit, hoher Kupon",
+    "Tagesgeld",
+    "Alle gleich stark"
+   ],
+   "richtig": 0,
+   "erklaerung": "Je später das Geld kommt, desto stärker wirkt der Zins (hohe Duration)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Anleihen mit Rating unter BBB nennt man …",
+   "optionen": [
+    "High-Yield- oder Junk-Bonds",
+    "Staatsanleihen",
+    "Zero-Bonds",
+    "Pfandbriefe"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ab BBB aufwärts: Investment Grade."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Entspricht der Kupon dem YTM, notiert die Anleihe zu pari.",
+   "richtig": true,
+   "erklaerung": "Dann ist der Preis genau der Nennwert."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Unternehmensanleihen rentieren meist höher als vergleichbare sichere Staatsanleihen. Die Differenz heißt Credit Spread.",
+   "richtig": true,
+   "erklaerung": "Ausgleich für das Ausfallrisiko."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der Kupon einer Festzinsanleihe ändert sich, wenn die Marktzinsen steigen.",
+   "richtig": false,
+   "erklaerung": "Der Kupon ist fest. Es ändert sich der Preis."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Der Zins, der den Barwert aller Zahlungen einer Anleihe gleich ihrem Preis macht, heißt ___.",
+   "antworten": [
+    "YTM",
+    "Yield to Maturity",
+    "Rendite",
+    "Effektivrendite"
+   ],
+   "erklaerung": "Der IRR der Anleihe."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Eine Anleihe ohne laufende Zinszahlungen, die nur den Nennwert am Ende zahlt, heißt ___.",
+   "antworten": [
+    "Zero-Coupon-Bond",
+    "Zerobond",
+    "Zero-Bond",
+    "Nullkuponanleihe",
+    "Zero Coupon Bond"
+   ],
+   "erklaerung": "Sie wird mit Abschlag (unter pari) ausgegeben."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum sinkt der Preis einer bestehenden Anleihe, wenn die Marktzinsen steigen?",
+   "musterantwort": "Der Kupon der alten Anleihe ist fest. Neue Anleihen bieten jetzt höhere Zinsen, die alte ist weniger attraktiv. Ihr Preis fällt so weit, bis ihre Rendite (YTM) dem neuen Marktzins entspricht. Mathematisch: Die festen Zahlungen werden mit einem höheren Zins abgezinst, der Barwert sinkt.",
+   "stichworte": [
+    [
+     "fest",
+     "kupon"
+    ],
+    [
+     "neue",
+     "höhere zins",
+     "attraktiv"
+    ],
+    [
+     "barwert",
+     "abzins",
+     "diskont",
+     "rendite",
+     "ytm"
+    ]
+   ],
+   "stichwort_namen": [
+    "fester Kupon",
+    "neue Anleihen attraktiver",
+    "Barwert/Rendite"
+   ]
+  }
+ ],
+ "6": [
+  {
+   "typ": "auswahl",
+   "frage": "Warum ist die Investment Opportunity Curve F(I) konkav?",
+   "optionen": [
+    "Weil die Zinsen steigen",
+    "Weil die besten Projekte zuerst kommen und jeder weitere Euro weniger bringt",
+    "Weil Projekte nicht teilbar sind",
+    "Weil Steuern anfallen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Projekte werden nach Rendite sortiert → abnehmender Grenzertrag."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Windpark: I₁ = 150/100/50, I₂ = 200/120/−50, I₃ = 85/80/90 (stark/normal/schwach). Wer gewinnt nach Maximin?",
+   "optionen": [
+    "I₁",
+    "I₂",
+    "I₃",
+    "Alle gleich"
+   ],
+   "richtig": 2,
+   "erklaerung": "Schlechteste Ergebnisse: 50, −50, 80. Das beste davon ist 80 → I₃ (Pessimist)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Gleiches Beispiel, Wahrscheinlichkeiten 10 % / 50 % / 40 %. Erwartungswert von I₁?",
+   "optionen": [
+    "85",
+    "100",
+    "84,5",
+    "60"
+   ],
+   "richtig": 0,
+   "erklaerung": "0,1 · 150 + 0,5 · 100 + 0,4 · 50 = 15 + 50 + 20 = 85. Damit gewinnt I₁ nach Erwartungswert."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Mehrere Projekte, die man kombinieren kann. Welche Entscheidung ist das?",
+   "optionen": [
+    "Durchführungsentscheidung",
+    "Auswahlentscheidung",
+    "Programmentscheidung",
+    "Finanzierungsentscheidung"
+   ],
+   "richtig": 2,
+   "erklaerung": "Ein Projekt: ja/nein (Durchführung). Echte Alternativen: Auswahl. Kombinierbar: Programm."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was unterscheidet „Risiko“ von „Ambiguität“?",
+   "optionen": [
+    "Bei Risiko kennt man die Wahrscheinlichkeiten, bei Ambiguität nicht",
+    "Bei Risiko weiß man, was eintritt",
+    "Ambiguität gibt es nur bei Aktien",
+    "Kein Unterschied"
+   ],
+   "richtig": 0,
+   "erklaerung": "Sicherheit: Zustand bekannt. Risiko: Wahrscheinlichkeiten bekannt. Ambiguität: Wahrscheinlichkeiten unbekannt."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was zeigt das St.-Petersburg-Paradox?",
+   "optionen": [
+    "Dass Arbitrage unmöglich ist",
+    "Dass Menschen trotz unendlichem Erwartungswert nur wenig zahlen, deshalb braucht man den Erwartungsnutzen",
+    "Dass Zinsen negativ sein können",
+    "Dass Maximax immer gewinnt"
+   ],
+   "richtig": 1,
+   "erklaerung": "Bernoulli: Der Erwartungsnutzen berücksichtigt Risikoscheu."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei nicht teilbaren Projekten ist das Sortieren nach Rendite immer optimal.",
+   "richtig": false,
+   "erklaerung": "Nein, im Wasserkraft-Beispiel bringt ein anderes Paket mehr (43,5 statt 43). Man muss alle Kombinationen im Budget vergleichen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Maximax ist die Regel des Optimisten.",
+   "richtig": true,
+   "erklaerung": "Er schaut nur auf die besten Ergebnisse (im Beispiel gewinnt I₂ mit 200)."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Im perfekten Kapitalmarkt kann man zum selben Zins anlegen und leihen, ohne Mengengrenze.",
+   "richtig": true,
+   "erklaerung": "Dazu: rationale Akteure, niemand beeinflusst den Zins, keine Steuern und Transaktionskosten, gleiche Informationen."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Die Entscheidungsregel des Pessimisten heißt ___.",
+   "antworten": [
+    "maximin",
+    "maximin-regel"
+   ],
+   "erklaerung": "Maximin: das beste der schlechtesten Ergebnisse."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum ist Geld heute mehr wert als Geld morgen? Nenne Gründe.",
+   "musterantwort": "1. Konsum jetzt ist schöner als später. 2. Man kann das Geld zwischendurch anlegen und Zinsen bekommen. 3. Aufbewahren kostet meist nichts. 4. Man könnte vor der Auszahlung sterben. Deshalb werden zukünftige Zahlungen abgezinst.",
+   "stichworte": [
+    [
+     "konsum",
+     "jetzt",
+     "schöner",
+     "sofort"
+    ],
+    [
+     "anlegen",
+     "zins",
+     "investier"
+    ],
+    [
+     "sterben",
+     "tod",
+     "unsicher"
+    ]
+   ],
+   "stichwort_namen": [
+    "Konsum jetzt",
+    "anlegen / Zinsen",
+    "Unsicherheit"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre die Regeln Maximin, Maximax und Erwartungswert.",
+   "musterantwort": "Maximin (Pessimist): Für jedes Projekt das schlechteste Ergebnis nehmen, dann das beste davon wählen. Maximax (Optimist): das beste der besten Ergebnisse. Erwartungswert: Wahrscheinlichkeit mal Ergebnis aufsummieren und das höchste wählen. Nur der Erwartungswert braucht Wahrscheinlichkeiten.",
+   "stichworte": [
+    [
+     "schlechteste",
+     "pessimist"
+    ],
+    [
+     "beste",
+     "optimist"
+    ],
+    [
+     "wahrscheinlichkeit"
+    ]
+   ],
+   "stichwort_namen": [
+    "Maximin = schlechteste",
+    "Maximax = beste",
+    "Wahrscheinlichkeiten"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Warum verläuft die Investment Opportunity Curve F(I) typischerweise konkav?",
+   "optionen": [
+    "Die Grenzrendite zusätzlicher Investitionen nimmt ab (die besten Projekte zuerst)",
+    "Alle Investitionen sind gleich rentabel",
+    "Weil die Zinsen steigen",
+    "Weil Konsum verboten ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Man realisiert zuerst die rentabelsten Projekte, jedes weitere bringt weniger."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist eine Investition im finanzwirtschaftlichen Sinn?",
+   "optionen": [
+    "Eine Zahlungsreihe, die mit einer Auszahlung beginnt (heute verzichten, später mehr erhalten)",
+    "Jeder Konsum",
+    "Nur der Kauf von Aktien",
+    "Eine Schenkung"
+   ],
+   "richtig": 0,
+   "erklaerung": "Typisch: −I₀ heute, danach Rückflüsse."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Annahme gehört zum perfekten Kapitalmarkt?",
+   "optionen": [
+    "Soll- und Habenzins sind gleich, keine Transaktionskosten",
+    "Kreditzins höher als Anlagezins",
+    "Kredite sind begrenzt",
+    "Jede Transaktion wird besteuert"
+   ],
+   "richtig": 0,
+   "erklaerung": "Jeder kann zum selben Zins beliebig leihen und anlegen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was beschreibt die Zeitpräferenz?",
+   "optionen": [
+    "Wie jemand Konsum heute gegenüber Konsum morgen bewertet",
+    "Die Laufzeit eines Kredits",
+    "Die Uhrzeit einer Investition",
+    "Den Zins der Bank"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ungeduldige wollen lieber heute konsumieren."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Das Teilbarkeitsproblem bedeutet, dass …",
+   "optionen": [
+    "reale Projekte oft nur ganz oder gar nicht durchgeführt werden können",
+    "Geld nicht teilbar ist",
+    "Aktien nicht geteilt werden dürfen",
+    "Zinsen nicht anteilig berechnet werden"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die glatte Kurve F(I) ist eine Vereinfachung, Projekte sind meist unteilbar."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Ohne Kapitalmarkt entspricht im Optimum die Grenzrendite der Investition der Zeitpräferenzrate des Investors.",
+   "richtig": true,
+   "erklaerung": "Tangentialpunkt von Indifferenzkurve und Investitionskurve."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei Unsicherheit reicht es immer, nur den Erwartungswert der Rückflüsse zu betrachten.",
+   "richtig": false,
+   "erklaerung": "Auch das Risiko und die Risikoeinstellung des Investors zählen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Investieren heißt, heute auf Konsum zu verzichten, um später mehr konsumieren zu können.",
+   "richtig": true,
+   "erklaerung": "Das ist der Kern jeder Investitionsentscheidung."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Die Kurve, die zeigt, wie viel Rückfluss man für jeden investierten Betrag erhält, heißt Investment Opportunity ___.",
+   "antworten": [
+    "Curve",
+    "Kurve"
+   ],
+   "erklaerung": "Kurz: F(I)."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Wer bei gleichem Erwartungswert die sichere Zahlung vorzieht, ist ___.",
+   "antworten": [
+    "risikoavers",
+    "risikoscheu",
+    "risk averse",
+    "risikoavers."
+   ],
+   "erklaerung": "Risikoneutral: nur der Erwartungswert zählt."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum investiert man nicht unbegrenzt? Erkläre mit der Grenzrendite.",
+   "musterantwort": "Die Investment Opportunity Curve ist konkav: Die ersten Projekte haben eine hohe Rendite, jedes weitere weniger. Man investiert, solange die Grenzrendite höher ist als der Zins bzw. die eigene Zeitpräferenz. Danach lohnt der zusätzliche Konsumverzicht nicht mehr.",
+   "stichworte": [
+    [
+     "konkav",
+     "abnehm",
+     "sinkt",
+     "weniger"
+    ],
+    [
+     "grenzrendite",
+     "grenz"
+    ],
+    [
+     "zins",
+     "zeitpräferenz",
+     "konsum"
+    ]
+   ],
+   "stichwort_namen": [
+    "abnehmende Rendite",
+    "Grenzrendite",
+    "Vergleich mit Zins/Konsum"
+   ]
+  }
+ ],
+ "7": [
+  {
+   "typ": "auswahl",
+   "frage": "Was besagt die Fisher-Separation?",
+   "optionen": [
+    "Investitions- und Konsumentscheidung lassen sich trennen",
+    "Man muss Kredite und Anleihen trennen",
+    "Nominal- und Realzins sind gleich",
+    "Eigentümer wollen alle etwas anderes"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst investieren wie für alle optimal, dann jeder individuell über die Bank sparen oder leihen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Bis zu welchem Punkt investiert man mit Kapitalmarkt (Zins i) ins Projekt?",
+   "optionen": [
+    "Bis F(I) = I",
+    "Bis F′(I*) = 1 + i",
+    "Bis das ganze Vermögen investiert ist",
+    "Bis F′(I) = 0"
+   ],
+   "richtig": 1,
+   "erklaerung": "Der letzte Euro im Projekt soll genauso viel bringen wie bei der Bank (1 + i)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Ein sehr ungeduldiger Eigentümer (will viel heute konsumieren). Was macht er bei perfektem Kapitalmarkt?",
+   "optionen": [
+    "Er investiert weniger ins Projekt",
+    "Er investiert gleich viel wie alle und leiht zusätzlich Geld",
+    "Er investiert gar nicht",
+    "Er spart bei der Bank"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Projektinvestition ist für alle gleich. Ungeduldige leihen, Geduldige legen an."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Der Zins steigt. Was passiert mit der optimalen Projektinvestition?",
+   "optionen": [
+    "Sie steigt",
+    "Sie sinkt",
+    "Sie bleibt gleich",
+    "Sie wird negativ"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die Bank wird attraktiver, also lohnen sich weniger Projekt-Euros (bei i = 0: I = 4, bei i = 10 %: I ≈ 3,31)."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Herr L.: W₀ = 12, F(I) = 4·√I, U = C₀ · C₁, ohne Bank. Was ist optimal?",
+   "optionen": [
+    "C₀ = 6, I = 6",
+    "C₀ = 8, I = 4",
+    "C₀ = 10, I = 2",
+    "C₀ = 12, I = 0"
+   ],
+   "richtig": 1,
+   "erklaerung": "U = C₀ · 4√(12 − C₀) ableiten und 0 setzen → C₀ = 8, I = 4, C₁ = 8, Nutzen 64."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Indifferenzkurven können sich schneiden.",
+   "richtig": false,
+   "erklaerung": "Nein, das würde der Transitivität widersprechen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Nach der Fisher-Separation wollen alle Eigentümer dieselbe Investition.",
+   "richtig": true,
+   "erklaerung": "Deshalb kann das Management einfach den Firmenwert maximieren."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei i = 0 % investiert Herr L. weniger ins Projekt als bei i = 10 %.",
+   "richtig": false,
+   "erklaerung": "Umgekehrt: i = 0 → I = 4, i = 10 % → I ≈ 3,31."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Im Optimum ohne Kapitalmarkt berührt die höchste ___ die Konsummöglichkeitskurve.",
+   "antworten": [
+    "indifferenzkurve",
+    "indifferenzkurven",
+    "nutzenkurve"
+   ],
+   "erklaerung": "Tangentialpunkt: Weiter oben rechts geht nicht, weil die Möglichkeiten das begrenzen."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Was besagt die Fisher-Separation und warum ist sie praktisch?",
+   "musterantwort": "Mit perfektem Kapitalmarkt kann man die Investitionsentscheidung von der Konsumentscheidung trennen. Schritt 1: ins Projekt investieren, bis der letzte Euro nur noch 1 + i bringt (F′(I) = 1 + i), das ist für alle gleich. Schritt 2: Jeder verschiebt seinen Konsum über die Bank (leihen oder anlegen). Praktisch: Alle Eigentümer wollen dieselbe Investition, das Management maximiert einfach den Firmenwert.",
+   "stichworte": [
+    [
+     "getrennt",
+     "trennen",
+     "unabhängig",
+     "separat"
+    ],
+    [
+     "1 + i",
+     "f′",
+     "f'",
+     "grenz",
+     "letzte euro"
+    ],
+    [
+     "leihen",
+     "anlegen",
+     "sparen",
+     "bank"
+    ]
+   ],
+   "stichwort_namen": [
+    "getrennt",
+    "F′(I) = 1 + i",
+    "über die Bank"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum investiert man genau bis F′(I) = 1 + i?",
+   "musterantwort": "Solange ein weiterer Euro im Projekt mehr bringt als 1 + i bei der Bank, lohnt er sich im Projekt. Sobald der letzte Euro im Projekt weniger bringt als die Bank, wäre er bei der Bank besser angelegt. Das Optimum liegt genau dort, wo beides gleich viel bringt.",
+   "stichworte": [
+    [
+     "letzte euro",
+     "letzter euro",
+     "weiterer euro",
+     "grenz",
+     "zusätzlich"
+    ],
+    [
+     "bank",
+     "zins"
+    ],
+    [
+     "gleich",
+     "mehr",
+     "lohnt",
+     "besser"
+    ]
+   ],
+   "stichwort_namen": [
+    "letzter Euro",
+    "Bank / Zins",
+    "Vergleich"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was besagt das Fisher-Separationstheorem?",
+   "optionen": [
+    "Bei perfektem Kapitalmarkt ist die Investitionsentscheidung unabhängig von den Konsumpräferenzen der Eigentümer",
+    "Investition und Konsum sind identisch",
+    "Unternehmen sollen nicht investieren",
+    "Nur risikolose Projekte zählen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Erst Investition nach Marktzins, dann Konsum über den Kapitalmarkt anpassen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Mit perfektem Kapitalmarkt investiert man bis dort, wo …",
+   "optionen": [
+    "die Grenzrendite der Investition dem Marktzins entspricht",
+    "die Grenzrendite 0 ist",
+    "das ganze Vermögen investiert ist",
+    "der Zins maximal ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Tangentialpunkt von Kapitalmarktgerade und Investitionskurve."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Ohne Kapitalmarkt hängt die optimale Investitionsmenge ab von …",
+   "optionen": [
+    "den persönlichen Konsumpräferenzen (Indifferenzkurven)",
+    "nur dem Marktzins",
+    "der Börse",
+    "dem Steuersatz"
+   ],
+   "richtig": 0,
+   "erklaerung": "Ohne Leihen und Anlegen muss jeder selbst abwägen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Steigung hat die Kapitalmarktgerade im (C₀, C₁)-Diagramm?",
+   "optionen": [
+    "−(1 + i)",
+    "−1",
+    "i",
+    "0"
+   ],
+   "richtig": 0,
+   "erklaerung": "1 € heute weniger Konsum = (1 + i) € morgen mehr."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ermöglicht der Kapitalmarkt zusätzlich zur Realinvestition?",
+   "optionen": [
+    "Geld leihen oder anlegen, um Konsum zeitlich zu verschieben",
+    "Nur Steuern sparen",
+    "Risiko vollständig beseitigen",
+    "Zinsen abschaffen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Dadurch kann jeder seinen Wunschkonsum erreichen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Mit perfektem Kapitalmarkt erreichen alle Eigentümer mindestens das gleiche Nutzenniveau wie ohne.",
+   "richtig": true,
+   "erklaerung": "Die zusätzliche Möglichkeit zu leihen und anzulegen kann nur helfen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Nach Fisher sollten ungeduldige Eigentümer das Unternehmen weniger investieren lassen als geduldige.",
+   "richtig": false,
+   "erklaerung": "Alle wollen dasselbe Investitionsprogramm. Ungeduldige leihen sich dann einfach Geld für den Konsum heute."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei perfektem Kapitalmarkt maximiert die Kapitalwert-Regel (NPV) das Vermögen der Eigentümer.",
+   "richtig": true,
+   "erklaerung": "Deshalb dürfen Manager einfach den NPV maximieren."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Die Linien gleichen Nutzens im Konsumdiagramm heißen ___.",
+   "antworten": [
+    "Indifferenzkurven",
+    "Indifferenzkurve"
+   ],
+   "erklaerung": "Je weiter rechts oben, desto höher der Nutzen."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Die Trennung von Investitions- und Konsumentscheidung heißt ___-Separation.",
+   "antworten": [
+    "Fisher"
+   ],
+   "erklaerung": "Irving Fisher, 1930."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre das Fisher-Separationstheorem und warum es für Manager praktisch ist.",
+   "musterantwort": "Bei perfektem Kapitalmarkt wählt man zuerst das Investitionsprogramm, das den Kapitalwert (NPV) maximiert, also bis die Grenzrendite dem Marktzins entspricht. Danach passt jeder Eigentümer seinen Konsum über den Kapitalmarkt an (leihen oder anlegen). Manager müssen die Präferenzen der Eigentümer also nicht kennen, sie maximieren einfach den NPV.",
+   "stichworte": [
+    [
+     "perfekt",
+     "kapitalmarkt"
+    ],
+    [
+     "npv",
+     "kapitalwert",
+     "barwert",
+     "vermögen"
+    ],
+    [
+     "leihen",
+     "anlegen",
+     "verschieb",
+     "kredit"
+    ],
+    [
+     "präferenz",
+     "nicht kennen",
+     "unabhängig"
+    ]
+   ],
+   "stichwort_namen": [
+    "perfekter Kapitalmarkt",
+    "NPV maximieren",
+    "leihen/anlegen",
+    "Präferenzen egal"
+   ]
+  }
+ ],
+ "8": [
+  {
+   "typ": "auswahl",
+   "frage": "Was kennzeichnet den Hirshleifer-Fall?",
+   "optionen": [
+    "Sollzins und Habenzins sind gleich",
+    "Sollzins (Leihen) ist höher als Habenzins (Sparen)",
+    "Das Kreditvolumen ist begrenzt",
+    "Es gibt keine Zinsen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Segmentierter Kapitalmarkt: zwei Kapitalmarktgeraden, die Fisher-Separation gilt nicht mehr."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie wird das Programm im Dean-Modell bestimmt?",
+   "optionen": [
+    "Größtes Projekt zuerst",
+    "Schnittpunkt von Kapitalnachfrage (fallende Rendite) und Kapitalangebot (steigender Zins)",
+    "Nur über den Erwartungswert",
+    "Per Losverfahren"
+   ],
+   "richtig": 1,
+   "erklaerung": "Investitionen nach fallender Rendite, Kredite nach steigendem Zins sortieren, Schnittpunkt suchen. Investition und Finanzierung werden simultan geplant."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Im Dean-Beispiel ist I₄ (Rendite 10 %) das Grenzprojekt. Wie hoch ist der endogene Kalkulationszins?",
+   "optionen": [
+    "8 %",
+    "9 %",
+    "10 %",
+    "11 %"
+   ],
+   "richtig": 2,
+   "erklaerung": "Der Kalkulationszins ergibt sich aus dem Schnittpunkt: Rendite des Grenzprojekts = 10 %."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Hirshleifer: Wer eine starke Gegenwartspräferenz hat, …",
+   "optionen": [
+    "… investiert wie im Punkt A (Sollzins) und leiht zusätzlich",
+    "… investiert wie im Punkt Z und spart",
+    "… investiert gar nicht",
+    "… macht kein Bankgeschäft"
+   ],
+   "richtig": 0,
+   "erklaerung": "Starke Zukunftspräferenz → wie Z investieren und sparen. Ausgeglichen → Optimum auf der Kurve zwischen A und Z, ohne Bank."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was ist strenge Kapitalrationierung?",
+   "optionen": [
+    "Der Kreditzins steigt mit dem Volumen",
+    "Das Kreditvolumen ist begrenzt",
+    "Soll- und Habenzins sind ungleich",
+    "Es gibt nur Eigenkapital"
+   ],
+   "richtig": 1,
+   "erklaerung": "Schwach: Zins steigt mit Volumen (Dean). Streng: harte Obergrenze, z. B. mit linearer Programmierung lösen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Im Hirshleifer-Fall gilt die Fisher-Separation weiterhin.",
+   "richtig": false,
+   "erklaerung": "Nein, die Investition hängt jetzt von der Zeitpräferenz ab (Klienteleffekt)."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Im Dean-Modell werden Investition und Finanzierung gleichzeitig optimiert.",
+   "richtig": true,
+   "erklaerung": "Simultan über Kapitalnachfrage- und Kapitalangebotskurve, der Konsum kommt danach."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei schwacher Kapitalrationierung steigt der Kreditzins mit dem Kreditvolumen.",
+   "richtig": true,
+   "erklaerung": "Genau das bildet das Dean-Modell ab."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Dass Anleger mit unterschiedlicher Zeitpräferenz unterschiedlich investieren, heißt ___effekt.",
+   "antworten": [
+    "klientel",
+    "klienteleffekt",
+    "clientele",
+    "kliententel"
+   ],
+   "erklaerung": "Klienteleffekt (Clientele Effect) im Hirshleifer-Fall."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Erkläre das Vorgehen im Dean-Modell.",
+   "musterantwort": "1. Kapitalnachfragekurve: Investitionsprojekte nach fallender Rendite sortieren und kumulieren. 2. Kapitalangebotskurve: Kredite nach steigendem Zins sortieren. 3. Der Schnittpunkt bestimmt das optimale Programm, das Grenzprojekt liefert den endogenen Kalkulationszins. Investition und Finanzierung werden gleichzeitig entschieden.",
+   "stichworte": [
+    [
+     "nachfrage",
+     "rendite"
+    ],
+    [
+     "angebot",
+     "kredit",
+     "zins"
+    ],
+    [
+     "schnittpunkt",
+     "schneid"
+    ]
+   ],
+   "stichwort_namen": [
+    "Nachfrage nach Rendite",
+    "Angebot nach Zins",
+    "Schnittpunkt"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Was ist der Hirshleifer-Fall und was ist der Klienteleffekt?",
+   "musterantwort": "Im Hirshleifer-Fall ist der Sollzins (Leihen) höher als der Habenzins (Sparen), der Kapitalmarkt ist segmentiert. Dann gilt die Fisher-Separation nicht mehr. Klienteleffekt: Wer ungeduldig ist (Gegenwartspräferenz), investiert weniger und leiht; wer geduldig ist (Zukunftspräferenz), investiert mehr und spart; dazwischen ohne Bankgeschäft.",
+   "stichworte": [
+    [
+     "sollzins",
+     "habenzins",
+     "ungleich",
+     "unterschiedlich",
+     "höher"
+    ],
+    [
+     "gegenwart",
+     "ungeduldig",
+     "leih"
+    ],
+    [
+     "zukunft",
+     "geduldig",
+     "spar"
+    ]
+   ],
+   "stichwort_namen": [
+    "Soll ≠ Haben",
+    "Ungeduldig: leihen",
+    "Geduldig: sparen"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie werden im Dean-Modell Projekte und Finanzierungen sortiert?",
+   "optionen": [
+    "Projekte nach Rendite absteigend, Finanzierungen nach Kosten aufsteigend",
+    "Nach Größe",
+    "Alphabetisch",
+    "Nach Laufzeit"
+   ],
+   "richtig": 0,
+   "erklaerung": "So entstehen Kapitalnachfrage- und Kapitalangebotskurve."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wo liegt im Dean-Modell das optimale Budget?",
+   "optionen": [
+    "Wo sich Kapitalnachfrage- und Kapitalangebotskurve schneiden (Grenzrendite = Grenzkosten des Kapitals)",
+    "Wo das größte Projekt endet",
+    "Wo alle Projekte finanziert sind",
+    "Wo der Zins 0 ist"
+   ],
+   "richtig": 0,
+   "erklaerung": "Rechts vom Schnittpunkt kostet das Kapital mehr, als die Projekte bringen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche drei Bereiche gibt es im Hirshleifer-Fall?",
+   "optionen": [
+    "Kreditnehmer, Anleger und Selbstversorger (Präferenzen zählen wieder)",
+    "Nur Anleger",
+    "Käufer, Verkäufer und Händler",
+    "Es gibt immer eine eindeutige Lösung"
+   ],
+   "richtig": 0,
+   "erklaerung": "Je nach Präferenz liegt das Optimum am Soll-Tangentialpunkt, am Haben-Tangentialpunkt oder dazwischen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie heißt es, wenn ein Investor nur begrenzt Kredit bekommt?",
+   "optionen": [
+    "Kreditrationierung (Kapitalbeschränkung)",
+    "Perfekter Markt",
+    "Arbitrage",
+    "Inflation"
+   ],
+   "richtig": 0,
+   "erklaerung": "Eine weitere Form von Marktunvollkommenheit."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Im Hirshleifer-Fall gilt die Fisher-Separation nicht mehr uneingeschränkt.",
+   "richtig": true,
+   "erklaerung": "Die Präferenzen der Eigentümer beeinflussen wieder die Investition."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Das Dean-Modell berücksichtigt ausdrücklich die Konsumpräferenzen der Eigentümer.",
+   "richtig": false,
+   "erklaerung": "Das Dean-Modell betrachtet nur Renditen und Kapitalkosten."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Ist der Sollzins höher als der Habenzins, kann das optimale Investitionsvolumen zwischen den beiden Tangentialpunkten liegen.",
+   "richtig": true,
+   "erklaerung": "Dann investiert der Eigentümer nach seiner eigenen Zeitpräferenz (Selbstversorger)."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Im Dean-Modell schneiden sich Kapitalnachfrage- und Kapital___kurve im Optimum.",
+   "antworten": [
+    "angebots",
+    "Angebots",
+    "angebot"
+   ],
+   "erklaerung": "Kapitalangebotskurve = Finanzierungskosten aufsteigend."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den Zins, den man für einen Kredit zahlen muss, nennt man ___.",
+   "antworten": [
+    "Sollzins"
+   ],
+   "erklaerung": "Den Zins für Geldanlagen nennt man Habenzins."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Warum gilt die Fisher-Separation im Hirshleifer-Fall (Sollzins > Habenzins) nicht mehr vollständig?",
+   "musterantwort": "Es gibt nicht mehr einen einzigen Marktzins: Leihen ist teurer als Anlegen. Welcher Zins die Investitionsgrenze bestimmt, hängt davon ab, ob der Eigentümer Kreditnehmer oder Anleger ist, also von seinen Konsumpräferenzen. Liegt er dazwischen, investiert er nach seiner eigenen Zeitpräferenz.",
+   "stichworte": [
+    [
+     "soll",
+     "haben",
+     "zwei zins",
+     "unterschiedlich"
+    ],
+    [
+     "kreditnehmer",
+     "anleger",
+     "leih",
+     "anleg"
+    ],
+    [
+     "präferenz",
+     "konsumwunsch",
+     "zeitpräferenz",
+     "abhängig"
+    ]
+   ],
+   "stichwort_namen": [
+    "Soll ≠ Haben",
+    "Kreditnehmer/Anleger",
+    "Präferenzen zählen"
+   ]
+  }
+ ],
+ "9": [
+  {
+   "typ": "auswahl",
+   "frage": "Düngerfabrik: kostet 250 Mio. $, bringt ewig 35 Mio. $ pro Jahr, r = 10 %. NPV?",
+   "optionen": [
+    "+100 Mio. $",
+    "−215 Mio. $",
+    "+35 Mio. $",
+    "+350 Mio. $"
+   ],
+   "richtig": 0,
+   "erklaerung": "NPV = −250 + 35 / 0,10 = −250 + 350 = +100 Mio. $ → bauen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Gleiche Düngerfabrik: Wie hoch ist die IRR?",
+   "optionen": [
+    "10 %",
+    "14 %",
+    "35 %",
+    "25 %"
+   ],
+   "richtig": 1,
+   "erklaerung": "−250 + 35 / IRR = 0 → IRR = 35 / 250 = 14 %. Bis 4 Prozentpunkte Fehler bei r bleibt die Entscheidung gleich."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wann funktioniert die IRR-Regel garantiert?",
+   "optionen": [
+    "Immer",
+    "Wenn alle negativen Cashflows vor den positiven liegen",
+    "Wenn der NPV negativ ist",
+    "Nur bei ewigen Renten"
+   ],
+   "richtig": 1,
+   "erklaerung": "Erst zahlen, dann kassieren. Sonst drohen die drei Fallen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Cashflows: +550.000, −500.000, −500.000, −500.000, +1.000.000. Was gilt?",
+   "optionen": [
+    "Es gibt genau eine IRR",
+    "Es gibt zwei IRRs (7,16 % und 33,67 %), die IRR-Regel versagt",
+    "Es gibt keine IRR",
+    "Der NPV ist immer positiv"
+   ],
+   "richtig": 1,
+   "erklaerung": "Das Vorzeichen wechselt zweimal → zwei IRRs. NPV(10 %) ≈ −10.413 € → nicht unterschreiben."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "NPV-Regel und IRR-Regel widersprechen sich. Was tust du?",
+   "optionen": [
+    "Der IRR folgen",
+    "Der NPV-Regel folgen",
+    "Münze werfen",
+    "Das Projekt immer ablehnen"
+   ],
+   "richtig": 1,
+   "erklaerung": "Die NPV-Regel funktioniert immer. Die IRR ist eine gute Zusatzinfo zur Empfindlichkeit."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Die NPV-Regel liefert immer die richtige Entscheidung.",
+   "richtig": true,
+   "erklaerung": "Sie misst direkt den Wertzuwachs heute."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Bei „erst kassieren, dann zahlen“ bedeutet eine hohe IRR eine gute Rendite.",
+   "richtig": false,
+   "erklaerung": "Das ist wie ein Kredit: Eine hohe IRR heißt hier teurer Kredit. Regel umdrehen oder NPV nutzen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Mehrere Vorzeichenwechsel können zu mehreren oder gar keiner IRR führen.",
+   "richtig": true,
+   "erklaerung": "Dann nur die NPV-Regel benutzen."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Eine Kurve, die den NPV in Abhängigkeit vom Zins r zeigt, heißt NPV-___.",
+   "antworten": [
+    "profil",
+    "profile"
+   ],
+   "erklaerung": "Wo das NPV-Profil die Null schneidet, liegt die IRR."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Nenne die drei Fallen der IRR-Regel.",
+   "musterantwort": "1. Verzögerte Investition (erst Geld bekommen, dann zahlen): wie ein Kredit, hohe IRR heißt teuer. 2. Mehrere IRRs, wenn das Vorzeichen mehrmals wechselt: Man weiß nicht, welche gilt. 3. Keine IRR: Das NPV-Profil schneidet die Null nie. In allen Fällen hilft die NPV-Regel.",
+   "stichworte": [
+    [
+     "verzögert",
+     "delayed",
+     "kredit",
+     "erst kassieren",
+     "erst geld"
+    ],
+    [
+     "mehrere",
+     "multiple",
+     "zwei"
+    ],
+    [
+     "keine",
+     "nonexistent",
+     "nicht existent",
+     "existiert nicht"
+    ]
+   ],
+   "stichwort_namen": [
+    "verzögerte Investition",
+    "mehrere IRRs",
+    "keine IRR"
+   ]
+  },
+  {
+   "typ": "freitext",
+   "frage": "Wann darf man die IRR-Regel benutzen und was tut man, wenn sie der NPV-Regel widerspricht?",
+   "musterantwort": "Die IRR-Regel (annehmen, wenn IRR > Kapitalkosten) ist nur sicher bei Stand-alone-Projekten, bei denen alle negativen Cashflows vor den positiven kommen. Widersprechen sich die Regeln, gilt immer die NPV-Regel.",
+   "stichworte": [
+    [
+     "negativ",
+     "kosten",
+     "zahlen"
+    ],
+    [
+     "vor",
+     "zuerst",
+     "erst",
+     "dann"
+    ],
+    [
+     "npv"
+    ]
+   ],
+   "stichwort_namen": [
+    "negative Cashflows",
+    "zuerst",
+    "NPV gilt"
+   ]
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wann führen NPV- und IRR-Regel bei einem normalen Projekt (erst Auszahlung, dann Einzahlungen) zum gleichen Ergebnis?",
+   "optionen": [
+    "Wenn es genau einen IRR gibt: NPV > 0 genau dann, wenn IRR > Kapitalkosten",
+    "Nie",
+    "Nur bei r = 0",
+    "Nur bei negativen Cashflows"
+   ],
+   "richtig": 0,
+   "erklaerung": "Bei einem fallenden NPV-Profil mit einer Nullstelle stimmen beide Regeln überein."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Ein „Delayed Investment“ (erst Einzahlung, später Auszahlung) sollte angenommen werden, wenn …",
+   "optionen": [
+    "der IRR kleiner ist als die Kapitalkosten (die Regel dreht sich um)",
+    "der IRR größer ist als die Kapitalkosten",
+    "der IRR 0 ist",
+    "immer"
+   ],
+   "richtig": 0,
+   "erklaerung": "Hier steigt das NPV-Profil mit dem Zins. Am sichersten: direkt den NPV rechnen."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Wie viele IRRs kann ein Projekt haben, wenn das Vorzeichen der Cashflows zweimal wechselt?",
+   "optionen": [
+    "Bis zu zwei",
+    "Genau einen",
+    "Unendlich viele",
+    "Keinen"
+   ],
+   "richtig": 0,
+   "erklaerung": "Faustregel: höchstens so viele IRRs wie Vorzeichenwechsel."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Was zeigt das NPV-Profil?",
+   "optionen": [
+    "Den NPV in Abhängigkeit vom Abzinsungssatz",
+    "Die Cashflows über die Zeit",
+    "Den Aktienkurs",
+    "Die Laufzeit"
+   ],
+   "richtig": 0,
+   "erklaerung": "Die Nullstelle des Profils ist der IRR."
+  },
+  {
+   "typ": "auswahl",
+   "frage": "Welche Regel ist im Zweifel die verlässlichste?",
+   "optionen": [
+    "Die NPV-Regel",
+    "Die IRR-Regel",
+    "Die Payback-Regel",
+    "„Das größte Projekt zuerst“"
+   ],
+   "richtig": 0,
+   "erklaerung": "Der NPV misst direkt den Wertzuwachs und hat keine der IRR-Fallen."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Der IRR ist genau der Zinssatz, bei dem das NPV-Profil die x-Achse schneidet.",
+   "richtig": true,
+   "erklaerung": "Dort ist der NPV = 0."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Es gibt Projekte ohne IRR, z. B. wenn der NPV für jeden Zinssatz positiv ist.",
+   "richtig": true,
+   "erklaerung": "Dann schneidet das NPV-Profil die Achse nie (Falle 3: Nonexistent IRR)."
+  },
+  {
+   "typ": "wahrfalsch",
+   "aussage": "Die IRR-Regel ist immer zuverlässig, egal wie die Cashflows aussehen.",
+   "richtig": false,
+   "erklaerung": "Sie versagt bei Delayed Investments, mehreren IRRs und fehlendem IRR."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Den Zinssatz, bei dem der NPV eines Projekts null ist, nennt man ___.",
+   "antworten": [
+    "IRR",
+    "interner Zinsfuß",
+    "Interner Zinsfuß",
+    "interne Rendite",
+    "Internal Rate of Return",
+    "interner Zinsfuss"
+   ],
+   "erklaerung": "Internal Rate of Return."
+  },
+  {
+   "typ": "luecke",
+   "satz": "Projekte, über die einzeln (annehmen oder ablehnen) entschieden wird, heißen ___-Projekte.",
+   "antworten": [
+    "Stand-Alone",
+    "Stand-alone",
+    "Standalone",
+    "Stand Alone",
+    "Einzel"
+   ],
+   "erklaerung": "Bei sich ausschließenden Projekten wählt man das mit dem höchsten NPV."
+  },
+  {
+   "typ": "freitext",
+   "frage": "Nenne die drei Fallen der IRR-Regel und erkläre eine davon genauer.",
+   "musterantwort": "1) Delayed Investments: erst Einzahlung, dann Auszahlung, die Regel kehrt sich um. 2) Multiple IRRs: mehrere Vorzeichenwechsel, mehrere IRRs, keine eindeutige Aussage. 3) Nonexistent IRR: das NPV-Profil schneidet die Achse nie. In allen Fällen hilft die NPV-Regel.",
+   "stichworte": [
+    [
+     "delayed",
+     "verzögert",
+     "zuerst einzahlung",
+     "erst einzahlung"
+    ],
+    [
+     "mehrere",
+     "multiple",
+     "vorzeichen"
+    ],
+    [
+     "kein",
+     "nonexistent",
+     "existiert nicht",
+     "nicht existier"
+    ],
+    [
+     "npv",
+     "kapitalwert"
+    ]
+   ],
+   "stichwort_namen": [
+    "Delayed Investment",
+    "mehrere IRRs",
+    "kein IRR",
+    "NPV als Lösung"
+   ]
+  }
+ ]
 }

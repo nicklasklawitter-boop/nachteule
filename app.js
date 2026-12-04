@@ -12,7 +12,7 @@ const SPEICHER = {
 };
 
 // Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
-const APP_VERSION = 12;
+const APP_VERSION = 13;
 
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
@@ -511,6 +511,7 @@ function knoepfeVerbinden() {
       schreiben('nachteule.gedaechtnis', {});
       schreiben('nachteule.verlauf', []);
       schreiben('nachteule.pruefungen', {});
+      schreiben('nachteule.schaetze', {});
       if (typeof zeigePfad === 'function') zeigePfad();
       schreiben(SPEICHER.erinnerung, false);
       allesZeigen();

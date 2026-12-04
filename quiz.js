@@ -293,8 +293,9 @@ function fachOeffnen(id) {
   fachReiter = 'pfad';
   $('#fachSeite').hidden = false;
   if (typeof scrollSperre === 'function') scrollSperre();
-  zeigeFachSeite();
   $('#fachInhalt').scrollTop = 0;
+  if (typeof waldBegruessen !== 'undefined') waldBegruessen = true;
+  zeigeFachSeite();
   $('#fachZu').focus();
 }
 function fachSchliessen() {
@@ -329,29 +330,9 @@ function zeigeFachSeite() {
   $('#pfad').hidden = fachReiter !== 'pfad';
   $('#fachZettel').hidden = fachReiter !== 'zettel';
 
-  // Lernpfad: pro Kapitel eine Überschrift und 3 Level
+  // Lernpfad als Waldkarte (wald.js); erst zeichnen, wenn er sichtbar ist (braucht die Breite)
   const naechstes = stufen.find((x) => !x.f && x.frei);
-  let html = '';
-  stufen.forEach((x, i) => {
-    if (x.level === 1) {
-      const stK = staerke(x.kapitel);
-      const kSterne = stufen.filter((y) => y.kap === x.kap).reduce((s2, y) => s2 + (y.f ? y.f.sterne : 0), 0);
-      html += '<li class="pfad-kapitel"><span class="pk-titel"><b>' + kurz + ' ' + x.kap + '</b> · ' + esc(x.kapitel.titel) + '</span>' +
-        '<span class="pk-werte"><span class="gelb">★ ' + kSterne + '/9</span>' + (stK > 0 ? ' · ' + stK + ' % sicher' : '') + '</span></li>';
-    }
-    const sterneL = x.f ? x.f.sterne : 0;
-    const istNaechstes = naechstes && naechstes === x;
-    const versatz = [0, 1, 2, 1, 0, -1, -2, -1][i % 8];
-    const klasse = 'pfad-knopf' + (x.f ? ' fertig' : '') + (istNaechstes ? ' naechstes' : '') + (!x.frei ? ' gesperrt' : '');
-    html += '<li class="pfad-punkt" style="--versatz:' + versatz + '">' +
-      (istNaechstes ? '<span class="pfad-start">START</span>' : '') +
-      '<button type="button" class="' + klasse + '" data-nr="' + x.kap + '" data-level="' + x.level + '" ' +
-      'aria-label="' + kurz + ' ' + x.kap + ', Level ' + x.level + ' ' + x.L.name + (x.f ? ', ' + sterneL + ' von 3 Sternen' : '') + (!x.frei ? ', gesperrt' : '') + '">' +
-      (x.f ? (sterneL === 3 ? '👑' : '✓') : x.frei ? x.L.zeichen : '🔒') + '</button>' +
-      '<span class="pfad-sterne" aria-hidden="true">' + '★'.repeat(sterneL) + '<span class="leer">' + '★'.repeat(3 - sterneL) + '</span></span>' +
-      '<span class="pfad-titel">Level ' + x.level + ' · ' + x.L.name + '</span></li>';
-  });
-  $('#pfad').innerHTML = html;
+  if (fachReiter === 'pfad') zeichneWald(fach, stufen, naechstes, kurz);
 
   // Lernzettel (aus app.js: notizen)
   const zettel = (typeof notizen !== 'undefined' ? notizen : []).filter((n) => n.id.startsWith(fach.id + '-'));

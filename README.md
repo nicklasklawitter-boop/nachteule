@@ -70,6 +70,17 @@ Neues Fach füllen: Fragen-Datei in `werkzeuge/` anlegen, in `werkzeuge/quiz_bau
 
 Die Finance-Fragen stehen in `werkzeuge/finance_quiz.json` (von Claude aus den Lernzetteln geschrieben, bitte gegenlesen).
 
+## Waldkarte mit Arthur (`wald.js`)
+
+Der Lernpfad ist eine kleine Karte bei Nacht. Der Weg führt pro Kapitel durch eine Landschaft: Dorf, Wald, See, Fluss (mit Brücke), Berge, Burg, Mühle, Lager, Höhle, Sternwarte. Die Bilder sind einfache SVG-Formen und Animationen (Fenster flackern, Mühle dreht sich, Glühwürmchen).
+
+- **Arthur** (die Eule) steht neben dem nächsten offenen Level und sagt etwas. Nach einer Lektion läuft er auf dem Weg weiter. Antippen: Arthur hüpft und sagt einen Spruch.
+- **Schatzkiste** am Ende: zu (🔒, „noch X Level“), mit allen Leveln öffnet sie sich, und ein Pokal steigt heraus. Im Demo-Modus (Datum-Simulation an) zeigt ein Tippen auf die Kiste die Öffnung als Vorschau.
+
+## Fragen-Runde 2
+
+`werkzeuge/fragen_runde2.py` hat pro BWL-Kapitel 9 und pro Finance-Lecture 11 Fragen ergänzt (BWL 241, Finance 198 Fragen). `quiz_bauen.py` mischt die Antwortreihenfolge fest pro Frage.
+
 ## 3 Level pro Kapitel
 
 Jedes Kapitel hat drei Level (BWL: 30 Level / 90 Sterne, Finance: 27 Level / 81 Sterne):

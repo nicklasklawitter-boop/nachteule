@@ -1,6 +1,6 @@
 /* Service Worker der Nachteule: speichert alle Dateien, damit die App offline läuft.
    Wenn du Dateien änderst, erhöhe die Versionsnummer, dann lädt das Handy die neue Version. */
-const VERSION = 12; // zusammen mit APP_VERSION in app.js hochzählen
+const VERSION = 13; // zusammen mit APP_VERSION in app.js hochzählen
 const CACHE = 'nachteule-v' + VERSION;
 
 const DATEIEN = [
@@ -10,6 +10,7 @@ const DATEIEN = [
   'app.js',
   'quiz.js',
   'fortschritt.js',
+  'wald.js',
   'quiz/bwl.json',
   'lernplan.json',
   'notizen/bwl.json',
