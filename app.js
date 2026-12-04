@@ -12,7 +12,7 @@ const SPEICHER = {
 };
 
 // Versionsnummer der App: zusammen mit VERSION in sw.js hochzählen
-const APP_VERSION = 13;
+const APP_VERSION = 14;
 
 // Zitat des Tages: kommt jeden Morgen mit der Push-Nachricht und steht auf der Spruch-Karte
 const ZITATE = [
@@ -105,10 +105,11 @@ function eintragFuer(datum) {
   return plan.tage.find((t) => t.datum === datum) || null;
 }
 function klausurFuer(fach) {
+  if (!plan) return null; // Lernplan noch nicht geladen
   return plan.klausuren.find((k) => k.fach === fach) || null;
 }
 function fachKlasse(fach) {
-  const i = plan.klausuren.findIndex((k) => k.fach === fach);
+  const i = plan ? plan.klausuren.findIndex((k) => k.fach === fach) : -1;
   return 'fach-' + (i < 0 ? 0 : i % 4);
 }
 function fachKurz(fach) {
@@ -554,6 +555,8 @@ async function start() {
   notizen = teile.flat();
   knoepfeVerbinden();
   allesZeigen();
+  // Fächer-Übersicht jetzt mit Klausur-Countdown neu zeichnen
+  if (typeof zeigeQuizBereich === 'function') zeigeQuizBereich();
 }
 
 start();
